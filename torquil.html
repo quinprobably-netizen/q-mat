@@ -1,0 +1,1825 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>torquil · q’s projects</title>
+    <meta
+      name="description"
+      content="Watch YouTube and follow channels without a Google account on Linux and Android."
+    />
+    <meta name="theme-color" content="#100f22" />
+    <meta name="referrer" content="no-referrer" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23100f22' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23ffbd78' d='M3 4h10v10h-2v-3H3z'/%3E%3Cpath fill='%23100f22' d='M5 6h6v3H5z'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+  font-family: "Adwaita Sans", system-ui, sans-serif;
+  color-scheme: dark;
+  --desk: #100f22;
+  --edge: #403148;
+  --cream: #fff3ce;
+  --amber: #ffcf80;
+  --ice: #9fd6eb;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--cream);
+  background: #0d0c19;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.study {
+  container-type: inline-size;
+  width: min(100%, 1080px);
+  margin: 0 auto;
+}
+@media (min-width: 700px) {
+  .study {
+    width: min(94%, 1080px);
+    margin: 18px auto;
+  }
+}
+@media (min-width: 700px) and (max-height: 590px) {
+  .study {
+    margin: 4px auto;
+    max-width: 800px;
+  }
+}
+@media (min-width: 700px) and (min-height: 880px) {
+  .study {
+    margin-top: 48px;
+  }
+}
+#projects {
+  color: var(--cream);
+  font-size: clamp(15px, 1.8cqi, 18px);
+  border-top: 1px solid var(--edge);
+}
+#projects summary {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
+  list-style: none;
+  min-height: 50px;
+  padding: 12px 4cqi;
+  color: var(--ice);
+  font-weight: 500;
+}
+#projects summary::-webkit-details-marker {
+  display: none;
+}
+#projects summary::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  transform: translateY(-2px) rotate(45deg);
+}
+#projects[open] summary::before {
+  transform: translateY(2px) rotate(225deg);
+}
+#projects summary:is(:hover, :focus-visible) {
+  color: var(--cream);
+}
+#projects ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+#projects li {
+  border-top: 1px solid #30283d;
+}
+#projects a {
+  display: grid;
+  grid-template-columns: minmax(205px, 29%) 1fr auto;
+  align-items: baseline;
+  padding: 15px 4cqi;
+  gap: 16px;
+  line-height: 1.45;
+}
+#projects a:is(:hover, :focus-visible) {
+  background: #201a31;
+  text-decoration: none;
+}
+#projects a:is(:hover, :focus-visible) span:first-child {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#projects span:first-child {
+  font-weight: 500;
+  color: var(--ice);
+}
+#projects span:nth-child(2) {
+  color: #e0d8cf;
+  font-size: 0.94em;
+}
+#projects small {
+  color: #c9bbc7;
+  font-weight: 400;
+  margin-left: 10px;
+}
+#projects span:last-child {
+  color: var(--amber);
+}
+#projects :focus-visible {
+  outline-offset: -3px;
+}
+@container (max-width:690px) {
+  #projects a {
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
+  }
+  #projects span:nth-child(2) {
+    grid-area: 2/1/3/3;
+  }
+  #projects span:last-child {
+    grid-area: 1/2;
+  }
+}
+[hidden] {
+  display: none !important;
+}
+.game {
+  max-width: 960px;
+  overflow: clip;
+}
+.game:focus {
+  outline: none;
+}
+.game a:focus-visible {
+  outline-offset: 0;
+}
+.game a[data-desk] {
+  cursor: pointer;
+}
+.game .plain {
+  padding: 24px;
+  background: var(--desk);
+}
+.game .plain a {
+  display: inline-block;
+  color: var(--ice);
+  padding: 10px 16px 10px 0;
+}
+
+#torquil-page {
+  --tq-desk: #100f22;
+  --tq-stage: #231932;
+  --tq-bezel: #111127;
+  --tq-bezel-edge: #764c60;
+  --tq-bezel-hi: #db8b7e;
+  --tq-strip: #0a0917;
+  --tq-card: #16132b;
+  --tq-edge: #403148;
+  --tq-line: #2f2542;
+  --tq-cream: #fff3ce;
+  --tq-muted: #c6bbd0;
+  --tq-amber: #ffcf80;
+  --tq-key-bg: #1c1734;
+  --tq-key-shadow: #574973;
+  --tq-key-on: #ffd78b;
+  --tq-key-on-ink: #1b112a;
+  --tq-key-on-shadow: #c77b47;
+  --tq-ice: #9fd6eb;
+  --tq-coral: #f5683f;
+  --tq-cut-bg: #29121e;
+  --tq-cut-ink: #ffa086;
+  color: var(--tq-cream);
+  background: var(--tq-desk);
+  border: 1px solid var(--tq-edge);
+  font:
+    15px/1.4 "Adwaita Sans",
+    system-ui,
+    sans-serif;
+  box-sizing: border-box;
+}
+#torquil-page *,
+#torquil-page *::before,
+#torquil-page *::after {
+  box-sizing: border-box;
+}
+#torquil-page button,
+#torquil-page input {
+  font-family: inherit;
+}
+#torquil-page :focus-visible {
+  outline: 2px solid var(--tq-amber);
+  outline-offset: 2px;
+}
+#torquil-page .tq-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#torquil-page .tq-stage {
+  background: var(--tq-stage);
+  padding: 9px 12px 10px;
+}
+#torquil-page .tq-bezel {
+  background: var(--tq-bezel);
+  border: 4px solid var(--tq-bezel-edge);
+  box-shadow:
+    inset 0 2px var(--tq-bezel-hi),
+    0 4px 0 #1b1227;
+  padding: 8px 11px 9px;
+}
+#torquil-page .tq-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 30px;
+  margin-bottom: 7px;
+}
+#torquil-page .tq-head-left {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+}
+#torquil-page [data-desk] {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: var(--tq-amber);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  padding: 5px 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#torquil-page [data-desk]:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#torquil-page .tq-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+#torquil-page .tq-brand h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--tq-cream);
+  line-height: 1.1;
+}
+#torquil-page .tq-brand span {
+  font-size: 12px;
+  color: var(--tq-muted);
+  white-space: nowrap;
+}
+#torquil-page .tq-meter {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  padding: 3px 7px;
+  border: 1px solid var(--tq-edge);
+  background: var(--tq-strip);
+  color: var(--tq-ice);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+#torquil-page .tq-meter[data-mode="algo"] {
+  color: var(--tq-cut-ink);
+  border-color: #6b3140;
+}
+#torquil-page .tq-meter[data-mode="empty"] {
+  color: var(--tq-amber);
+  border-color: #7c563a;
+}
+#torquil-page .tq-prompt {
+  display: flex;
+  align-items: stretch;
+  height: 36px;
+  background: var(--tq-strip);
+  border: 2px solid var(--tq-edge);
+  margin-bottom: 7px;
+}
+#torquil-page .tq-prompt:focus-within {
+  border-color: var(--tq-amber);
+}
+#torquil-page .tq-prompt-tag {
+  display: grid;
+  place-items: center;
+  padding: 0 9px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tq-amber);
+  border-right: 1px solid var(--tq-line);
+  background: #141126;
+  flex-shrink: 0;
+}
+#torquil-page .tq-prompt input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--tq-cream);
+  font-size: 14px;
+  padding: 0 10px;
+}
+#torquil-page .tq-prompt input::placeholder {
+  color: #9387a6;
+}
+#torquil-page .tq-prompt input:focus {
+  outline: none;
+}
+#torquil-page .tq-reset {
+  appearance: none;
+  border: 0;
+  border-left: 1px solid var(--tq-line);
+  background: #141126;
+  color: var(--tq-muted);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 0 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+#torquil-page .tq-reset:hover {
+  color: var(--tq-cream);
+  background: #201a35;
+}
+#torquil-page .tq-keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+#torquil-page .tq-key {
+  appearance: none;
+  border: 0;
+  background: var(--tq-key-bg);
+  color: var(--tq-cream);
+  box-shadow: inset 0 -2px var(--tq-key-shadow);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  height: 27px;
+  padding: 0 9px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#torquil-page .tq-key:hover {
+  background: #292246;
+}
+#torquil-page .tq-key[aria-pressed="true"] {
+  background: var(--tq-key-on);
+  color: var(--tq-key-on-ink);
+  box-shadow: inset 0 -2px var(--tq-key-on-shadow);
+}
+#torquil-page .tq-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--tq-edge);
+  margin: 0 1px;
+}
+#torquil-page .tq-strip {
+  background: var(--tq-strip);
+  border: 1px solid var(--tq-line);
+}
+#torquil-page .tq-sprocket {
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 7px,
+    #251e3b 7px 15px,
+    transparent 15px 23px
+  );
+}
+#torquil-page .tq-sprocket-top {
+  border-bottom: 1px solid #211a34;
+}
+#torquil-page .tq-sprocket-bot {
+  border-top: 1px solid #211a34;
+}
+#torquil-page .tq-frames {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  padding: 7px 8px;
+}
+#torquil-page .tq-frame {
+  appearance: none;
+  display: grid;
+  grid-template-rows: 44px auto;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid #322847;
+  background: var(--tq-card);
+  color: var(--tq-cream);
+  text-align: left;
+  cursor: pointer;
+}
+#torquil-page .tq-frame:hover {
+  border-color: var(--tq-cream);
+}
+#torquil-page .tq-frame[aria-pressed="true"] {
+  border-color: var(--tq-amber);
+  box-shadow: inset 0 0 0 1px var(--tq-amber);
+}
+#torquil-page .tq-art {
+  position: relative;
+  overflow: hidden;
+  background: #1b173a;
+  border-bottom: 1px solid #251d39;
+}
+#torquil-page .tq-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#torquil-page .tq-idx {
+  position: absolute;
+  left: 4px;
+  top: 3px;
+  font-size: 9.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding: 0 3px;
+  background: rgba(10, 9, 23, 0.72);
+  color: var(--tq-cream);
+  line-height: 1.35;
+}
+#torquil-page .tq-dur {
+  position: absolute;
+  right: 4px;
+  bottom: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding: 0 4px;
+  background: rgba(10, 9, 23, 0.88);
+  color: var(--tq-cream);
+  line-height: 1.4;
+}
+#torquil-page .tq-slash {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    -14deg,
+    transparent 45%,
+    var(--tq-coral) 45%,
+    var(--tq-coral) 55%,
+    transparent 55%
+  );
+}
+#torquil-page .tq-stamp {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 5px;
+  background: var(--tq-cut-bg);
+  color: var(--tq-cut-ink);
+  border: 1.5px solid var(--tq-coral);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+#torquil-page .tq-meta {
+  padding: 5px 7px 6px;
+  min-width: 0;
+}
+#torquil-page .tq-title {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.22;
+  color: var(--tq-cream);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#torquil-page .tq-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.22;
+  color: var(--tq-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#torquil-page .tq-frame.is-cut {
+  background: #120f21;
+  border-color: #3d2232;
+}
+#torquil-page .tq-frame.is-cut .tq-art svg {
+  opacity: 0.34;
+  filter: grayscale(0.6);
+}
+#torquil-page .tq-frame.is-cut .tq-slash {
+  display: flex;
+}
+#torquil-page .tq-frame.is-cut .tq-title {
+  color: #9e8ea6;
+  text-decoration: line-through;
+  text-decoration-color: var(--tq-coral);
+}
+#torquil-page .tq-frame.is-cut .tq-sub {
+  color: #7e708a;
+}
+#torquil-page .tq-strip-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 8px;
+  border-top: 1px solid #211a34;
+  background: #110e22;
+  font-size: 12px;
+  line-height: 1.3;
+}
+#torquil-page .tq-note {
+  margin: 0;
+  color: var(--tq-amber);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#torquil-page .tq-flag {
+  color: #9f92b3;
+  font-size: 11px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+#torquil-page .tq-read {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 16px 12px;
+  border-top: 2px solid var(--tq-edge);
+  background: var(--tq-desk);
+}
+#torquil-page .tq-read p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--tq-cream);
+  text-wrap: pretty;
+  min-width: 0;
+}
+#torquil-page .tq-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+#torquil-page .tq-links a {
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 4px 0;
+}
+#torquil-page .tq-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#torquil-page .tq-repo {
+  color: var(--tq-ice);
+}
+#torquil-page .tq-coffee {
+  color: var(--tq-amber);
+  border-bottom: 1px solid #90664f;
+}
+
+@container (max-width: 560px) {
+  #torquil-page .tq-brand span {
+    display: none;
+  }
+  #torquil-page .tq-frames {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #torquil-page .tq-read {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px 14px;
+  }
+  #torquil-page .tq-links {
+    flex-wrap: wrap;
+    gap: 6px 16px;
+  }
+}
+
+@container (max-width: 400px) {
+  #torquil-page .tq-stage {
+    padding: 6px;
+  }
+  #torquil-page .tq-bezel {
+    border-width: 3px;
+    padding: 7px 8px 8px;
+  }
+  #torquil-page .tq-head {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+  #torquil-page .tq-head-left {
+    gap: 8px;
+  }
+  #torquil-page .tq-prompt-tag {
+    padding: 0 6px;
+    font-size: 10px;
+  }
+  #torquil-page .tq-prompt input {
+    font-size: 16px;
+    padding: 0 7px;
+  }
+  #torquil-page .tq-reset {
+    padding: 0 8px;
+  }
+  #torquil-page .tq-sep {
+    display: none;
+  }
+  #torquil-page .tq-key {
+    font-size: 12px;
+    padding: 0 8px;
+    height: 36px;
+  }
+  #torquil-page .tq-frames {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 6px;
+  }
+  #torquil-page .tq-frame {
+    grid-template-columns: 92px minmax(0, 1fr);
+    grid-template-rows: auto;
+    align-items: stretch;
+  }
+  #torquil-page .tq-art {
+    border-bottom: 0;
+    border-right: 1px solid #251d39;
+    min-height: 52px;
+  }
+  #torquil-page .tq-meta {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5px 8px;
+  }
+  #torquil-page .tq-title {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  #torquil-page .tq-stamp {
+    font-size: 8.5px;
+    letter-spacing: 0.02em;
+    padding: 1px 3px;
+    max-width: calc(100% - 6px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #torquil-page .tq-strip-bar {
+    flex-direction: column;
+    gap: 2px;
+  }
+  #torquil-page .tq-links a {
+    padding: 7px 0;
+  }
+}
+
+    </style>
+  <noscript><style>.game > section, .game > .sr-only {display:none}</style></noscript>
+  </head>
+  <body>
+    <main class="study game" tabindex="-1" data-page="torquil" ><h1 class="sr-only">torquil · q’s projects</h1><noscript><div class="plain"><a href="index.html">← Q-MAT</a><h1>torquil</h1><p>Watch YouTube and follow channels without a Google account on Linux and Android.</p><a href="https://github.com/quinprobably-netizen/torquil" target="_blank" rel="noopener noreferrer">GitHub ↗</a> <a href="https://buymeacoffee.com/Q_theagenticidiot" target="_blank" rel="noopener noreferrer">Buy q a coffee ↗</a></div></noscript><section
+  id="torquil-page"
+  aria-label="torquil — describe your YouTube feed in words"
+>
+  <div class="tq-stage">
+    <div class="tq-bezel">
+      <div class="tq-head">
+        <div class="tq-head-left">
+          <a data-desk href="index.html">← Q-MAT</a>
+          <div class="tq-brand">
+            <h2>torquil</h2>
+            <span>Linux · Android · no account</span>
+          </div>
+        </div>
+        <span class="tq-meter" data-mode="algo">ALGO · 6 GUESSES</span>
+      </div>
+
+      <div class="tq-prompt">
+        <label class="tq-sr" for="tq-input"
+          >Describe the feed you want in words</label
+        >
+        <span class="tq-prompt-tag" aria-hidden="true">Feed</span>
+        <input
+          id="tq-input"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Try quiet synths"
+          maxlength="180"
+        />
+        <button type="button" class="tq-reset">Reset</button>
+      </div>
+
+      <div class="tq-keys" role="group" aria-label="Feed word keys">
+        <button
+          type="button"
+          class="tq-key"
+          data-phrase="bench repairs"
+          aria-pressed="false"
+        >
+          bench repairs
+        </button>
+        <button
+          type="button"
+          class="tq-key"
+          data-phrase="weird synths"
+          aria-pressed="false"
+        >
+          weird synths
+        </button>
+        <button
+          type="button"
+          class="tq-key"
+          data-phrase="night sky"
+          aria-pressed="false"
+        >
+          night sky
+        </button>
+        <button
+          type="button"
+          class="tq-key"
+          data-phrase="just cats"
+          aria-pressed="false"
+        >
+          just cats
+        </button>
+        <span class="tq-sep" aria-hidden="true"></span>
+        <button
+          type="button"
+          class="tq-key"
+          data-phrase="under 15m"
+          aria-pressed="false"
+        >
+          under 15m
+        </button>
+        <button
+          type="button"
+          class="tq-key"
+          data-phrase="no yelling"
+          aria-pressed="false"
+        >
+          no yelling
+        </button>
+      </div>
+
+      <div class="tq-strip">
+        <div class="tq-sprocket tq-sprocket-top" aria-hidden="true"></div>
+        <div
+          class="tq-frames"
+          role="group"
+          aria-label="Feed contact strip"
+        ></div>
+        <div class="tq-strip-bar">
+          <p class="tq-note" aria-live="polite" aria-atomic="true"></p>
+          <span class="tq-flag">no autoplay</span>
+        </div>
+        <div class="tq-sprocket tq-sprocket-bot" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tq-read">
+    <p>
+      Private, account-free YouTube for Linux and Android. Follow channels
+      without a Google account, and describe the feed you want in plain words.
+    </p>
+    <div class="tq-links">
+      <a class="tq-repo" href="https://github.com/quinprobably-netizen/torquil" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a class="tq-coffee" href="https://buymeacoffee.com/Q_theagenticidiot" target="_blank" rel="noopener noreferrer">Buy q a coffee ↗</a>
+    </div>
+  </div>
+</section>
+</main>
+    <script>
+      (() => {
+"use strict";
+
+const players = {"torquil": function play(root) {
+  const input = root.querySelector("#tq-input");
+  const resetBtn = root.querySelector(".tq-reset");
+  const keys = [...root.querySelectorAll(".tq-key")];
+  const framesEl = root.querySelector(".tq-frames");
+  const meterEl = root.querySelector(".tq-meter");
+  const noteEl = root.querySelector(".tq-note");
+
+  const ART = {
+    shock: [
+      "#f5683f",
+      "#28131d",
+      '<circle cx="44" cy="23" r="16"/><ellipse cx="44" cy="29" rx="6" ry="7" fill="BG"/><circle cx="38" cy="18" r="2.6" fill="BG"/><circle cx="50" cy="18" r="2.6" fill="BG"/><path d="M126 22H78L88 12M78 22L88 32" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square"/><rect x="132" y="14" width="18" height="16"/>',
+    ],
+    mega: [
+      "#ffbc4f",
+      "#3e2115",
+      '<path d="M22 20L64 8V36L22 25Z"/><rect x="16" y="19" width="8" height="9"/><path d="M30 26L35 38H42L37 27Z"/><path d="M78 13L102 9L93 18L124 14M78 22H134M78 31L104 35L97 26L132 31" fill="none" stroke="currentColor" stroke-width="3.5"/>',
+    ],
+    warn: [
+      "#ee826d",
+      "#2a1222",
+      '<path d="M80 5L114 39H46Z"/><rect x="77" y="15" width="6" height="13" fill="BG"/><rect x="77" y="31" width="6" height="5" fill="BG"/><path d="M16 14L38 22M144 14L122 22" stroke="currentColor" stroke-width="4"/>',
+    ],
+    spiral: [
+      "#9694f6",
+      "#1b173a",
+      '<circle cx="48" cy="22" r="15" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="48" cy="22" r="7" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="48" cy="22" r="2.5"/><path d="M86 11H124L138 22L124 33H86Z"/><circle cx="123" cy="22" r="3.5" fill="BG"/>',
+    ],
+    cat: [
+      "#ffafcf",
+      "#4a1a40",
+      '<path d="M52 7L67 16H93L108 7V29Q104 41 80 41T52 29Z"/><ellipse cx="69" cy="25" rx="3.2" ry="6.2" fill="BG"/><ellipse cx="91" cy="25" rx="3.2" ry="6.2" fill="BG"/><path d="M76 31H84L80 34Z" fill="BG"/><path d="M24 23H48M28 29H48M112 23H136M112 29H132" stroke="currentColor" stroke-width="2.5"/>',
+    ],
+    crash: [
+      "#79e6e1",
+      "#113343",
+      '<path d="M14 11L46 15L66 25L88 18L124 36" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M113 37H128V22" fill="none" stroke="currentColor" stroke-width="4.5"/>',
+    ],
+    tape: [
+      "#ffbc4f",
+      "#3e2115",
+      '<rect x="26" y="7" width="108" height="30" rx="2"/><circle cx="56" cy="22" r="8" fill="BG"/><circle cx="104" cy="22" r="8" fill="BG"/><rect x="68" y="18" width="24" height="8" fill="BG"/><circle cx="56" cy="22" r="3"/><circle cx="104" cy="22" r="3"/>',
+    ],
+    fan: [
+      "#79e6e1",
+      "#113343",
+      '<circle cx="80" cy="22" r="18" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="80" cy="22" r="4.5"/><ellipse cx="80" cy="11" rx="3.5" ry="6"/><ellipse cx="80" cy="33" rx="3.5" ry="6"/><ellipse cx="69" cy="22" rx="6" ry="3.5"/><ellipse cx="91" cy="22" rx="6" ry="3.5"/>',
+    ],
+    solder: [
+      "#d2fc66",
+      "#233426",
+      '<path d="M18 35L68 15L74 22L26 40Z"/><path d="M72 17L96 10L75 21Z"/><path d="M102 6V16M97 11H107M114 26H142" stroke="currentColor" stroke-width="3.5"/><circle cx="110" cy="26" r="5"/>',
+    ],
+    crt: [
+      "#9694f6",
+      "#1b173a",
+      '<rect x="44" y="6" width="72" height="28"/><rect x="51" y="11" width="58" height="18" fill="BG"/><path d="M62 25L74 13M74 25L82 17" stroke="currentColor" stroke-width="3"/><rect x="64" y="36" width="32" height="4"/>',
+    ],
+    wrench: [
+      "#f5683f",
+      "#28131d",
+      '<circle cx="48" cy="22" r="13"/><circle cx="48" cy="22" r="5" fill="BG"/><path d="M76 22H128" stroke="currentColor" stroke-width="7"/><circle cx="128" cy="22" r="10"/><rect x="128" y="18" width="12" height="8" fill="BG"/>',
+    ],
+    bolt: [
+      "#ee826d",
+      "#2a1222",
+      '<polygon points="48,10 66,10 74,22 66,34 48,34 40,22"/><circle cx="57" cy="22" r="5" fill="BG"/><path d="M90 8L108 18L98 22L122 36" fill="none" stroke="currentColor" stroke-width="4"/>',
+    ],
+    wave: [
+      "#79e6e1",
+      "#113343",
+      '<path d="M6 22H24L34 8L48 36L62 14L74 30L90 7L106 37L120 17L132 22H154" fill="none" stroke="currentColor" stroke-width="3.8"/>',
+    ],
+    keys: [
+      "#f5683f",
+      "#28131d",
+      '<rect x="20" y="9" width="120" height="26"/><path d="M37 9V35M54 9V35M71 9V35M88 9V35M105 9V35M122 9V35" stroke="BG" stroke-width="2"/><rect x="32" y="9" width="9" height="15" fill="BG"/><rect x="49" y="9" width="9" height="15" fill="BG"/><rect x="83" y="9" width="9" height="15" fill="BG"/><rect x="100" y="9" width="9" height="15" fill="BG"/>',
+    ],
+    spring: [
+      "#d2fc66",
+      "#233426",
+      '<path d="M16 22H32L42 10L54 34L66 10L78 34L90 10L102 34L114 10L126 22H144" fill="none" stroke="currentColor" stroke-width="3.8"/>',
+    ],
+    patch: [
+      "#9694f6",
+      "#1b173a",
+      '<circle cx="38" cy="14" r="6"/><circle cx="80" cy="14" r="6"/><circle cx="122" cy="14" r="6"/><path d="M38 14Q59 42 80 14M80 14Q101 42 122 14" fill="none" stroke="currentColor" stroke-width="3.5"/>',
+    ],
+    knobs: [
+      "#ffbc4f",
+      "#3e2115",
+      '<circle cx="36" cy="22" r="11"/><circle cx="80" cy="22" r="11"/><circle cx="124" cy="22" r="11"/><path d="M36 22L42 13M80 22L72 15M124 22L133 17" stroke="BG" stroke-width="3"/>',
+    ],
+    saturn: [
+      "#9694f6",
+      "#1b173a",
+      '<circle cx="80" cy="22" r="12"/><ellipse cx="80" cy="22" rx="34" ry="6" transform="rotate(-18 80 22)" fill="none" stroke="BG" stroke-width="5"/><ellipse cx="80" cy="22" rx="34" ry="6" transform="rotate(-18 80 22)" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="30" cy="11" r="2.5"/><circle cx="132" cy="31" r="2"/>',
+    ],
+    moon: [
+      "#ffbc4f",
+      "#3e2115",
+      '<circle cx="76" cy="22" r="15"/><circle cx="84" cy="18" r="13" fill="BG"/><circle cx="34" cy="13" r="2"/><circle cx="126" cy="12" r="2.5"/><circle cx="118" cy="32" r="1.8"/>',
+    ],
+    orion: [
+      "#79e6e1",
+      "#113343",
+      '<path d="M34 10L66 22L80 22L94 22L124 12M66 22L52 36M94 22L110 36" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="34" cy="10" r="3.5"/><circle cx="66" cy="22" r="3.2"/><circle cx="80" cy="22" r="3.2"/><circle cx="94" cy="22" r="3.2"/><circle cx="124" cy="12" r="3.5"/><circle cx="52" cy="36" r="3"/><circle cx="110" cy="36" r="3"/>',
+    ],
+    iss: [
+      "#d2fc66",
+      "#233426",
+      '<path d="M18 33Q80 8 142 30" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><rect x="74" y="13" width="12" height="12"/><rect x="52" y="16" width="18" height="6"/><rect x="90" y="16" width="18" height="6"/>',
+    ],
+    meteor: [
+      "#ffafcf",
+      "#4a1a40",
+      '<path d="M22 39L56 20L82 32L108 24L142 39Z"/><path d="M126 7L88 22M106 6L76 18" stroke="currentColor" stroke-width="3"/>',
+    ],
+    raincat: [
+      "#ffafcf",
+      "#4a1a40",
+      '<path d="M36 12L46 19H62L72 12V36H36Z"/><path d="M92 8L82 20M112 8L102 20M132 8L122 20M102 24L92 36M122 24L112 36" stroke="currentColor" stroke-width="2.5"/>',
+    ],
+    routercat: [
+      "#79e6e1",
+      "#113343",
+      '<rect x="34" y="25" width="92" height="12"/><circle cx="48" cy="31" r="2.2" fill="BG"/><circle cx="58" cy="31" r="2.2" fill="BG"/><circle cx="68" cy="31" r="2.2" fill="BG"/><path d="M84 9L93 15H105L114 9V25H84Z"/>',
+    ],
+    paw: [
+      "#ffbc4f",
+      "#3e2115",
+      '<rect x="26" y="10" width="38" height="25"/><rect x="31" y="14" width="28" height="17" fill="BG"/><path d="M47 17V25Q47 28 43 28" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="100" cy="24" r="10"/><circle cx="86" cy="14" r="4.5"/><circle cx="98" cy="11" r="4.5"/><circle cx="110" cy="14" r="4.5"/>',
+    ],
+    boxcat: [
+      "#d2fc66",
+      "#233426",
+      '<rect x="44" y="17" width="72" height="22"/><path d="M44 17L30 11L44 10M116 17L130 11L116 10"/><path d="M62 8L71 15H89L98 8V17H62Z"/><circle cx="72" cy="15" r="2" fill="BG"/><circle cx="88" cy="15" r="2" fill="BG"/>',
+    ],
+    claw: [
+      "#f5683f",
+      "#28131d",
+      '<path d="M36 7L58 37M60 7L82 37M84 7L106 37" stroke="currentColor" stroke-width="5"/><rect x="122" y="9" width="6" height="16"/><rect x="122" y="29" width="6" height="6"/>',
+    ],
+    film: [
+      "#9694f6",
+      "#1b173a",
+      '<rect x="26" y="8" width="108" height="28" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M58 8V36M102 8V36" stroke="currentColor" stroke-width="3"/><polygon points="75,16 89,22 75,28"/>',
+    ],
+    ridge: [
+      "#d2fc66",
+      "#233426",
+      '<circle cx="114" cy="13" r="7"/><path d="M10 38L52 10L78 29L100 17L148 38Z"/>',
+    ],
+    mug: [
+      "#ffbc4f",
+      "#3e2115",
+      '<rect x="54" y="15" width="38" height="22"/><circle cx="96" cy="25" r="7" fill="none" stroke="currentColor" stroke-width="4"/><path d="M66 12Q62 7 68 4M80 12Q76 7 82 4" fill="none" stroke="currentColor" stroke-width="2.5"/>',
+    ],
+  };
+
+  const POOLS = {
+    algo: [
+      {
+        t: "I MICROWAVED 99 ROUTERS",
+        c: "TechPanic",
+        v: "2.4M views",
+        d: "41:18",
+        m: 41,
+        loud: "YELLING",
+        a: "shock",
+      },
+      {
+        t: "HE SAID WHAT?! (PART 9)",
+        c: "SlopCast",
+        v: "890K views",
+        d: "3:42:09",
+        m: 222,
+        loud: "DRAMA",
+        a: "mega",
+      },
+      {
+        t: "STOP USING LINUX RIGHT NOW",
+        c: "ClickForge",
+        v: "1.1M views",
+        d: "19:04",
+        m: 19,
+        loud: "PANIC",
+        a: "warn",
+      },
+      {
+        t: "BUY THESE 50 GADGETS TODAY",
+        c: "HaulTube",
+        v: "3.8M views",
+        d: "28:55",
+        m: 28,
+        loud: "HYPE",
+        a: "spiral",
+      },
+      {
+        t: "Cat sits on keyboard for 10h",
+        c: "desk cam",
+        v: "4.6M views",
+        d: "10:00:00",
+        m: 600,
+        loud: false,
+        a: "cat",
+      },
+      {
+        t: "WHY EVERYTHING IS OVER",
+        c: "DoomLoop",
+        v: "620K views",
+        d: "1:14:22",
+        m: 74,
+        loud: "DOOM",
+        a: "crash",
+      },
+    ],
+    repairs: [
+      {
+        t: "1998 tape deck belt swap",
+        c: "bench notes",
+        v: "18K views",
+        d: "11:42",
+        m: 11,
+        loud: false,
+        a: "tape",
+      },
+      {
+        t: "Quiet laptop fan bearing fix",
+        c: "cold iron",
+        v: "9.4K views",
+        d: "08:15",
+        m: 8,
+        loud: false,
+        a: "fan",
+      },
+      {
+        t: "Soldering a loose synth jack",
+        c: "rosin & tin",
+        v: "6.2K views",
+        d: "13:04",
+        m: 13,
+        loud: false,
+        a: "solder",
+      },
+      {
+        t: "Cleaning a dusty CRT bezel",
+        c: "cathode lab",
+        v: "24K views",
+        d: "10:28",
+        m: 10,
+        loud: false,
+        a: "crt",
+      },
+      {
+        t: "Full lathe teardown & oiling",
+        c: "shed light",
+        v: "41K views",
+        d: "44:10",
+        m: 44,
+        loud: false,
+        a: "wrench",
+      },
+      {
+        t: "THIS SCREW RUINED MY LIFE!!",
+        c: "RageFix",
+        v: "1.3M views",
+        d: "12:19",
+        m: 12,
+        loud: "YELLING",
+        a: "bolt",
+      },
+    ],
+    synths: [
+      {
+        t: "Four-track cassette rain loop",
+        c: "oxide room",
+        v: "14K views",
+        d: "09:30",
+        m: 9,
+        loud: false,
+        a: "wave",
+      },
+      {
+        t: "Toy keyboard bent into a drone",
+        c: "solder tone",
+        v: "22K views",
+        d: "11:05",
+        m: 11,
+        loud: false,
+        a: "keys",
+      },
+      {
+        t: "Spring reverb in a cookie tin",
+        c: "tin echoes",
+        v: "31K views",
+        d: "07:48",
+        m: 7,
+        loud: false,
+        a: "spring",
+      },
+      {
+        t: "No-talking patch from scratch",
+        c: "patchbook",
+        v: "8.1K views",
+        d: "14:22",
+        m: 14,
+        loud: false,
+        a: "patch",
+      },
+      {
+        t: "3-hour modular live set",
+        c: "night wire",
+        v: "19K views",
+        d: "2:58:10",
+        m: 178,
+        loud: false,
+        a: "knobs",
+      },
+      {
+        t: "THE ONLY SYNTH YOU NEED?!",
+        c: "GearScream",
+        v: "740K views",
+        d: "13:45",
+        m: 13,
+        loud: "HYPE",
+        a: "mega",
+      },
+    ],
+    sky: [
+      {
+        t: "Saturn through a 6-inch scope",
+        c: "backyard sky",
+        v: "16K views",
+        d: "06:40",
+        m: 6,
+        loud: false,
+        a: "saturn",
+      },
+      {
+        t: "Stacking 200 moon frames",
+        c: "clear glass",
+        v: "12K views",
+        d: "12:15",
+        m: 12,
+        loud: false,
+        a: "moon",
+      },
+      {
+        t: "Why streetlights hide Orion",
+        c: "dark zenith",
+        v: "29K views",
+        d: "10:02",
+        m: 10,
+        loud: false,
+        a: "orion",
+      },
+      {
+        t: "Tracking the ISS by hand",
+        c: "roof deck",
+        v: "7.8K views",
+        d: "05:19",
+        m: 5,
+        loud: false,
+        a: "iss",
+      },
+      {
+        t: "All-night Perseid meteor log",
+        c: "ridge watch",
+        v: "35K views",
+        d: "52:00",
+        m: 52,
+        loud: false,
+        a: "meteor",
+      },
+      {
+        t: "NASA IS HIDING THIS ROCK!!",
+        c: "OrbitBait",
+        v: "2.9M views",
+        d: "11:50",
+        m: 11,
+        loud: "CLICKBAIT",
+        a: "warn",
+      },
+    ],
+    cats: [
+      {
+        t: "Cat watches rain on window",
+        c: "window sill",
+        v: "54K views",
+        d: "06:14",
+        m: 6,
+        loud: false,
+        a: "raincat",
+      },
+      {
+        t: "Cat inspects warm router LEDs",
+        c: "packet cat",
+        v: "19K views",
+        d: "04:38",
+        m: 4,
+        loud: false,
+        a: "routercat",
+      },
+      {
+        t: "jjjjjjjjjjjjjjjjjjjjjjjjjj",
+        c: "the keyboard",
+        v: "11K views",
+        d: "02:18",
+        m: 2,
+        loud: false,
+        a: "paw",
+      },
+      {
+        t: "Tuxedo cat discovers a box",
+        c: "cardboard",
+        v: "33K views",
+        d: "08:05",
+        m: 8,
+        loud: false,
+        a: "boxcat",
+      },
+      {
+        t: "Cat sits on keyboard for 10h",
+        c: "desk cam",
+        v: "4.6M views",
+        d: "10:00:00",
+        m: 600,
+        loud: false,
+        a: "cat",
+      },
+      {
+        t: "CAT DESTROYS $9,000 SOFA!!",
+        c: "PetChaos",
+        v: "3.2M views",
+        d: "10:44",
+        m: 10,
+        loud: "YELLING",
+        a: "claw",
+      },
+    ],
+  };
+
+  const TOPIC_MATCHERS = [
+    [
+      "repairs",
+      /\b(repair|repairs|fix|solder|hardware|linux|fan|crt|bench|restore|gadget|broken)\b/,
+    ],
+    [
+      "synths",
+      /\b(synth|synths|music|audio|tape|modular|ambient|noise|drum|patch|weird)\b/,
+    ],
+    [
+      "sky",
+      /\b(sky|astro|astronomy|space|star|stars|moon|saturn|planet|telescope|night)\b/,
+    ],
+    ["cats", /\b(cat|cats|kitty|meow|purr|kitten)\b/],
+  ];
+
+  let selectedIdx = -1;
+  let currentCards = [];
+
+  function renderArt(key) {
+    const [bg, fg, paths] = ART[key] || ART.film;
+    return (
+      '<svg viewBox="0 0 160 44" aria-hidden="true" style="background:' +
+      bg +
+      ";color:" +
+      fg +
+      '"><g fill="currentColor">' +
+      paths.replaceAll("BG", bg) +
+      "</g></svg>"
+    );
+  }
+
+  function customPool(subject) {
+    const label = subject.slice(0, 22).trim();
+    const cap = label.charAt(0).toUpperCase() + label.slice(1);
+    const arts = ["film", "ridge", "mug", "crt", "knobs", "shock"];
+    return [
+      {
+        t: "Quiet " + label + " from scratch",
+        c: "field notes",
+        v: "14K views",
+        d: "09:20",
+        m: 9,
+        loud: false,
+        a: arts[0],
+      },
+      {
+        t: "How " + label + " actually works",
+        c: "plain craft",
+        v: "23K views",
+        d: "11:45",
+        m: 11,
+        loud: false,
+        a: arts[1],
+      },
+      {
+        t: cap + ", no background music",
+        c: "slow shelf",
+        v: "7.1K views",
+        d: "06:50",
+        m: 6,
+        loud: false,
+        a: arts[2],
+      },
+      {
+        t: "Bench notes on " + label,
+        c: "night desk",
+        v: "9.8K views",
+        d: "13:10",
+        m: 13,
+        loud: false,
+        a: arts[3],
+      },
+      {
+        t: "Uncut " + label + " archive",
+        c: "long tape",
+        v: "18K views",
+        d: "46:15",
+        m: 46,
+        loud: false,
+        a: arts[4],
+      },
+      {
+        t: "YOU'RE DOING " + label.toUpperCase() + " WRONG!!",
+        c: "SlopTube",
+        v: "1.8M views",
+        d: "10:30",
+        m: 10,
+        loud: "YELLING",
+        a: arts[5],
+      },
+    ];
+  }
+
+  function parsePrompt(raw) {
+    const text = raw.trim();
+    const low = text.toLowerCase();
+    if (!text)
+      return {
+        mode: "algo",
+        maxMin: null,
+        noLoud: false,
+        topics: [],
+        custom: "",
+      };
+
+    let maxMin = null;
+    const underMatch = low.match(
+      /(?:\b(?:under|max)|<=?)\s*(\d{1,3})\s*(?:m|min|mins|minutes?)?\b/,
+    );
+    if (underMatch) maxMin = Math.max(1, parseInt(underMatch[1], 10));
+    else if (/\b(short|quick|brief)\b/.test(low)) maxMin = 15;
+
+    const noLoud =
+      /\b(no\s+yelling|no\s+clickbait|no\s+drama|no\s+hype|no\s+caps|quiet|calm|chill|silent|no\s+talking)\b/.test(
+        low,
+      );
+
+    const topics = [];
+    for (const [id, rx] of TOPIC_MATCHERS) {
+      if (rx.test(low)) topics.push(id);
+    }
+
+    const stripped = low
+      .replace(
+        /(?:\b(?:under|max)|<=?)\s*\d{1,3}\s*(?:m|min|mins|minutes?)?\b/g,
+        "",
+      )
+      .replace(
+        /\b(no\s+yelling|no\s+clickbait|no\s+drama|no\s+hype|no\s+caps|quiet|calm|chill|silent|no\s+talking|short|quick|brief|videos?|feed|show|me|just|with|and)\b/g,
+        "",
+      )
+      .replace(/[,.;:/]+/g, " ")
+      .trim();
+
+    const hasFilter = maxMin !== null || noLoud;
+    if (!topics.length && !stripped && !hasFilter) {
+      return {
+        mode: "words",
+        maxMin: null,
+        noLoud: false,
+        topics: [],
+        custom: text,
+      };
+    }
+
+    return {
+      mode: topics.length || stripped ? "words" : "filter",
+      maxMin,
+      noLoud,
+      topics,
+      custom: topics.length ? "" : stripped,
+    };
+  }
+
+  function pickSix(parsed) {
+    if (parsed.mode === "algo" || parsed.mode === "filter") return POOLS.algo;
+    if (parsed.custom) return customPool(parsed.custom);
+    if (parsed.topics.length === 1) return POOLS[parsed.topics[0]];
+    const out = [];
+    const seen = new Set();
+    const add = (item) => {
+      if (item && !seen.has(item.t) && out.length < 6) {
+        seen.add(item.t);
+        out.push(item);
+      }
+    };
+    for (let slot = 0; out.length < 4 && slot < 4; slot++) {
+      for (const id of parsed.topics) {
+        if (out.length < 4) add(POOLS[id][slot]);
+      }
+    }
+    add(POOLS[parsed.topics[0]][4]);
+    add(POOLS[parsed.topics[parsed.topics.length - 1]][5]);
+    return out;
+  }
+
+  function evaluate(item, parsed) {
+    if (parsed.noLoud && item.loud) return "CUT · " + item.loud;
+    if (parsed.maxMin !== null && item.m >= parsed.maxMin) {
+      const dur = item.m >= 60 ? Math.floor(item.m / 60) + "h+" : item.d;
+      return "CUT · " + dur;
+    }
+    return null;
+  }
+
+  function summaryNote(parsed, kept, cut, cards) {
+    if (parsed.mode === "algo") {
+      return "Unsupervised algorithm. Press a word key or type what you want.";
+    }
+    if (kept === 0) {
+      return parsed.mode === "filter"
+        ? "0 of 6 survived. Even the 10h cat failed. Add a topic."
+        : "All six got cut. Try a longer time limit.";
+    }
+    if (parsed.mode === "filter") {
+      if (kept === 1 && cards.some((c) => !c.reason && c.item.a === "cat")) {
+        return (
+          cut +
+          " of 6 cut from the algorithm’s feed. Only the 10h cat survived."
+        );
+      }
+      return (
+        cut + " of 6 algorithm guesses cut. Add a topic to replace the rest."
+      );
+    }
+    if (cut > 0) {
+      return (
+        kept +
+        " kept, " +
+        cut +
+        " cut by your words. Click any frame to inspect."
+      );
+    }
+    if (parsed.topics.includes("cats") && parsed.topics.length === 1) {
+      return "Cats on your terms. Add “under 15m” or “no yelling” to trim outliers.";
+    }
+    return "6 frames matched your words. Try “under 15m” or “no yelling” to cut more.";
+  }
+
+  function syncKeys() {
+    const low = input.value.toLowerCase();
+    keys.forEach((btn) => {
+      const phrase = btn.dataset.phrase;
+      btn.setAttribute("aria-pressed", low.includes(phrase) ? "true" : "false");
+    });
+  }
+
+  function render(customNote) {
+    const parsed = parsePrompt(input.value);
+    const list = pickSix(parsed);
+    let kept = 0;
+    let cut = 0;
+
+    currentCards = list.map((item) => {
+      const reason = evaluate(item, parsed);
+      if (reason) cut++;
+      else kept++;
+      return { item, reason };
+    });
+
+    if (selectedIdx >= currentCards.length) selectedIdx = -1;
+
+    currentCards.forEach(({ item, reason }, i) => {
+      const btn = framesEl.children[i] || document.createElement("button");
+      btn.type = "button";
+      btn.className = "tq-frame" + (reason ? " is-cut" : "");
+      btn.setAttribute("aria-pressed", i === selectedIdx ? "true" : "false");
+      btn.setAttribute(
+        "aria-label",
+        (reason ? reason + ": " : "") +
+          item.t +
+          ", " +
+          item.c +
+          ", " +
+          item.v +
+          ", " +
+          item.d,
+      );
+      btn.innerHTML =
+        '<span class="tq-art">' +
+        renderArt(item.a) +
+        '<span class="tq-idx">0' +
+        (i + 1) +
+        "</span>" +
+        '<span class="tq-dur">' +
+        item.d +
+        "</span>" +
+        '<span class="tq-slash" aria-hidden="true"><span class="tq-stamp"></span></span>' +
+        "</span>" +
+        '<span class="tq-meta">' +
+        '<span class="tq-title"></span>' +
+        '<span class="tq-sub"></span>' +
+        "</span>";
+      btn.querySelector(".tq-stamp").textContent = reason || "";
+      btn.querySelector(".tq-title").textContent = item.t;
+      btn.querySelector(".tq-sub").textContent = item.c + " · " + item.v;
+      btn.onclick = () => {
+        selectedIdx = selectedIdx === i ? -1 : i;
+        updateSelection();
+      };
+      if (!btn.isConnected) framesEl.append(btn);
+    });
+
+    if (parsed.mode === "algo") {
+      meterEl.textContent = "ALGO · 6 GUESSES";
+      meterEl.dataset.mode = "algo";
+    } else if (kept === 0) {
+      meterEl.textContent = "0 KEPT · 6 CUT";
+      meterEl.dataset.mode = "empty";
+    } else {
+      meterEl.textContent = kept + " KEPT · " + cut + " CUT";
+      meterEl.dataset.mode = "words";
+    }
+
+    noteEl.textContent =
+      customNote || summaryNote(parsed, kept, cut, currentCards);
+    syncKeys();
+  }
+
+  function updateSelection() {
+    [...framesEl.children].forEach((btn, i) => {
+      btn.setAttribute("aria-pressed", i === selectedIdx ? "true" : "false");
+    });
+    if (selectedIdx < 0) {
+      const parsed = parsePrompt(input.value);
+      const cut = currentCards.filter((c) => c.reason).length;
+      noteEl.textContent = summaryNote(
+        parsed,
+        currentCards.length - cut,
+        cut,
+        currentCards,
+      );
+      return;
+    }
+    const { item, reason } = currentCards[selectedIdx];
+    if (reason) {
+      noteEl.textContent =
+        "Blocked (" +
+        reason.replace("CUT · ", "") +
+        "): “" +
+        item.t +
+        "” stays off your strip.";
+    } else if (!input.value.trim()) {
+      noteEl.textContent =
+        "Algorithm guess: “" +
+        item.t +
+        "” (" +
+        item.d +
+        "). Describe your feed to evict it.";
+    } else {
+      noteEl.textContent =
+        "Selected: “" +
+        item.t +
+        "” (" +
+        item.d +
+        "). Ends cleanly—no autoplay.";
+    }
+  }
+
+  keys.forEach((btn) => {
+    btn.onclick = () => {
+      const phrase = btn.dataset.phrase;
+      const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const has = new RegExp(
+        "(?:^|[\\s,])" + escaped + "(?=$|[\\s,])",
+        "i",
+      ).test(input.value);
+      if (has) {
+        input.value = input.value
+          .replace(
+            new RegExp("(?:^|,\\s*|\\s+)" + escaped + "(?=$|\\s|,)", "gi"),
+            "",
+          )
+          .replace(/\s*,\s*,+/g, ", ")
+          .replace(/^[\s,]+|[\s,]+$/g, "");
+      } else {
+        const cur = input.value.trim().replace(/,+$/, "");
+        input.value = cur ? cur + ", " + phrase : phrase;
+      }
+      selectedIdx = -1;
+      render();
+    };
+  });
+
+  input.addEventListener("input", () => {
+    selectedIdx = -1;
+    render();
+  });
+
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      framesEl.firstElementChild?.focus();
+    }
+  });
+
+  resetBtn.onclick = () => {
+    const hadText = input.value.trim().length > 0;
+    input.value = "";
+    selectedIdx = -1;
+    render(
+      hadText
+        ? "Back to the algorithm’s guesses. Press a word key or type a feed to evict it."
+        : "Already on unsupervised algorithm guesses. Press any word key to take over.",
+    );
+  };
+
+  render();
+}};
+// Hosted project routes have standalone HTML pages. A local copy of the
+// index can open the same games using fragments without reading other files.
+const home = document.querySelector("#workbench");
+const pages = new Map(
+  [...document.querySelectorAll("[data-page]")].map((page) => [
+    page.dataset.page,
+    page,
+  ]),
+);
+const initialized = new Set();
+function activate(page) {
+  if (initialized.has(page)) return;
+  players[page.dataset.page](page.querySelector("section"));
+  initialized.add(page);
+}
+if (!home) {
+  const page = pages.values().next().value;
+  activate(page);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") page.querySelector("[data-desk]").click();
+  });
+  return;
+}
+
+const machine = home.querySelector(".qmatq");
+const desk = home.querySelector("#night");
+const switcher = home.querySelector(".change-view");
+const manager = home.querySelector("#service");
+const title = document.title;
+let current = null;
+let origin = null;
+let scrollPosition = 0;
+switcher.hidden = false;
+
+function showHome(onDesk) {
+  machine.hidden = onDesk;
+  desk.hidden = !onDesk;
+  switcher.textContent = onDesk ? "← Q-MAT" : "Original desk →";
+  switcher.href = onDesk ? "#machine" : "#desk";
+  document.title = onDesk ? "q’s desk · Night shift" : title;
+}
+
+function restore() {
+  const url = new URL(location.href);
+  const name =
+    url.hash.slice(1) ||
+    url.pathname
+      .split("/")
+      .pop()
+      .replace(/\.html$/, "");
+  const page = pages.get(name) ?? null;
+  if (manager.open) manager.close();
+  if (!page) showHome(name === "desk");
+  if (current === page) return;
+  if (current) current.hidden = true;
+  if (page) {
+    home.hidden = true;
+    page.hidden = false;
+    const fromDesk = history.state?.fromDesk;
+    const back = page.querySelector("[data-desk]");
+    back.textContent = fromDesk ? "← Desk" : "← Q-MAT";
+    back.href = fromDesk ? "index.html#desk" : "index.html";
+    activate(page);
+    document.title = page.dataset.page + " · q’s projects";
+    page.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  } else {
+    home.hidden = false;
+    machine.dispatchEvent(
+      new CustomEvent("visit", { detail: current.dataset.page }),
+    );
+    window.scrollTo(0, scrollPosition);
+    if (origin?.isConnected) origin.focus({ preventScroll: true });
+  }
+  current = page;
+}
+function back() {
+  if (history.state?.nightShift) history.back();
+  else {
+    history.replaceState(null, "", location.href.split("#")[0]);
+    restore();
+  }
+}
+document.addEventListener("click", (e) => {
+  if (
+    e.defaultPrevented ||
+    e.button !== 0 ||
+    e.metaKey ||
+    e.ctrlKey ||
+    e.shiftKey ||
+    e.altKey
+  )
+    return;
+  const a = e.target.closest("a");
+  if (!a || a.target) return;
+  if (current && a.hasAttribute("data-desk")) {
+    e.preventDefault();
+    back();
+    return;
+  }
+  if (a === switcher) {
+    e.preventDefault();
+    history.replaceState(null, "", a.getAttribute("href"));
+    restore();
+    window.scrollTo(0, 0);
+    const first = desk.hidden
+      ? machine.querySelector("a")
+      : desk.querySelector(".spot");
+    first.focus({ preventScroll: true });
+    return;
+  }
+  const page = pages.get(a.dataset.project);
+  if (!page) return;
+  const route =
+    location.protocol === "file:"
+      ? "#" + a.dataset.project
+      : a.getAttribute("href");
+  try {
+    history.pushState({ nightShift: true, fromDesk: !desk.hidden }, "", route);
+  } catch {
+    return;
+  }
+  e.preventDefault();
+  origin = manager.open ? machine.querySelector(".manager-call") : a;
+  scrollPosition = window.scrollY;
+  restore();
+});
+document.addEventListener("keydown", (e) => {
+  if (current && e.key === "Escape" && !e.defaultPrevented) {
+    e.preventDefault();
+    back();
+  }
+});
+window.addEventListener("popstate", restore);
+window.addEventListener("hashchange", restore);
+restore();
+
+})();
+    </script>
+  </body>
+</html>

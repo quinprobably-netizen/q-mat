@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>omarchy-fans · q’s projects</title>
+    <meta
+      name="description"
+      content="Draw fan curves for motherboard fans and Intel Arc graphics cards."
+    />
+    <meta name="theme-color" content="#100f22" />
+    <meta name="referrer" content="no-referrer" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23100f22' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23ffbd78' d='M3 4h10v10h-2v-3H3z'/%3E%3Cpath fill='%23100f22' d='M5 6h6v3H5z'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+  font-family: "Adwaita Sans", system-ui, sans-serif;
+  color-scheme: dark;
+  --desk: #100f22;
+  --edge: #403148;
+  --cream: #fff3ce;
+  --amber: #ffcf80;
+  --ice: #9fd6eb;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--cream);
+  background: #0d0c19;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.study {
+  container-type: inline-size;
+  width: min(100%, 1080px);
+  margin: 0 auto;
+}
+@media (min-width: 700px) {
+  .study {
+    width: min(94%, 1080px);
+    margin: 18px auto;
+  }
+}
+@media (min-width: 700px) and (max-height: 590px) {
+  .study {
+    margin: 4px auto;
+    max-width: 800px;
+  }
+}
+@media (min-width: 700px) and (min-height: 880px) {
+  .study {
+    margin-top: 48px;
+  }
+}
+#projects {
+  color: var(--cream);
+  font-size: clamp(15px, 1.8cqi, 18px);
+  border-top: 1px solid var(--edge);
+}
+#projects summary {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
+  list-style: none;
+  min-height: 50px;
+  padding: 12px 4cqi;
+  color: var(--ice);
+  font-weight: 500;
+}
+#projects summary::-webkit-details-marker {
+  display: none;
+}
+#projects summary::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  transform: translateY(-2px) rotate(45deg);
+}
+#projects[open] summary::before {
+  transform: translateY(2px) rotate(225deg);
+}
+#projects summary:is(:hover, :focus-visible) {
+  color: var(--cream);
+}
+#projects ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+#projects li {
+  border-top: 1px solid #30283d;
+}
+#projects a {
+  display: grid;
+  grid-template-columns: minmax(205px, 29%) 1fr auto;
+  align-items: baseline;
+  padding: 15px 4cqi;
+  gap: 16px;
+  line-height: 1.45;
+}
+#projects a:is(:hover, :focus-visible) {
+  background: #201a31;
+  text-decoration: none;
+}
+#projects a:is(:hover, :focus-visible) span:first-child {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#projects span:first-child {
+  font-weight: 500;
+  color: var(--ice);
+}
+#projects span:nth-child(2) {
+  color: #e0d8cf;
+  font-size: 0.94em;
+}
+#projects small {
+  color: #c9bbc7;
+  font-weight: 400;
+  margin-left: 10px;
+}
+#projects span:last-child {
+  color: var(--amber);
+}
+#projects :focus-visible {
+  outline-offset: -3px;
+}
+@container (max-width:690px) {
+  #projects a {
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
+  }
+  #projects span:nth-child(2) {
+    grid-area: 2/1/3/3;
+  }
+  #projects span:last-child {
+    grid-area: 1/2;
+  }
+}
+[hidden] {
+  display: none !important;
+}
+.game {
+  max-width: 960px;
+  overflow: clip;
+}
+.game:focus {
+  outline: none;
+}
+.game a:focus-visible {
+  outline-offset: 0;
+}
+.game a[data-desk] {
+  cursor: pointer;
+}
+.game .plain {
+  padding: 24px;
+  background: var(--desk);
+}
+.game .plain a {
+  display: inline-block;
+  color: var(--ice);
+  padding: 10px 16px 10px 0;
+}
+
+.pixel-scene {
+  color: var(--paper, #fff0d2);
+  background: var(--night, #141329);
+  font:
+    clamp(15px, 2.25cqi, 18px)/1.4 "Adwaita Sans",
+    system-ui,
+    sans-serif;
+}
+.pixel-scene a,
+.pixel-scene button {
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  color: inherit;
+  padding: 10px 0;
+  border: 0;
+  text-decoration: none;
+}
+.pixel-scene canvas {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+}
+.pixel-scene .head,
+.pixel-scene .tail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 4cqi;
+  justify-content: space-between;
+}
+.pixel-scene .head [data-desk],
+.pixel-scene .tail a {
+  color: var(--ice, #9ae6ec);
+  white-space: nowrap;
+}
+.pixel-scene .head a:not([data-desk]) {
+  color: #ffce8a;
+  white-space: nowrap;
+}
+.pixel-scene a:hover,
+.pixel-scene .head [data-desk]:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.pixel-scene h2 {
+  margin: 0;
+  font-size: clamp(20px, 3.6cqi, 30px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.pixel-scene p {
+  margin: 0;
+  text-wrap: pretty;
+}
+.pixel-scene .tail {
+  padding-block: 12px 16px;
+  gap: 24px;
+  align-items: baseline;
+}
+.pixel-scene .tail p {
+  font-size: 0.95em;
+  color: #e4dceb;
+  max-width: 56ch;
+}
+.pixel-scene .action {
+  background: var(--key, #ffd88b);
+  color: #21162f;
+  padding: 9px 16px;
+  box-shadow: 0 3px var(--edge, #9b5c54);
+  font-weight: 500;
+}
+.pixel-scene .action:active {
+  transform: translateY(2px);
+}
+.pixel-scene button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+@container (max-width:525px) {
+  .pixel-scene .head {
+    font-size: 14px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .pixel-scene .tail {
+    display: block;
+    padding: 12px 5cqi;
+  }
+  .pixel-scene .tail a {
+    display: inline-block;
+  }
+  .pixel-scene .action {
+    padding: 9px 11px;
+  }
+}
+
+.wind {
+  --night: #161523;
+  --ice: #8bddd9;
+  --key: #ffd482;
+}
+.wind .curve {
+  position: relative;
+  margin: 0 5cqi 0 13cqi;
+  height: clamp(94px, 14cqi, 150px);
+  color: #f6d993;
+}
+.wind .plot {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  inset: 0;
+  touch-action: pan-x;
+}
+.wind .point {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  touch-action: none;
+  cursor: ns-resize;
+  display: grid;
+  place-items: center;
+}
+.wind .point::after {
+  content: "";
+  width: 13px;
+  height: 13px;
+  background: var(--key);
+  border: 3px solid #261b30;
+  outline: 1px solid var(--key);
+}
+.wind .point:is(:hover, :focus-visible)::after,
+.wind .point[data-active]::after {
+  background: #9af3e7;
+  outline-color: #9af3e7;
+}
+.wind .ax {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 5cqi 0 13cqi;
+  position: relative;
+  height: 32px;
+  margin-top: 8px;
+  font-size: 14px;
+}
+.wind .ax button {
+  position: absolute;
+  transform: translateX(-50%);
+  padding: 6px 4px;
+  color: #fce6b9;
+}
+.wind .ax button[aria-pressed="true"] {
+  color: #92f3e3;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.wind .curve small {
+  position: absolute;
+  right: calc(100% + 4px);
+  font-size: 12px;
+  color: #b3aec7;
+}
+.wind .curve small:first-of-type {
+  top: -5px;
+}
+.wind .curve small:last-of-type {
+  bottom: -5px;
+}
+.wind .controls {
+  padding: 14px 4cqi 10px;
+  background: #241e34;
+}
+.wind .readout {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+  justify-content: space-between;
+}
+.wind output {
+  color: #97f7e1;
+  font-variant-numeric: tabular-nums;
+}
+.wind .controls button.reset {
+  color: #ffcb87;
+  padding: 0;
+}
+.wind .readout > span {
+  flex: 1;
+  color: #ddd2e7;
+  font-size: 0.94em;
+}
+@container (max-width:525px) {
+  .wind .readout {
+    flex-wrap: wrap;
+    gap: 4px 14px;
+  }
+  .wind .readout > span {
+    flex-basis: 100%;
+    order: 3;
+  }
+  .wind h2 {
+    order: 3;
+    width: 100%;
+    font-size: 19px;
+    padding-bottom: 5px;
+  }
+  .wind .controls {
+    padding: 10px 5cqi;
+  }
+  .wind .curve small {
+    right: calc(100% + 3px);
+    font-size: 11px;
+  }
+  .wind .head {
+    gap: 3px;
+  }
+  .wind .ax {
+    font-size: 13px;
+  }
+}
+
+    </style>
+  <noscript><style>.game > section, .game > .sr-only {display:none}</style></noscript>
+  </head>
+  <body>
+    <main class="study game" tabindex="-1" data-page="omarchy-fans" ><h1 class="sr-only">omarchy-fans · q’s projects</h1><noscript><div class="plain"><a href="index.html">← Q-MAT</a><h1>omarchy-fans</h1><p>Draw fan curves for motherboard fans and Intel Arc graphics cards.</p><a href="https://github.com/quinprobably-netizen/omarchy-fans" target="_blank" rel="noopener noreferrer">GitHub ↗</a> <a href="https://buymeacoffee.com/Q_theagenticidiot" target="_blank" rel="noopener noreferrer">Buy q a coffee ↗</a></div></noscript><section class="pixel-scene wind" aria-label="Fan curve wind tunnel">
+  <div class="head">
+    <a data-desk href="index.html">← Q-MAT</a>
+    <h2>omarchy-fans</h2>
+    <a href="https://buymeacoffee.com/Q_theagenticidiot" target="_blank" rel="noopener noreferrer">Buy q a coffee ↗</a>
+  </div>
+  <canvas
+    width="360"
+    height="90"
+    role="img"
+    aria-label="A very large test fan and one very fluffy cat in a wind tunnel."
+  ></canvas>
+  <div class="controls">
+    <div class="readout">
+      <output aria-live="polite"></output
+      ><span>Drag a point to change the breeze.</span
+      ><button class="reset">Reset</button>
+    </div>
+    <div class="curve">
+      <small>100%</small><small>0%</small>
+      <svg
+        class="plot"
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          stroke="#54425d"
+          stroke-width="1"
+          vector-effect="non-scaling-stroke"
+          d="M0 0H100M0 25H100M0 50H100M0 75H100M0 100H100M0 0V100M33.33 0V100M66.67 0V100M100 0V100"
+        />
+        <path class="fill" fill="#ffba6624" />
+        <path
+          class="stroke"
+          stroke="#ffcd75"
+          stroke-width="3"
+          vector-effect="non-scaling-stroke"
+          fill="none"
+        />
+      </svg>
+    </div>
+    <div class="ax"></div>
+  </div>
+  <div class="tail">
+    <p>
+      Draw a fan curve for your motherboard or Intel Arc card in Omarchy. The
+      cat is standing in for a noise meter.
+    </p>
+    <a href="https://github.com/quinprobably-netizen/omarchy-fans" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </div>
+</section>
+</main>
+    <script>
+      (() => {
+"use strict";
+function pixels(root) {
+  // Pixel primitives shared only at assembly time. Each page draws independently.
+  const $ = (s) => root.querySelector(s),
+    all = (s) => [...root.querySelectorAll(s)],
+    canvas = $("canvas"),
+    g = canvas.getContext("2d");
+  const r = (x, y, w, h, c) => {
+    g.fillStyle = c;
+    g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+  };
+  const line = (x, y, u, v, c, w = 1) => {
+    let m = Math.max(Math.abs(u - x), Math.abs(v - y), 1);
+    for (let i = 0; i <= m; i++)
+      r(x + ((u - x) * i) / m, y + ((v - y) * i) / m, w, w, c);
+  };
+  const disk = (x, y, a, c) => {
+    for (let j = -a; j <= a; j++) {
+      let w = Math.round(Math.sqrt(a * a - j * j));
+      r(x - w, y + j, 2 * w + 1, 1, c);
+    }
+  };
+  const frame = (x, y, w, h, bg, color, t = 1) => {
+    r(x, y, w, h, color);
+    r(x + t, y + t, w - 2 * t, h - 2 * t, bg);
+  };
+  const stamp = (x, y, s, colors, z = 1) =>
+    s.split("/").forEach((row, j) =>
+      Array.from(row, (ch, i) => {
+        if (colors[ch]) r(x + i * z, y + j * z, z, z, colors[ch]);
+      }),
+    );
+  function sky(h, colors, seed = 31) {
+    const rand = (m) => (
+      (seed = (seed * 16807) % 2147483647),
+      Math.floor((seed * m) / 2147483647)
+    );
+    colors.forEach((c, i) => {
+      let y = Math.floor((h * i) / colors.length);
+      r(0, y, 360, h - y, c);
+      for (let j = 0; j < 50; j++) r(rand(360), y - rand(3), rand(12), 1, c);
+    });
+    for (let j = 0; j < 90; j++) {
+      let x = rand(360),
+        y = rand(h / 2);
+      r(x, y, 1, 1, "#fcd8ad");
+      if (j % 13 === 0) {
+        r(x - 1, y, 3, 1, "#fff4bf");
+        r(x, y - 1, 1, 3, "#fff4bf");
+      }
+    }
+  }
+  return { $, all, canvas, g, r, line, disk, frame, stamp, sky };
+}
+
+const players = {"omarchy-fans": function play(root) {
+  const { $, all, canvas, g, r, line, disk, frame, stamp, sky } = pixels(root);
+  const ink = "#19182a",
+    steel = "#737692",
+    edge = "#a7ced1",
+    yellow = "#ffc958",
+    mint = "#85efda",
+    ginger = "#ee8245",
+    fur = "#ffb752",
+    warm = "#fff0c4";
+  let speed = [20, 40, 65, 90],
+    active = 2,
+    turn = 0;
+  function draw(strength) {
+    const k = strength / 100;
+    r(0, 0, 360, 90, "#33354b");
+    for (let i = 0; i < 10; i++) {
+      r(i * 42, 0, 40, 75, "#484558");
+      r(i * 42, 1, 39, 1, "#68586b");
+      for (let x of [3, 35]) {
+        r(i * 42 + x, 4, 2, 2, ink);
+        r(i * 42 + x, 69, 2, 2, ink);
+      }
+    }
+    for (let j = 0; j < 3; j++) {
+      r(112 + 76 * j, 4, 52, 6, ink);
+      r(114 + 76 * j, 5, 48, 3, warm);
+    }
+    r(0, 76, 360, 14, ink);
+    r(0, 77, 360, 2, edge);
+    for (let i = 0; i < 360; i += 12)
+      for (let j = 0; j < 6; j++) r(i - j, 82 + j, 6, 1, "#c18946");
+    for (let j = 0; j < 7; j++) {
+      const x = 77 + j * 9,
+        y = 24 + j * 6;
+      for (let i = 0; i < k * 160; i += 2)
+        if ((i + j * 4) % 40 < 30)
+          r(
+            x + i,
+            y + Math.sin((i + j * 12) / 14) * k * 4,
+            2,
+            1,
+            j % 2 ? edge : mint,
+          );
+    }
+    r(3, 20, 47, 42, ink);
+    r(0, 24, 42, 35, steel);
+    for (let i = 0; i < 4; i++) r(6, 29 + i * 7, 20, 3, ink);
+    r(23, 68, 53, 9, ink);
+    for (let [a, c] of [
+      [36, ink],
+      [33, edge],
+      [31, steel],
+      [29, ink],
+      [26, "#303148"],
+    ])
+      disk(50, 38, a, c);
+    for (let i = 0; i < 7; i++) {
+      for (let j = 4; j < 25; j++) {
+        let a = (i * Math.PI * 2) / 7 + turn + j * 0.024;
+        disk(
+          50 + Math.cos(a) * j,
+          38 + Math.sin(a) * j,
+          Math.min(6, Math.ceil(j / 3), 28 - j),
+          i % 2 ? mint : "#58b9b7",
+        );
+      }
+    }
+    disk(50, 38, 10, ink);
+    disk(50, 38, 6, yellow);
+    disk(50, 38, 2, ink);
+    // The paper stays on the bench until the selected point lifts it.
+    for (let i = 0; i < 3; i++) {
+      g.save();
+      g.translate(
+        109 + i * 19 + k * (33 + 12 * i),
+        74 - Math.max(0, k - 0.12) * (53 + 9 * i),
+      );
+      g.rotate(k * (i % 2 ? -0.8 : 1.1) + i * 0.12);
+      r(-10, -5, 22, 11, ink);
+      r(-10, -6, 21, 10, i % 2 ? yellow : warm);
+      for (let j = 0; j < 3; j++) r(-7, -4 + j * 2, 12 - j, 1, steel);
+      g.restore();
+    }
+    const x = 190 + Math.round(98 * k * k),
+      y = 57 - Math.max(0, k - 0.76) * 52;
+    r(x - 22, 74, 58, 2, ink);
+    for (let j = 0; j < 34; j++)
+      disk(
+        x + 16 + j,
+        y + 11 - Math.sin(j / 10) * 8 - j * k * 0.41,
+        4,
+        j < 29 ? ginger : warm,
+      );
+    disk(x + 9, y, 17, ink);
+    disk(x + 9, y, 15, ginger);
+    for (let j = 0; j < 3; j++) r(x + 4 + j * 6, y - 12, 3, 7, "#b84c36");
+    for (let j of [-13, 10]) {
+      r(x + j, y + 6, 9, 12, ginger);
+      r(x + j - 2, y + 14, 11, 4, warm);
+    }
+    // Scarf and whiskers respond to the curve.
+    for (let i = 0; i < 18 + 38 * k; i++) {
+      let yy = y + Math.sin(i / 7 + k * 6) * 4 - i * 0.13 * k;
+      r(x + 1 + i, yy, 1, 7, "#ff5f68");
+      r(x + 1 + i, yy, 1, 2, "#ffc1a0");
+    }
+    r(x - 18, y + 2, 23, 5, "#ef4756");
+    const cx = x - 9 + 5 * k,
+      cy = y - 9;
+    disk(cx, cy, 16, ink);
+    disk(cx, cy, 14, fur);
+    for (let s of [-1, 1]) {
+      for (let i = 0; i < 11; i++) {
+        r(
+          cx + 13 * s - i * (s > 0 ? 1 : 0) + 5 * k,
+          cy - 21 + i,
+          i + 1,
+          1,
+          fur,
+        );
+      }
+      r(cx + s * 7 - 2, cy - 3, 4, 5, ink);
+      if (k > 0.75) r(cx + s * 7 - 3, cy - 3, 6, 3, fur);
+      disk(cx + s * 4, cy + 6, 5, warm);
+      for (let i of [3, 6])
+        line(
+          cx + s * 6,
+          cy + i,
+          cx + s * 23 + Math.floor(12 * k),
+          cy + i - 4 * k,
+          warm,
+        );
+    }
+    r(cx - 2, cy + 2, 5, 3, ink);
+    r(cx - 4, cy - 13, 3, 5, ginger);
+    r(cx + 2, cy - 13, 3, 5, ginger);
+    if (k > 0.83) {
+      r(cx - 2, cy + 7, 5, 4, ink);
+      r(cx - 1, cy + 9, 3, 2, "#eb6880");
+    }
+  }
+  const temp = [30, 50, 70, 90],
+    plot = $(".curve"),
+    keys = [];
+  function update() {
+    const path = speed
+      .map((v, i) => (i ? "L" : "M") + (i * 100) / 3 + " " + (100 - v))
+      .join(" ");
+    $(".stroke").setAttribute("d", path);
+    $(".fill").setAttribute("d", path + " L100 100 H0Z");
+    keys.forEach((b, i) => {
+      b.style.top = 100 - speed[i] + "%";
+      b.setAttribute("aria-valuenow", speed[i]);
+      b.setAttribute("aria-valuetext", speed[i] + "%");
+      b.toggleAttribute("data-active", i === active);
+    });
+    all(".ax button").forEach((b, i) =>
+      b.setAttribute("aria-pressed", i === active),
+    );
+    const v = speed[active];
+    $("output").textContent = temp[active] + "°C · " + v + "% fan";
+    $(".readout span").textContent =
+      v >= 85
+        ? "The cat has achieved lift."
+        : v < 25
+          ? "The noise meter is purring."
+          : "Drag a point to change the breeze.";
+    draw(v);
+  }
+  function set(i, value) {
+    active = i;
+    let v = Math.min(100, Math.max(0, Math.round(value / 5) * 5));
+    turn += 0.016 * (v - speed[i]);
+    speed[i] = v;
+    // Keep a nondecreasing temperature curve.
+    speed = speed.map((s, k) => (k < i ? Math.min(v, s) : Math.max(v, s)));
+    update();
+  }
+  temp.forEach((t, i) => {
+    const x = (i * 100) / 3 + "%",
+      b = document.createElement("button"),
+      label = document.createElement("button");
+    b.className = "point";
+    b.setAttribute("aria-orientation", "vertical");
+    b.setAttribute("role", "slider");
+    b.setAttribute("aria-label", "Fan percentage at " + t + "°C");
+    b.style.left = label.style.left = x;
+    label.textContent = t + "°C";
+    function drag(e) {
+      let rect = plot.getBoundingClientRect();
+      set(i, ((rect.bottom - e.clientY) / rect.height) * 100);
+    }
+    b.onpointerdown = (e) => {
+      b.setPointerCapture(e.pointerId);
+      active = i;
+      update();
+    };
+    b.onpointermove = (e) => {
+      if (b.hasPointerCapture(e.pointerId)) drag(e);
+    };
+    b.onclick = label.onclick = () => {
+      active = i;
+      update();
+    };
+    b.onkeydown = (e) => {
+      const val = {
+        ArrowRight: 5,
+        ArrowUp: 5,
+        ArrowLeft: -5,
+        ArrowDown: -5,
+        Home: -100,
+        End: 100,
+      }[e.key];
+      if (val) {
+        e.preventDefault();
+        set(i, speed[i] + val);
+      }
+    };
+    plot.append(b);
+    keys.push(b);
+    $(".ax").append(label);
+  });
+  $(".reset").onclick = () => {
+    speed = [20, 40, 65, 90];
+    active = 2;
+    turn = 0;
+    update();
+  };
+  update();
+}};
+// Hosted project routes have standalone HTML pages. A local copy of the
+// index can open the same games using fragments without reading other files.
+const home = document.querySelector("#workbench");
+const pages = new Map(
+  [...document.querySelectorAll("[data-page]")].map((page) => [
+    page.dataset.page,
+    page,
+  ]),
+);
+const initialized = new Set();
+function activate(page) {
+  if (initialized.has(page)) return;
+  players[page.dataset.page](page.querySelector("section"));
+  initialized.add(page);
+}
+if (!home) {
+  const page = pages.values().next().value;
+  activate(page);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") page.querySelector("[data-desk]").click();
+  });
+  return;
+}
+
+const machine = home.querySelector(".qmatq");
+const desk = home.querySelector("#night");
+const switcher = home.querySelector(".change-view");
+const manager = home.querySelector("#service");
+const title = document.title;
+let current = null;
+let origin = null;
+let scrollPosition = 0;
+switcher.hidden = false;
+
+function showHome(onDesk) {
+  machine.hidden = onDesk;
+  desk.hidden = !onDesk;
+  switcher.textContent = onDesk ? "← Q-MAT" : "Original desk →";
+  switcher.href = onDesk ? "#machine" : "#desk";
+  document.title = onDesk ? "q’s desk · Night shift" : title;
+}
+
+function restore() {
+  const url = new URL(location.href);
+  const name =
+    url.hash.slice(1) ||
+    url.pathname
+      .split("/")
+      .pop()
+      .replace(/\.html$/, "");
+  const page = pages.get(name) ?? null;
+  if (manager.open) manager.close();
+  if (!page) showHome(name === "desk");
+  if (current === page) return;
+  if (current) current.hidden = true;
+  if (page) {
+    home.hidden = true;
+    page.hidden = false;
+    const fromDesk = history.state?.fromDesk;
+    const back = page.querySelector("[data-desk]");
+    back.textContent = fromDesk ? "← Desk" : "← Q-MAT";
+    back.href = fromDesk ? "index.html#desk" : "index.html";
+    activate(page);
+    document.title = page.dataset.page + " · q’s projects";
+    page.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  } else {
+    home.hidden = false;
+    machine.dispatchEvent(
+      new CustomEvent("visit", { detail: current.dataset.page }),
+    );
+    window.scrollTo(0, scrollPosition);
+    if (origin?.isConnected) origin.focus({ preventScroll: true });
+  }
+  current = page;
+}
+function back() {
+  if (history.state?.nightShift) history.back();
+  else {
+    history.replaceState(null, "", location.href.split("#")[0]);
+    restore();
+  }
+}
+document.addEventListener("click", (e) => {
+  if (
+    e.defaultPrevented ||
+    e.button !== 0 ||
+    e.metaKey ||
+    e.ctrlKey ||
+    e.shiftKey ||
+    e.altKey
+  )
+    return;
+  const a = e.target.closest("a");
+  if (!a || a.target) return;
+  if (current && a.hasAttribute("data-desk")) {
+    e.preventDefault();
+    back();
+    return;
+  }
+  if (a === switcher) {
+    e.preventDefault();
+    history.replaceState(null, "", a.getAttribute("href"));
+    restore();
+    window.scrollTo(0, 0);
+    const first = desk.hidden
+      ? machine.querySelector("a")
+      : desk.querySelector(".spot");
+    first.focus({ preventScroll: true });
+    return;
+  }
+  const page = pages.get(a.dataset.project);
+  if (!page) return;
+  const route =
+    location.protocol === "file:"
+      ? "#" + a.dataset.project
+      : a.getAttribute("href");
+  try {
+    history.pushState({ nightShift: true, fromDesk: !desk.hidden }, "", route);
+  } catch {
+    return;
+  }
+  e.preventDefault();
+  origin = manager.open ? machine.querySelector(".manager-call") : a;
+  scrollPosition = window.scrollY;
+  restore();
+});
+document.addEventListener("keydown", (e) => {
+  if (current && e.key === "Escape" && !e.defaultPrevented) {
+    e.preventDefault();
+    back();
+  }
+});
+window.addEventListener("popstate", restore);
+window.addEventListener("hashchange", restore);
+restore();
+
+})();
+    </script>
+  </body>
+</html>

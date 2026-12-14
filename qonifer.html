@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>qonifer · q’s projects</title>
+    <meta
+      name="description"
+      content="Shake the snow off a Christmas tree in a live Android wallpaper."
+    />
+    <meta name="theme-color" content="#100f22" />
+    <meta name="referrer" content="no-referrer" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23100f22' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23ffbd78' d='M3 4h10v10h-2v-3H3z'/%3E%3Cpath fill='%23100f22' d='M5 6h6v3H5z'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+  font-family: "Adwaita Sans", system-ui, sans-serif;
+  color-scheme: dark;
+  --desk: #100f22;
+  --edge: #403148;
+  --cream: #fff3ce;
+  --amber: #ffcf80;
+  --ice: #9fd6eb;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--cream);
+  background: #0d0c19;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.study {
+  container-type: inline-size;
+  width: min(100%, 1080px);
+  margin: 0 auto;
+}
+@media (min-width: 700px) {
+  .study {
+    width: min(94%, 1080px);
+    margin: 18px auto;
+  }
+}
+@media (min-width: 700px) and (max-height: 590px) {
+  .study {
+    margin: 4px auto;
+    max-width: 800px;
+  }
+}
+@media (min-width: 700px) and (min-height: 880px) {
+  .study {
+    margin-top: 48px;
+  }
+}
+#projects {
+  color: var(--cream);
+  font-size: clamp(15px, 1.8cqi, 18px);
+  border-top: 1px solid var(--edge);
+}
+#projects summary {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
+  list-style: none;
+  min-height: 50px;
+  padding: 12px 4cqi;
+  color: var(--ice);
+  font-weight: 500;
+}
+#projects summary::-webkit-details-marker {
+  display: none;
+}
+#projects summary::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  transform: translateY(-2px) rotate(45deg);
+}
+#projects[open] summary::before {
+  transform: translateY(2px) rotate(225deg);
+}
+#projects summary:is(:hover, :focus-visible) {
+  color: var(--cream);
+}
+#projects ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+#projects li {
+  border-top: 1px solid #30283d;
+}
+#projects a {
+  display: grid;
+  grid-template-columns: minmax(205px, 29%) 1fr auto;
+  align-items: baseline;
+  padding: 15px 4cqi;
+  gap: 16px;
+  line-height: 1.45;
+}
+#projects a:is(:hover, :focus-visible) {
+  background: #201a31;
+  text-decoration: none;
+}
+#projects a:is(:hover, :focus-visible) span:first-child {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#projects span:first-child {
+  font-weight: 500;
+  color: var(--ice);
+}
+#projects span:nth-child(2) {
+  color: #e0d8cf;
+  font-size: 0.94em;
+}
+#projects small {
+  color: #c9bbc7;
+  font-weight: 400;
+  margin-left: 10px;
+}
+#projects span:last-child {
+  color: var(--amber);
+}
+#projects :focus-visible {
+  outline-offset: -3px;
+}
+@container (max-width:690px) {
+  #projects a {
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
+  }
+  #projects span:nth-child(2) {
+    grid-area: 2/1/3/3;
+  }
+  #projects span:last-child {
+    grid-area: 1/2;
+  }
+}
+[hidden] {
+  display: none !important;
+}
+.game {
+  max-width: 960px;
+  overflow: clip;
+}
+.game:focus {
+  outline: none;
+}
+.game a:focus-visible {
+  outline-offset: 0;
+}
+.game a[data-desk] {
+  cursor: pointer;
+}
+.game .plain {
+  padding: 24px;
+  background: var(--desk);
+}
+.game .plain a {
+  display: inline-block;
+  color: var(--ice);
+  padding: 10px 16px 10px 0;
+}
+
+.glo {
+  position: relative;
+  background: #0c1b30;
+  color: #e8f2ff;
+  font:
+    clamp(15px, 2.2cqi, 18px)/1.44 "Adwaita Sans",
+    sans-serif;
+  isolation: isolate;
+  overflow: hidden;
+}
+.glo button,
+.glo a {
+  font: inherit;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+  border: none;
+  padding: 9px 0;
+}
+.glo .globe-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 5cqi;
+  position: relative;
+  z-index: 1;
+  align-items: center;
+  color: #bcd9e4;
+}
+.glo .globe-row:not(.globe-footer) a:last-child {
+  color: #ffdf9e;
+}
+.glo .winter {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  image-rendering: pixelated;
+}
+.glo .sill {
+  display: grid;
+  grid-template-columns: 43% 57%;
+  align-items: center;
+  position: relative;
+  padding: 0 0 2cqi;
+}
+.glo .letter {
+  padding: 0 0 3cqi 5cqi;
+}
+.glo h2 {
+  font-weight: 500;
+  margin: 0;
+}
+.glo .letters {
+  width: 95%;
+  display: block;
+  image-rendering: pixelated;
+}
+.glo p {
+  margin: 0.9em 0;
+  color: #e1edf3;
+  text-wrap: pretty;
+  max-width: 30ch;
+}
+.glo .glass {
+  width: 100%;
+  padding: 0;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+.glo .glass canvas {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+}
+.glo .tug {
+  font-weight: 500;
+  background: #ffcf88;
+  color: #271c2d;
+  border-bottom: 4px solid #b76552;
+  padding: 9px 17px;
+}
+.glo .tug:active {
+  transform: translateY(2px);
+}
+.glo .gstatus {
+  margin: 1em 0 0;
+  color: #b8d7df;
+  font-size: 0.92em;
+  min-height: 3em;
+}
+.glo .globe-row [data-desk]:hover,
+.glo .repo:hover {
+  text-decoration: underline;
+}
+.glo .globe-footer {
+  color: #9ce4ef;
+  padding: 0 5cqi 10px;
+}
+.glo .glass:focus-visible {
+  outline-offset: -10px;
+}
+@container (max-width:540px) {
+  .glo .sill {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+  .glo .letter {
+    display: contents;
+  }
+  .glo .letter h2 {
+    order: -2;
+    width: 90%;
+    margin: 3cqi auto 1cqi;
+  }
+  .glo .letters {
+    width: 58%;
+  }
+  .glo .letter p:first-of-type {
+    order: -1;
+    max-width: none;
+    margin: 2cqi 5cqi 0;
+  }
+  .glo .glass {
+    order: -1;
+    width: 90%;
+    max-width: 345px;
+  }
+  .glo .gstatus {
+    max-width: 90%;
+    text-align: center;
+    min-height: 2.8em;
+    margin: 8px 0 0;
+  }
+  .glo .globe-footer {
+    padding-top: 0;
+  }
+}
+
+    </style>
+  <noscript><style>.game > section, .game > .sr-only {display:none}</style></noscript>
+  </head>
+  <body>
+    <main class="study game" tabindex="-1" data-page="qonifer" ><h1 class="sr-only">qonifer · q’s projects</h1><noscript><div class="plain"><a href="index.html">← Q-MAT</a><h1>qonifer</h1><p>Shake the snow off a Christmas tree in a live Android wallpaper.</p><a href="https://github.com/quinprobably-netizen/qonifer" target="_blank" rel="noopener noreferrer">GitHub ↗</a> <a href="https://buymeacoffee.com/Q_theagenticidiot" target="_blank" rel="noopener noreferrer">Buy q a coffee ↗</a></div></noscript><section class="glo" aria-label="Qonifer snow globe">
+  <canvas class="winter" width="360" height="240" aria-hidden="true"></canvas>
+  <div class="globe-row">
+    <a data-desk href="index.html">← Q-MAT</a
+    ><a href="https://buymeacoffee.com/Q_theagenticidiot" target="_blank" rel="noopener noreferrer">Buy q a coffee ↗</a>
+  </div>
+  <div class="sill">
+    <div class="letter">
+      <h2 aria-label="qonifer">
+        <canvas
+          class="letters"
+          width="75"
+          height="19"
+          aria-hidden="true"
+        ></canvas>
+      </h2>
+      <p>
+        A snow globe for your Android home screen. Tap the tree to switch the
+        lights. Shake it to stir up snow.
+      </p>
+      <button class="tug">Shake the globe</button>
+      <p class="gstatus" role="status">Something’s asleep in there.</p>
+    </div>
+    <button class="glass" aria-label="Tap the tree to change its lights">
+      <canvas width="188" height="180" aria-hidden="true"></canvas>
+    </button>
+  </div>
+  <div class="globe-row globe-footer">
+    <a class="repo" href="https://github.com/quinprobably-netizen/qonifer" target="_blank" rel="noopener noreferrer">qonifer on GitHub ↗</a>
+  </div>
+</section>
+</main>
+    <script>
+      (() => {
+"use strict";
+
+const players = {"qonifer": function play(root) {
+  const $ = (s) => root.querySelector(s);
+  const art = $(".glass canvas"),
+    ctx = art.getContext("2d");
+  let g = ctx,
+    seed = 811,
+    count = 0,
+    lights = 0,
+    frame;
+  const rand = (m) => (
+    (seed = (seed * 16807) % 2147483647),
+    Math.floor((seed * m) / 2147483647)
+  );
+  const r = (x, y, w, h, c) => {
+    g.fillStyle = c;
+    g.fillRect(Math.round(x), Math.round(y), w, h);
+  };
+  function d(x, y, a, c) {
+    for (let k = -a; k <= a; k++) {
+      let v = Math.round(Math.sqrt(a * a - k * k));
+      r(x - v, y + k, v * 2 + 1, 1, c);
+    }
+  }
+  function star(x, y, v, c) {
+    r(x - v, y, v * 2 + 1, 1, c);
+    r(x, y - v, 1, v * 2 + 1, c);
+  }
+  g = $(".letters").getContext("2d");
+  const letters = [
+    [0, 0, 15, 17, 17, 17, 15, 1, 1],
+    [0, 0, 14, 17, 17, 17, 14],
+    [0, 0, 30, 17, 17, 17, 17],
+    [4, 0, 4, 4, 4, 4, 4],
+    [6, 8, 30, 8, 8, 8, 8],
+    [0, 0, 14, 17, 31, 16, 15],
+    [0, 0, 23, 24, 16, 16, 16],
+  ];
+  letters.forEach((rows, k) =>
+    rows.forEach((bits, y) => {
+      for (let i = 0; i < 5; i++)
+        if (bits & (16 >> i))
+          r(
+            k * 12 + i * 2 - (k > 3 ? 8 : k === 3 ? 4 : 0),
+            y * 2,
+            2,
+            2,
+            "#ffdfa3",
+          );
+    }),
+  );
+  g = $(".winter").getContext("2d");
+  for (let j = 0; j < 12; j++)
+    r(
+      0,
+      20 * j,
+      360,
+      20,
+      "rgb(" + (12 + j) + " " + (24 + j * 2) + " " + (48 + j * 3) + ")",
+    );
+  for (let i = 0; i < 174; i++) {
+    let x = rand(360),
+      y = rand(230);
+    if (x < 155 && y > 42 && y < 194) continue;
+    star(x, y, i % 15 ? 0 : 1, i % 7 ? "#375476" : "#b4d2dd");
+  }
+  for (let x = 0; x < 360; x++) {
+    let y = 225 - 9 * Math.cos(x / 33) - rand(10);
+    r(x, y, 1, 60, "#183047");
+    r(x, y + rand(9) + 4, 1, 50, "#0a192c");
+  }
+  g = ctx;
+  const tree = document.createElement("canvas");
+  tree.width = 188;
+  tree.height = 180;
+  const bulbs = [
+    ["#ff565c", "#ffbd3f", "#55edef", "#ef84cc"],
+    ["#ffd366", "#ffdb9f", "#ffe997"],
+    ["#64e8f1", "#cddeff", "#9d91fa"],
+  ];
+  function drawTree() {
+    g = tree.getContext("2d");
+    g.clearRect(0, 0, 188, 180);
+    seed = 999;
+    const ice = "#ddefff",
+      night = "#13263c",
+      fir = "#0b3b41";
+    d(94, 80, 76, "#08182a");
+    d(94, 80, 74, "#6097b7");
+    d(94, 80, 73, "#223f62");
+    d(94, 80, 71, "#80c0d1");
+    for (let y = -70; y <= 70; y++) {
+      const v = Math.floor(Math.sqrt(70 * 70 - y * y));
+      r(
+        94 - v,
+        80 + y,
+        v * 2 + 1,
+        1,
+        [
+          "#182d54",
+          "#203f69",
+          "#245780",
+          "#356e94",
+          "#4d90a9",
+          "#77b3bc",
+          "#b2d2d8",
+          "#c5e3ec",
+        ][Math.floor((y + 70) / 18)],
+      );
+    }
+    for (let j = 0; j < 118; j++) {
+      let x = rand(124) - 62,
+        y = rand(102) - 69;
+      if (x * x + y * y < 4250) star(x + 94, y + 80, j % 12 ? 0 : 1, ice);
+    }
+    d(130, 40, 9, "#ffedbf");
+    d(126, 36, 8, "#285882");
+    for (let i = 0; i < 2; i++)
+      for (let x = 25; x <= 163; x++) {
+        const h =
+          78 + i * 17 + Math.sin(x / 10) * 9 + Math.cos(x / 7) * 6 + rand(3);
+        let low = 80 + Math.floor(Math.sqrt(4900 - (94 - x) ** 2));
+        if (low > h) r(x, h, 1, Math.floor(low - h), i ? "#2b6078" : "#477f97");
+        if (low > h + 4 && !i) r(x, h, 1, 1 + rand(4), "#b9dce5");
+      }
+    for (let i = 0; i < 52; i++) {
+      let x = 33 + rand(124),
+        height = 10 + rand(25),
+        y = 106 + rand(7);
+      for (let j = 0; j < height; j++) {
+        let v = Math.floor(j * 0.15);
+        if ((x - 94) ** 2 + (y - j - 80) ** 2 < 3750)
+          r(
+            x - v,
+            y - height + j,
+            2 * v + 1,
+            1,
+            i < 26 ? "#367184" : "#184056",
+          );
+      }
+    }
+    for (let y = 103; y <= 150; y++) {
+      let v = Math.floor(Math.sqrt(4900 - (y - 80) ** 2));
+      r(94 - v, y, v * 2 + 1, 1, y < 111 ? "#a5c9d9" : ice);
+    }
+    for (let x = 44; x < 147; x++)
+      r(x, 114 + Math.sin(x / 12) * 3, 1, 3, "#afcede");
+    r(91, 98, 6, 24, "#603746");
+    for (let level = 5; level >= 0; level--) {
+      const y = 32 + level * 11,
+        wide = 10 + level * 6,
+        deep = 21 + level * 2;
+      for (let x = -wide; x <= wide; x++) {
+        let top = Math.floor(y + (Math.abs(x) * deep * 0.73) / wide + rand(3)),
+          h = Math.floor(
+            y + deep - Math.abs(x) * 0.11 + Math.cos(x / 3) * 2 + rand(4) - top,
+          );
+        r(94 + x, top, 1, h, night);
+        r(94 + x, top, 1, (h * 0.74) | 0, fir);
+        r(94 + x, top, 1, Math.floor(h * 0.5), "#126257");
+        r(94 + x, top, 1, rand(5) + 3, "#85b8c0");
+        r(94 + x, top - 1, 1, 2 + rand(3), ice);
+      }
+      const arc = (x) =>
+        y + deep * 0.55 + 4 * Math.sin(x / 10 + level) + Math.abs(x) * 0.2;
+      for (let x = -wide + 4; x < wide - 3; x++)
+        r(x + 94, arc(x), 1, 1, "#dca249");
+      for (let x = -wide + 6; x < wide - 4; x += 9 + rand(5)) {
+        let t = arc(x),
+          c = bulbs[lights][rand(bulbs[lights].length)];
+        d(x + 94, t, 3, "#243538");
+        d(x + 94, t, 2, c);
+        r(x + 93, t - 1, 2, 1, "#fffaea");
+      }
+    }
+    for (let i = -6; i <= 6; i++) {
+      let w = (1 + (6 - Math.abs(i)) ** 2 / 12) | 0;
+      r(94 - w, 31 + i, 2 * w + 1, 1, "#ffb739");
+    }
+    star(94, 31, 4, "#fff3bd");
+    for (let [x, y] of [
+      [53, 115],
+      [117, 124],
+      [94, 127],
+    ]) {
+      d(x, y, 8, "#edf9ff");
+    }
+    if (count) {
+      const x = 94,
+        y = 119;
+      d(x, y, 11, "#18152a");
+      for (let i = 0; i < 9; i++) {
+        r(x - 10, y - 15 + i, i + 1, 1, "#18152a");
+        r(x + 10 - i, y - 15 + i, i + 1, 1, "#18152a");
+      }
+      for (let s of [-1, 1]) {
+        d(x + s * 5, y, 2, "#ffd77b");
+        r(x + s * 5, y - 2, 1, 5, night);
+        d(x + s * 7, 129, 3, night);
+      }
+      r(x - 1, y + 3, 3, 1, "#ff8d89");
+      if (count > 1) {
+        r(81, 109, 26, 4, "#ff7066");
+        r(85, 105, 15, 4, "#d94d51");
+        r(91, 101, 11, 4, "#ff7066");
+        d(102, 100, 3, "#fff2d7");
+      }
+    } else {
+      d(94, 130, 11, "#aecada");
+      d(94, 132, 11, "#f7fbff");
+    }
+    for (let i = 0; i < 52; i++) {
+      let a = 3.31 + i * 0.023;
+      r(
+        94 + 66 * Math.cos(a),
+        80 + 66 * Math.sin(a),
+        i < 25 ? 2 : 3,
+        2,
+        "#c8e9ef",
+      );
+    }
+    for (let i = 0; i < 18; i++) {
+      let a = 5.9 + i * 0.026;
+      r(94 + 65 * Math.cos(a), 80 + 65 * Math.sin(a), 2, 1, "#a4cedd");
+    }
+    star(45, 35, 4, "#fff8e1");
+    star(154, 111, 3, ice);
+    for (const [y, w, h, c] of [
+      [137, 49, 3, "#321e31"],
+      [140, 53, 3, "#e7a064"],
+      [143, 55, 4, "#794051"],
+      [147, 51, 12, "#482a3b"],
+      [149, 49, 7, "#884857"],
+      [159, 55, 3, "#bc6a53"],
+      [162, 58, 5, "#4a283b"],
+      [167, 56, 3, "#221d31"],
+    ])
+      r(94 - w, y, w * 2, h, c);
+    r(80, 146, 28, 14, "#ffcb7e");
+    r(82, 148, 24, 10, "#ba6950");
+    star(94, 153, 4, "#ffeabb");
+    r(85, 152, 2, 2, "#6f373b");
+    r(101, 152, 2, 2, "#6f373b");
+    g = ctx;
+    g.clearRect(0, 0, 188, 180);
+    g.drawImage(tree, 0, 0);
+  }
+  drawTree();
+  const reduce = matchMedia("(prefers-reduced-motion:reduce)");
+  let origin = null;
+  $(".glass").onpointerdown = (e) => {
+    origin = [e.clientX, e.clientY];
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  $(".glass").onpointercancel = () => (origin = null);
+  $(".glass").onclick = (e) => {
+    if (
+      e.detail &&
+      origin &&
+      Math.abs(e.clientX - origin[0]) > 26 &&
+      Math.abs(e.clientY - origin[1]) < Math.abs(e.clientX - origin[0])
+    ) {
+      origin = null;
+      $(".tug").click();
+      return;
+    }
+    origin = null;
+    lights = (lights + 1) % 3;
+    drawTree();
+    $(".gstatus").textContent = [
+      "Christmas lights. All of them.",
+      "Warm white. Very tasteful.",
+      "Ice blue. The cat has opinions.",
+    ][lights];
+  };
+  $(".tug").onclick = () => {
+    count = (count % 3) + 1;
+    cancelAnimationFrame(frame);
+    drawTree();
+    $(".gstatus").textContent = [
+      "Oh. You woke the cat.",
+      "It found a hat.",
+      "You’re on the naughty list.",
+    ][count - 1];
+    if (reduce.matches) return;
+    const flakes = Array.from({ length: 180 }, () => [
+      rand(136) - 68,
+      rand(124),
+      rand(60) / 10,
+    ]);
+    const start = performance.now();
+    function snow(now) {
+      const t = Math.min(1, (now - start) / 1300);
+      g.clearRect(0, 0, 188, 180);
+      g.drawImage(tree, 0, 0);
+      for (let [x, y, k] of flakes) {
+        const xx = x + 8 * Math.sin(k + t * 6),
+          yy = ((y + t * 84 + k * 4) % 124) - 66;
+        if (xx * xx + yy * yy < 4520 && k > t * t * 6)
+          r(94 + xx, 80 + yy, k > 5 ? 2 : 1, 1, "#ffffff");
+      }
+      if (t < 1) frame = requestAnimationFrame(snow);
+    }
+    frame = requestAnimationFrame(snow);
+    art.animate?.(
+      [
+        { transform: "scale(.92) rotate(-5deg)" },
+        { transform: "scale(.935) rotate(4deg)" },
+        { transform: "scale(.965) rotate(-2deg)" },
+        { transform: "none" },
+      ],
+      { duration: 350 },
+    );
+  };
+}};
+// Hosted project routes have standalone HTML pages. A local copy of the
+// index can open the same games using fragments without reading other files.
+const home = document.querySelector("#workbench");
+const pages = new Map(
+  [...document.querySelectorAll("[data-page]")].map((page) => [
+    page.dataset.page,
+    page,
+  ]),
+);
+const initialized = new Set();
+function activate(page) {
+  if (initialized.has(page)) return;
+  players[page.dataset.page](page.querySelector("section"));
+  initialized.add(page);
+}
+if (!home) {
+  const page = pages.values().next().value;
+  activate(page);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") page.querySelector("[data-desk]").click();
+  });
+  return;
+}
+
+const machine = home.querySelector(".qmatq");
+const desk = home.querySelector("#night");
+const switcher = home.querySelector(".change-view");
+const manager = home.querySelector("#service");
+const title = document.title;
+let current = null;
+let origin = null;
+let scrollPosition = 0;
+switcher.hidden = false;
+
+function showHome(onDesk) {
+  machine.hidden = onDesk;
+  desk.hidden = !onDesk;
+  switcher.textContent = onDesk ? "← Q-MAT" : "Original desk →";
+  switcher.href = onDesk ? "#machine" : "#desk";
+  document.title = onDesk ? "q’s desk · Night shift" : title;
+}
+
+function restore() {
+  const url = new URL(location.href);
+  const name =
+    url.hash.slice(1) ||
+    url.pathname
+      .split("/")
+      .pop()
+      .replace(/\.html$/, "");
+  const page = pages.get(name) ?? null;
+  if (manager.open) manager.close();
+  if (!page) showHome(name === "desk");
+  if (current === page) return;
+  if (current) current.hidden = true;
+  if (page) {
+    home.hidden = true;
+    page.hidden = false;
+    const fromDesk = history.state?.fromDesk;
+    const back = page.querySelector("[data-desk]");
+    back.textContent = fromDesk ? "← Desk" : "← Q-MAT";
+    back.href = fromDesk ? "index.html#desk" : "index.html";
+    activate(page);
+    document.title = page.dataset.page + " · q’s projects";
+    page.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  } else {
+    home.hidden = false;
+    machine.dispatchEvent(
+      new CustomEvent("visit", { detail: current.dataset.page }),
+    );
+    window.scrollTo(0, scrollPosition);
+    if (origin?.isConnected) origin.focus({ preventScroll: true });
+  }
+  current = page;
+}
+function back() {
+  if (history.state?.nightShift) history.back();
+  else {
+    history.replaceState(null, "", location.href.split("#")[0]);
+    restore();
+  }
+}
+document.addEventListener("click", (e) => {
+  if (
+    e.defaultPrevented ||
+    e.button !== 0 ||
+    e.metaKey ||
+    e.ctrlKey ||
+    e.shiftKey ||
+    e.altKey
+  )
+    return;
+  const a = e.target.closest("a");
+  if (!a || a.target) return;
+  if (current && a.hasAttribute("data-desk")) {
+    e.preventDefault();
+    back();
+    return;
+  }
+  if (a === switcher) {
+    e.preventDefault();
+    history.replaceState(null, "", a.getAttribute("href"));
+    restore();
+    window.scrollTo(0, 0);
+    const first = desk.hidden
+      ? machine.querySelector("a")
+      : desk.querySelector(".spot");
+    first.focus({ preventScroll: true });
+    return;
+  }
+  const page = pages.get(a.dataset.project);
+  if (!page) return;
+  const route =
+    location.protocol === "file:"
+      ? "#" + a.dataset.project
+      : a.getAttribute("href");
+  try {
+    history.pushState({ nightShift: true, fromDesk: !desk.hidden }, "", route);
+  } catch {
+    return;
+  }
+  e.preventDefault();
+  origin = manager.open ? machine.querySelector(".manager-call") : a;
+  scrollPosition = window.scrollY;
+  restore();
+});
+document.addEventListener("keydown", (e) => {
+  if (current && e.key === "Escape" && !e.defaultPrevented) {
+    e.preventDefault();
+    back();
+  }
+});
+window.addEventListener("popstate", restore);
+window.addEventListener("hashchange", restore);
+restore();
+
+})();
+    </script>
+  </body>
+</html>

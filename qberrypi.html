@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>qberrypi · q’s projects</title>
+    <meta
+      name="description"
+      content="Turn a Raspberry Pi 3 B+ into a network monitor and ad blocker for the whole house."
+    />
+    <meta name="theme-color" content="#100f22" />
+    <meta name="referrer" content="no-referrer" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23100f22' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23ffbd78' d='M3 4h10v10h-2v-3H3z'/%3E%3Cpath fill='%23100f22' d='M5 6h6v3H5z'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+  font-family: "Adwaita Sans", system-ui, sans-serif;
+  color-scheme: dark;
+  --desk: #100f22;
+  --edge: #403148;
+  --cream: #fff3ce;
+  --amber: #ffcf80;
+  --ice: #9fd6eb;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--cream);
+  background: #0d0c19;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.study {
+  container-type: inline-size;
+  width: min(100%, 1080px);
+  margin: 0 auto;
+}
+@media (min-width: 700px) {
+  .study {
+    width: min(94%, 1080px);
+    margin: 18px auto;
+  }
+}
+@media (min-width: 700px) and (max-height: 590px) {
+  .study {
+    margin: 4px auto;
+    max-width: 800px;
+  }
+}
+@media (min-width: 700px) and (min-height: 880px) {
+  .study {
+    margin-top: 48px;
+  }
+}
+#projects {
+  color: var(--cream);
+  font-size: clamp(15px, 1.8cqi, 18px);
+  border-top: 1px solid var(--edge);
+}
+#projects summary {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
+  list-style: none;
+  min-height: 50px;
+  padding: 12px 4cqi;
+  color: var(--ice);
+  font-weight: 500;
+}
+#projects summary::-webkit-details-marker {
+  display: none;
+}
+#projects summary::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  transform: translateY(-2px) rotate(45deg);
+}
+#projects[open] summary::before {
+  transform: translateY(2px) rotate(225deg);
+}
+#projects summary:is(:hover, :focus-visible) {
+  color: var(--cream);
+}
+#projects ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+#projects li {
+  border-top: 1px solid #30283d;
+}
+#projects a {
+  display: grid;
+  grid-template-columns: minmax(205px, 29%) 1fr auto;
+  align-items: baseline;
+  padding: 15px 4cqi;
+  gap: 16px;
+  line-height: 1.45;
+}
+#projects a:is(:hover, :focus-visible) {
+  background: #201a31;
+  text-decoration: none;
+}
+#projects a:is(:hover, :focus-visible) span:first-child {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#projects span:first-child {
+  font-weight: 500;
+  color: var(--ice);
+}
+#projects span:nth-child(2) {
+  color: #e0d8cf;
+  font-size: 0.94em;
+}
+#projects small {
+  color: #c9bbc7;
+  font-weight: 400;
+  margin-left: 10px;
+}
+#projects span:last-child {
+  color: var(--amber);
+}
+#projects :focus-visible {
+  outline-offset: -3px;
+}
+@container (max-width:690px) {
+  #projects a {
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
+  }
+  #projects span:nth-child(2) {
+    grid-area: 2/1/3/3;
+  }
+  #projects span:last-child {
+    grid-area: 1/2;
+  }
+}
+[hidden] {
+  display: none !important;
+}
+.game {
+  max-width: 960px;
+  overflow: clip;
+}
+.game:focus {
+  outline: none;
+}
+.game a:focus-visible {
+  outline-offset: 0;
+}
+.game a[data-desk] {
+  cursor: pointer;
+}
+.game .plain {
+  padding: 24px;
+  background: var(--desk);
+}
+.game .plain a {
+  display: inline-block;
+  color: var(--ice);
+  padding: 10px 16px 10px 0;
+}
+
+.pixel-scene {
+  color: var(--paper, #fff0d2);
+  background: var(--night, #141329);
+  font:
+    clamp(15px, 2.25cqi, 18px)/1.4 "Adwaita Sans",
+    system-ui,
+    sans-serif;
+}
+.pixel-scene a,
+.pixel-scene button {
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  color: inherit;
+  padding: 10px 0;
+  border: 0;
+  text-decoration: none;
+}
+.pixel-scene canvas {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+}
+.pixel-scene .head,
+.pixel-scene .tail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 4cqi;
+  justify-content: space-between;
+}
+.pixel-scene .head [data-desk],
+.pixel-scene .tail a {
+  color: var(--ice, #9ae6ec);
+  white-space: nowrap;
+}
+.pixel-scene .head a:not([data-desk]) {
+  color: #ffce8a;
+  white-space: nowrap;
+}
+.pixel-scene a:hover,
+.pixel-scene .head [data-desk]:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.pixel-scene h2 {
+  margin: 0;
+  font-size: clamp(20px, 3.6cqi, 30px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.pixel-scene p {
+  margin: 0;
+  text-wrap: pretty;
+}
+.pixel-scene .tail {
+  padding-block: 12px 16px;
+  gap: 24px;
+  align-items: baseline;
+}
+.pixel-scene .tail p {
+  font-size: 0.95em;
+  color: #e4dceb;
+  max-width: 56ch;
+}
+.pixel-scene .action {
+  background: var(--key, #ffd88b);
+  color: #21162f;
+  padding: 9px 16px;
+  box-shadow: 0 3px var(--edge, #9b5c54);
+  font-weight: 500;
+}
+.pixel-scene .action:active {
+  transform: translateY(2px);
+}
+.pixel-scene button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+@container (max-width:525px) {
+  .pixel-scene .head {
+    font-size: 14px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .pixel-scene .tail {
+    display: block;
+    padding: 12px 5cqi;
+  }
+  .pixel-scene .tail a {
+    display: inline-block;
+  }
+  .pixel-scene .action {
+    padding: 9px 11px;
+  }
+}
+
+.house {
+  --night: #101728;
+  --ice: #8fdfd7;
+  --key: #a2e8c1;
+  --edge: #4e907c;
+}
+.house .roof {
+  position: relative;
+}
+.house .rooms {
+  position: absolute;
+  inset: 31% 3.2% 10%;
+  display: flex;
+  justify-content: space-between;
+  gap: 2.3%;
+}
+.house .rooms button {
+  width: 32%;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  padding: 0;
+  min-width: 0;
+}
+.house .rooms span {
+  background: #112335;
+  color: #b0ffe4;
+  display: block;
+  padding: 4px 9px;
+  border-bottom: 2px solid #518e85;
+  font-size: clamp(13px, 2.15cqi, 17px);
+}
+.house .rooms button[aria-pressed="false"] span {
+  background: #541832;
+  color: #fff3cb;
+  border-color: #fb766a;
+}
+.house .rooms button:hover span {
+  background: #fff0cd;
+  color: #291934;
+}
+.house .switch {
+  display: flex;
+  align-items: center;
+  gap: 4cqi;
+  padding: 14px 4cqi 16px;
+  background: #1d2940;
+}
+.house .switch button {
+  white-space: nowrap;
+}
+.house .switch p {
+  min-height: 2.8em;
+  align-content: center;
+}
+.house h2 small {
+  font-size: 0.62em;
+  color: var(--ice);
+  letter-spacing: 0;
+}
+@container (max-width:525px) {
+  .house .switch {
+    display: block;
+    padding: 14px 5cqi;
+  }
+  .house .switch p {
+    margin-top: 14px;
+  }
+  .house .rooms span {
+    padding: 3px;
+  }
+  .house .rooms {
+    inset: 28% 2% 4%;
+  }
+  .house h2 small {
+    display: none;
+  }
+}
+
+    </style>
+  <noscript><style>.game > section, .game > .sr-only {display:none}</style></noscript>
+  </head>
+  <body>
+    <main class="study game" tabindex="-1" data-page="qberrypi" ><h1 class="sr-only">qberrypi · q’s projects</h1><noscript><div class="plain"><a href="index.html">← Q-MAT</a><h1>qberrypi</h1><p>Turn a Raspberry Pi 3 B+ into a network monitor and ad blocker for the whole house.</p><a href="https://github.com/quinprobably-netizen/qberrypi" target="_blank" rel="noopener noreferrer">GitHub ↗</a> <a href="https://buymeacoffee.com/Q_theagenticidiot" target="_blank" rel="noopener noreferrer">Buy q a coffee ↗</a></div></noscript><section class="pixel-scene house" aria-label="Loquat house">
+  <div class="head">
+    <a data-desk href="index.html">← Q-MAT</a>
+    <h2>loquat <small> / qberrypi</small></h2>
+    <a href="https://buymeacoffee.com/Q_theagenticidiot" target="_blank" rel="noopener noreferrer">Buy q a coffee ↗</a>
+  </div>
+  <div class="roof">
+    <canvas
+      width="360"
+      height="150"
+      role="img"
+      aria-label="Three rooms at night. A TV, computer and phone share one Raspberry Pi."
+    ></canvas>
+    <div class="rooms">
+      <button data-place="TV"><span>TV</span></button>
+      <button data-place="PC"><span>PC</span></button>
+      <button data-place="Phone"><span>Phone</span></button>
+    </div>
+  </div>
+  <div class="switch">
+    <button class="action">Block all ads</button>
+    <p role="status">
+      The cat sold ad space in every room. Pick a device to block its ads.
+    </p>
+  </div>
+  <div class="tail">
+    <p>
+      Loquat runs on a Raspberry Pi and blocks ads across your home network. You
+      can let ads through on specific devices.
+    </p>
+    <a href="https://github.com/quinprobably-netizen/qberrypi" target="_blank" rel="noopener noreferrer">qberrypi ↗</a>
+  </div>
+</section>
+</main>
+    <script>
+      (() => {
+"use strict";
+function pixels(root) {
+  // Pixel primitives shared only at assembly time. Each page draws independently.
+  const $ = (s) => root.querySelector(s),
+    all = (s) => [...root.querySelectorAll(s)],
+    canvas = $("canvas"),
+    g = canvas.getContext("2d");
+  const r = (x, y, w, h, c) => {
+    g.fillStyle = c;
+    g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+  };
+  const line = (x, y, u, v, c, w = 1) => {
+    let m = Math.max(Math.abs(u - x), Math.abs(v - y), 1);
+    for (let i = 0; i <= m; i++)
+      r(x + ((u - x) * i) / m, y + ((v - y) * i) / m, w, w, c);
+  };
+  const disk = (x, y, a, c) => {
+    for (let j = -a; j <= a; j++) {
+      let w = Math.round(Math.sqrt(a * a - j * j));
+      r(x - w, y + j, 2 * w + 1, 1, c);
+    }
+  };
+  const frame = (x, y, w, h, bg, color, t = 1) => {
+    r(x, y, w, h, color);
+    r(x + t, y + t, w - 2 * t, h - 2 * t, bg);
+  };
+  const stamp = (x, y, s, colors, z = 1) =>
+    s.split("/").forEach((row, j) =>
+      Array.from(row, (ch, i) => {
+        if (colors[ch]) r(x + i * z, y + j * z, z, z, colors[ch]);
+      }),
+    );
+  function sky(h, colors, seed = 31) {
+    const rand = (m) => (
+      (seed = (seed * 16807) % 2147483647),
+      Math.floor((seed * m) / 2147483647)
+    );
+    colors.forEach((c, i) => {
+      let y = Math.floor((h * i) / colors.length);
+      r(0, y, 360, h - y, c);
+      for (let j = 0; j < 50; j++) r(rand(360), y - rand(3), rand(12), 1, c);
+    });
+    for (let j = 0; j < 90; j++) {
+      let x = rand(360),
+        y = rand(h / 2);
+      r(x, y, 1, 1, "#fcd8ad");
+      if (j % 13 === 0) {
+        r(x - 1, y, 3, 1, "#fff4bf");
+        r(x, y - 1, 1, 3, "#fff4bf");
+      }
+    }
+  }
+  return { $, all, canvas, g, r, line, disk, frame, stamp, sky };
+}
+
+const players = {"qberrypi": function play(root) {
+  const { $, all, canvas, g, r, line, disk, frame, stamp, sky } = pixels(root);
+  const ink = "#14152c",
+    dark = "#301f3c",
+    wood = "#a4544d",
+    pink = "#f98473",
+    pale = "#ffe4a9",
+    cream = "#fff1c8",
+    mint = "#7ee3bc";
+  const buttons = all("[data-place]"),
+    blocked = [false, false, false];
+  function scene() {
+    sky(134, [
+      "#192145",
+      "#2e3263",
+      "#584779",
+      "#9a5985",
+      "#cc6a7a",
+      "#e68775",
+      "#ffc075",
+    ]);
+    disk(316, 23, 12, cream);
+    disk(320, 19, 10, "#2e3263");
+    for (let x = 0; x < 360; x += 11) {
+      let y = 55 + ((x * 7) % 28);
+      r(x, y, 11, 88, "#362847");
+      r(x + 2, y + 4, 2, 4, pale);
+    }
+    r(0, 132, 360, 20, ink);
+    r(47, 12, 18, 33, ink);
+    r(51, 14, 10, 28, "#9f4e4d");
+    r(45, 10, 22, 6, ink);
+    r(47, 11, 18, 2, pink);
+    for (let j = 0; j < 5; j++) r(51 + 2 * j, 6 - 2 * j, 5, 1, "#b7a1b7");
+    for (let y = 0; y < 37; y++) {
+      const h = 60 + 3.32 * y;
+      r(180 - h, 8 + y, 2 * h, 1, ink);
+      if (y > 2 && y < 31)
+        r(
+          185 - h,
+          8 + y,
+          2 * h - 10,
+          1,
+          y % 6 === 0 ? "#c36956" : y % 6 === 1 ? "#69364a" : "#8f4250",
+        );
+    }
+    for (let i = 0; i < 5; i++)
+      for (let j = -3 - i; j <= 3 + i; j++)
+        r(180 + 19 * j + (i % 2) * 7, 12 + i * 6, 2, 4, "#65324b");
+    r(5, 41, 350, 93, ink);
+    r(7, 39, 346, 3, "#d7785c");
+    for (let col = 0; col < 3; col++) {
+      let x = 12 + col * 114;
+      r(x, 46, 108, 79, ["#73404b", "#45436b", "#674261"][col]);
+      for (let k = 0; k < 18; k++)
+        r(x + k * 6, 46, 1, 69, ["#7e4a51", "#514c74", "#714869"][col]);
+      r(x, 107, 108, 18, "#502c40");
+      r(x, 108, 108, 2, wood);
+      r(x + 4, 49, 100, 6, "#241d35");
+      const c = blocked[col] ? mint : pink;
+      line(x + 54, 132, x + 54, 141, c, 2);
+      line(x + 54, 141, 180, 141, c, 2);
+      for (let j = 0; j < 3; j++) r(x + 45 + j * 8, 129, 4, 2, c);
+    }
+    // The little computer on the roof.
+    frame(156, 15, 48, 21, "#227165", ink, 2);
+    r(161, 18, 10, 14, "#15414a");
+    r(163, 20, 6, 10, mint);
+    for (let j = 0; j < 7; j++) r(174 + j * 3, 18, 2, 2, pale);
+    r(175, 22, 11, 10, ink);
+    r(191, 24, 14, 8, "#c5bfba");
+    r(194, 26, 9, 4, "#403649");
+    for (let i = 0; i < 3; i++)
+      disk(163 + 6 * i, 36, 1, blocked[i] ? mint : pink);
+    // TV, aerials, armchair and a ridiculous number of remotes.
+    line(57, 63, 45, 48, ink, 2);
+    line(57, 63, 69, 50, ink, 2);
+    r(23, 99, 77, 10, dark);
+    r(21, 98, 82, 3, pink);
+    frame(27, 59, 70, 39, "#a46154", ink, 2);
+    frame(30, 62, 56, 32, "#273856", ink, 2);
+    for (let y of [69, 81]) {
+      disk(91, y, 4, ink);
+      disk(91, y, 2, pale);
+    }
+    for (let i = 0; i < 3; i++) r(101 + i * 4, 90 - i * 3, 3, 14, ink);
+    // Desk and keyboard.
+    r(136, 98, 85, 11, ink);
+    r(135, 96, 88, 4, wood);
+    r(169, 86, 16, 10, ink);
+    r(162, 94, 30, 2, ink);
+    frame(143, 56, 69, 36, "#554666", ink, 2);
+    r(147, 60, 61, 28, "#453e70");
+    r(157, 99, 41, 4, "#dec2a1");
+    r(203, 99, 7, 4, "#9f8baa");
+    for (let j = 0; j < 4; j++)
+      r(130, 74 + j * 6, 9, 5, [mint, pink, pale, wood][j]);
+    r(213, 86, 10, 10, pale);
+    r(223, 88, 3, 5, pale);
+    // Nightstand, phone, bed and lamp.
+    r(241, 90, 70, 15, ink);
+    r(240, 94, 71, 14, "#cc7c6b");
+    r(242, 100, 64, 8, "#814460");
+    r(248, 86, 27, 9, cream);
+    r(247, 90, 27, 5, "#e3baa0");
+    frame(286, 53, 29, 49, "#5b506e", ink, 2);
+    r(289, 57, 23, 39, "#34405c");
+    r(298, 98, 5, 1, pale);
+    r(333, 72, 3, 30, ink);
+    r(326, 99, 16, 4, ink);
+    for (let i = 0; i < 16; i++)
+      r(328 - i * 0.4, 57 + i, 13 + i * 0.8, 1, i < 13 ? pale : "#ed9662");
+    // Cat and sponsor copy are pixel art, the buttons describe the ad state.
+    function kitty(x, y, c) {
+      stamp(
+        x,
+        y,
+        "#.....# /##...##/#######/#o###o#/#######/..###..",
+        { "#": ink, o: c },
+        2,
+      );
+    }
+    kitty(254, 76, pale);
+    if (!blocked[0]) {
+      r(32, 64, 52, 28, "#f35868");
+      r(32, 66, 52, 3, pale);
+      r(32, 87, 52, 3, pale);
+      stamp(
+        35,
+        73,
+        "###.#.#.#.#..#./.#..#.#.###.#.#/.#..#.#.###.###/.#..#.#.###.#.#/.#..###.#.#.#.#",
+        { "#": cream },
+        2,
+      );
+      stamp(
+        68,
+        73,
+        "..###.../######.#/##o#####/######.#/..###...",
+        { "#": ink, o: cream },
+        2,
+      );
+    } else {
+      disk(68, 73, 6, pale);
+      for (let j = 0; j < 12; j++) {
+        r(46 - j, 72 + j, 2 * j + 1, 1, "#488f90");
+        r(68 - j, 80 + j, 2 * j + 1, 1, "#23455a");
+      }
+      r(32, 86, 52, 6, "#4ab3b7");
+    }
+    if (!blocked[1]) {
+      for (let i = 0; i < 3; i++) {
+        let x = 148 + i * 8,
+          y = 61 + i * 3;
+        frame(x, y, 41, 20, pale, ink);
+        r(x + 1, y + 1, 39, 4, pink);
+        r(x + 36, y + 2, 2, 2, ink);
+        stamp(
+          x + 4,
+          y + 7,
+          "##..#.#.#.#/##..#.#..#./#.#.#.#..#./##..###..#.",
+          { "#": dark },
+          2,
+        );
+        r(x + 31, y + 7, 3, 5, dark);
+        r(x + 31, y + 14, 3, 2, dark);
+      }
+    } else {
+      r(147, 60, 61, 28, "#14233b");
+      for (let i = 0; i < 5; i++)
+        r(
+          151 + (i % 3) * 4,
+          63 + i * 4,
+          10 + ((i * 13) % 27),
+          2,
+          [mint, pink, pale][i % 3],
+        );
+      kitty(191, 74, mint);
+    }
+    if (!blocked[2]) {
+      r(289, 57, 23, 39, "#fdbe37");
+      r(290, 62, 21, 4, ink);
+      r(290, 88, 21, 4, ink);
+      stamp(
+        293,
+        70,
+        "###.###/#...#.#/###.#.#/..#.#.#/###.###",
+        { "#": ink },
+        2,
+      );
+      r(294, 84, 13, 2, ink);
+    } else {
+      disk(300, 71, 7, mint);
+      disk(303, 68, 6, "#34405c");
+      r(294, 85, 13, 2, cream);
+    }
+  }
+  function update() {
+    const k = blocked.filter(Boolean).length;
+    buttons.forEach((b, i) => {
+      b.setAttribute("aria-pressed", blocked[i]);
+      b.setAttribute("aria-label", "Block ads on " + b.dataset.place);
+      b.firstElementChild.textContent =
+        b.dataset.place + (blocked[i] ? " ✓" : "");
+    });
+    $(".action").textContent = k === 3 ? "Allow all ads" : "Block all ads";
+    $("[role=status]").textContent = [
+      "The cat sold ad space in every room. Pick a device to block its ads.",
+      "One screen is ad-free. The cat still has two sources of income.",
+      "One sponsorship left. The cat is reviewing its options.",
+      "No ads. The cat would like to talk about your business model.",
+    ][k];
+    scene();
+  }
+  buttons.forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        blocked[i] = !blocked[i];
+        update();
+      }),
+  );
+  $(".action").onclick = () => {
+    blocked.fill(!blocked.every(Boolean));
+    update();
+  };
+  update();
+}};
+// Hosted project routes have standalone HTML pages. A local copy of the
+// index can open the same games using fragments without reading other files.
+const home = document.querySelector("#workbench");
+const pages = new Map(
+  [...document.querySelectorAll("[data-page]")].map((page) => [
+    page.dataset.page,
+    page,
+  ]),
+);
+const initialized = new Set();
+function activate(page) {
+  if (initialized.has(page)) return;
+  players[page.dataset.page](page.querySelector("section"));
+  initialized.add(page);
+}
+if (!home) {
+  const page = pages.values().next().value;
+  activate(page);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") page.querySelector("[data-desk]").click();
+  });
+  return;
+}
+
+const machine = home.querySelector(".qmatq");
+const desk = home.querySelector("#night");
+const switcher = home.querySelector(".change-view");
+const manager = home.querySelector("#service");
+const title = document.title;
+let current = null;
+let origin = null;
+let scrollPosition = 0;
+switcher.hidden = false;
+
+function showHome(onDesk) {
+  machine.hidden = onDesk;
+  desk.hidden = !onDesk;
+  switcher.textContent = onDesk ? "← Q-MAT" : "Original desk →";
+  switcher.href = onDesk ? "#machine" : "#desk";
+  document.title = onDesk ? "q’s desk · Night shift" : title;
+}
+
+function restore() {
+  const url = new URL(location.href);
+  const name =
+    url.hash.slice(1) ||
+    url.pathname
+      .split("/")
+      .pop()
+      .replace(/\.html$/, "");
+  const page = pages.get(name) ?? null;
+  if (manager.open) manager.close();
+  if (!page) showHome(name === "desk");
+  if (current === page) return;
+  if (current) current.hidden = true;
+  if (page) {
+    home.hidden = true;
+    page.hidden = false;
+    const fromDesk = history.state?.fromDesk;
+    const back = page.querySelector("[data-desk]");
+    back.textContent = fromDesk ? "← Desk" : "← Q-MAT";
+    back.href = fromDesk ? "index.html#desk" : "index.html";
+    activate(page);
+    document.title = page.dataset.page + " · q’s projects";
+    page.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  } else {
+    home.hidden = false;
+    machine.dispatchEvent(
+      new CustomEvent("visit", { detail: current.dataset.page }),
+    );
+    window.scrollTo(0, scrollPosition);
+    if (origin?.isConnected) origin.focus({ preventScroll: true });
+  }
+  current = page;
+}
+function back() {
+  if (history.state?.nightShift) history.back();
+  else {
+    history.replaceState(null, "", location.href.split("#")[0]);
+    restore();
+  }
+}
+document.addEventListener("click", (e) => {
+  if (
+    e.defaultPrevented ||
+    e.button !== 0 ||
+    e.metaKey ||
+    e.ctrlKey ||
+    e.shiftKey ||
+    e.altKey
+  )
+    return;
+  const a = e.target.closest("a");
+  if (!a || a.target) return;
+  if (current && a.hasAttribute("data-desk")) {
+    e.preventDefault();
+    back();
+    return;
+  }
+  if (a === switcher) {
+    e.preventDefault();
+    history.replaceState(null, "", a.getAttribute("href"));
+    restore();
+    window.scrollTo(0, 0);
+    const first = desk.hidden
+      ? machine.querySelector("a")
+      : desk.querySelector(".spot");
+    first.focus({ preventScroll: true });
+    return;
+  }
+  const page = pages.get(a.dataset.project);
+  if (!page) return;
+  const route =
+    location.protocol === "file:"
+      ? "#" + a.dataset.project
+      : a.getAttribute("href");
+  try {
+    history.pushState({ nightShift: true, fromDesk: !desk.hidden }, "", route);
+  } catch {
+    return;
+  }
+  e.preventDefault();
+  origin = manager.open ? machine.querySelector(".manager-call") : a;
+  scrollPosition = window.scrollY;
+  restore();
+});
+document.addEventListener("keydown", (e) => {
+  if (current && e.key === "Escape" && !e.defaultPrevented) {
+    e.preventDefault();
+    back();
+  }
+});
+window.addEventListener("popstate", restore);
+window.addEventListener("hashchange", restore);
+restore();
+
+})();
+    </script>
+  </body>
+</html>

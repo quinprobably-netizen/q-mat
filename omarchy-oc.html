@@ -1,0 +1,1939 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>omarchy-oc · q’s projects</title>
+    <meta
+      name="description"
+      content="Tune Ryzen and Intel Arc hardware from the Omarchy bar."
+    />
+    <meta name="theme-color" content="#100f22" />
+    <meta name="referrer" content="no-referrer" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23100f22' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23ffbd78' d='M3 4h10v10h-2v-3H3z'/%3E%3Cpath fill='%23100f22' d='M5 6h6v3H5z'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+  font-family: "Adwaita Sans", system-ui, sans-serif;
+  color-scheme: dark;
+  --desk: #100f22;
+  --edge: #403148;
+  --cream: #fff3ce;
+  --amber: #ffcf80;
+  --ice: #9fd6eb;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--cream);
+  background: #0d0c19;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.study {
+  container-type: inline-size;
+  width: min(100%, 1080px);
+  margin: 0 auto;
+}
+@media (min-width: 700px) {
+  .study {
+    width: min(94%, 1080px);
+    margin: 18px auto;
+  }
+}
+@media (min-width: 700px) and (max-height: 590px) {
+  .study {
+    margin: 4px auto;
+    max-width: 800px;
+  }
+}
+@media (min-width: 700px) and (min-height: 880px) {
+  .study {
+    margin-top: 48px;
+  }
+}
+#projects {
+  color: var(--cream);
+  font-size: clamp(15px, 1.8cqi, 18px);
+  border-top: 1px solid var(--edge);
+}
+#projects summary {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
+  list-style: none;
+  min-height: 50px;
+  padding: 12px 4cqi;
+  color: var(--ice);
+  font-weight: 500;
+}
+#projects summary::-webkit-details-marker {
+  display: none;
+}
+#projects summary::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  transform: translateY(-2px) rotate(45deg);
+}
+#projects[open] summary::before {
+  transform: translateY(2px) rotate(225deg);
+}
+#projects summary:is(:hover, :focus-visible) {
+  color: var(--cream);
+}
+#projects ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+#projects li {
+  border-top: 1px solid #30283d;
+}
+#projects a {
+  display: grid;
+  grid-template-columns: minmax(205px, 29%) 1fr auto;
+  align-items: baseline;
+  padding: 15px 4cqi;
+  gap: 16px;
+  line-height: 1.45;
+}
+#projects a:is(:hover, :focus-visible) {
+  background: #201a31;
+  text-decoration: none;
+}
+#projects a:is(:hover, :focus-visible) span:first-child {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#projects span:first-child {
+  font-weight: 500;
+  color: var(--ice);
+}
+#projects span:nth-child(2) {
+  color: #e0d8cf;
+  font-size: 0.94em;
+}
+#projects small {
+  color: #c9bbc7;
+  font-weight: 400;
+  margin-left: 10px;
+}
+#projects span:last-child {
+  color: var(--amber);
+}
+#projects :focus-visible {
+  outline-offset: -3px;
+}
+@container (max-width:690px) {
+  #projects a {
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
+  }
+  #projects span:nth-child(2) {
+    grid-area: 2/1/3/3;
+  }
+  #projects span:last-child {
+    grid-area: 1/2;
+  }
+}
+[hidden] {
+  display: none !important;
+}
+.game {
+  max-width: 960px;
+  overflow: clip;
+}
+.game:focus {
+  outline: none;
+}
+.game a:focus-visible {
+  outline-offset: 0;
+}
+.game a[data-desk] {
+  cursor: pointer;
+}
+.game .plain {
+  padding: 24px;
+  background: var(--desk);
+}
+.game .plain a {
+  display: inline-block;
+  color: var(--ice);
+  padding: 10px 16px 10px 0;
+}
+
+#omoc-study {
+  --oc-bg: #111410;
+  --oc-bar: #171b16;
+  --oc-deck: #1a1f19;
+  --oc-edge: #353f33;
+  --oc-line: #262e25;
+  --oc-ink: #f3ede0;
+  --oc-muted: #b8c0b3;
+  --oc-brass: #ebc45d;
+  --oc-brass-ink: #1a170e;
+  --oc-brass-edge: #a7822c;
+  --oc-mint: #7ce0a5;
+  --oc-mint-ink: #0f1c14;
+  --oc-mint-edge: #3e9363;
+  --oc-red: #ef6850;
+  --oc-red-ink: #1e0d0b;
+  --oc-red-edge: #a83c2a;
+  background: var(--oc-bg);
+  color: var(--oc-ink);
+  border: 1px solid var(--oc-edge);
+  font:
+    15px/1.4 "Adwaita Sans",
+    system-ui,
+    sans-serif;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+#omoc-study *,
+#omoc-study *::before,
+#omoc-study *::after {
+  box-sizing: border-box;
+}
+#omoc-study button,
+#omoc-study a {
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+#omoc-study :focus-visible {
+  outline: 2px solid var(--oc-brass);
+  outline-offset: 2px;
+}
+#omoc-study .oc-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 16px;
+  background: var(--oc-bar);
+  border-bottom: 1px solid var(--oc-edge);
+}
+#omoc-study .oc-bar-left {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+}
+#omoc-study [data-desk] {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: var(--oc-mint);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 4px 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#omoc-study [data-desk]:hover,
+#omoc-study .oc-coffee:hover,
+#omoc-study .oc-repo:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#omoc-study h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--oc-ink);
+  white-space: nowrap;
+}
+#omoc-study .oc-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+#omoc-study .oc-widget {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  padding: 3px 8px;
+  background: #10130f;
+  border: 1px solid var(--oc-edge);
+  color: var(--oc-muted);
+  white-space: nowrap;
+}
+#omoc-study .oc-widget[data-state="staged"] {
+  color: var(--oc-brass);
+  border-color: var(--oc-brass-edge);
+}
+#omoc-study .oc-widget[data-state="pending"] {
+  background: #2f1814;
+  color: #ffb19f;
+  border-color: var(--oc-red);
+}
+#omoc-study .oc-widget[data-state="passed"] {
+  color: var(--oc-mint);
+  border-color: var(--oc-mint-edge);
+}
+#omoc-study .oc-widget[data-state="failed"] {
+  color: #ff9c8a;
+  border-color: var(--oc-red);
+}
+#omoc-study .oc-coffee {
+  color: var(--oc-brass);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 4px 0;
+  white-space: nowrap;
+}
+#omoc-study .oc-stage {
+  position: relative;
+  background: #131712;
+  border-bottom: 1px solid var(--oc-line);
+}
+#omoc-study .oc-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#omoc-study .oc-beam-group {
+  transition: transform 240ms cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+#omoc-study .oc-core-hit,
+#omoc-study .oc-cat-hit {
+  cursor: pointer;
+}
+#omoc-study .oc-deck {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 9px 16px;
+  background: var(--oc-deck);
+  border-bottom: 1px solid var(--oc-line);
+}
+#omoc-study .oc-profiles,
+#omoc-study .oc-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#omoc-study .oc-btn {
+  appearance: none;
+  border: 1px solid var(--oc-edge);
+  background: #20261e;
+  color: var(--oc-ink);
+  box-shadow: inset 0 -2px #10140f;
+  font-size: 12.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  padding: 6px 10px;
+  line-height: 1.1;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#omoc-study .oc-btn:hover:not(:disabled) {
+  background: #2b3429;
+}
+#omoc-study .oc-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+#omoc-study .oc-btn:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+#omoc-study .oc-btn[data-profile][aria-pressed="true"] {
+  background: var(--oc-brass);
+  color: var(--oc-brass-ink);
+  border-color: var(--oc-brass);
+  box-shadow: inset 0 -2px var(--oc-brass-edge);
+}
+#omoc-study .oc-btn.is-apply {
+  background: var(--oc-brass);
+  color: var(--oc-brass-ink);
+  border-color: var(--oc-brass);
+  box-shadow: inset 0 -2px var(--oc-brass-edge);
+}
+#omoc-study .oc-btn.is-keep {
+  background: var(--oc-mint);
+  color: var(--oc-mint-ink);
+  border-color: var(--oc-mint);
+  box-shadow: inset 0 -2px var(--oc-mint-edge);
+}
+#omoc-study .oc-btn.is-revert {
+  background: var(--oc-red);
+  color: var(--oc-red-ink);
+  border-color: var(--oc-red);
+  box-shadow: inset 0 -2px var(--oc-red-edge);
+}
+#omoc-study .oc-btn[hidden] {
+  display: none;
+}
+#omoc-study .oc-status {
+  margin: 0;
+  padding: 10px 16px 8px;
+  min-height: 3.1em;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--oc-brass);
+  text-wrap: pretty;
+}
+#omoc-study .oc-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px 16px 12px;
+  border-top: 1px solid var(--oc-line);
+  font-size: 13.5px;
+  line-height: 1.38;
+}
+#omoc-study .oc-foot p {
+  margin: 0;
+  color: var(--oc-muted);
+  text-wrap: pretty;
+  min-width: 0;
+}
+#omoc-study .oc-repo {
+  color: var(--oc-mint);
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 3px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #omoc-study .oc-beam-group {
+    transition: none;
+  }
+}
+
+@container (max-width: 560px) {
+  #omoc-study .oc-bar {
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    gap: 6px 10px;
+  }
+  #omoc-study .oc-bar-right {
+    width: 100%;
+    justify-content: space-between;
+    border-top: 1px solid var(--oc-line);
+    padding-top: 6px;
+  }
+  #omoc-study .oc-deck {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 9px 12px;
+    gap: 7px;
+  }
+  #omoc-study .oc-profiles,
+  #omoc-study .oc-actions {
+    width: 100%;
+  }
+  #omoc-study .oc-btn {
+    flex: 1;
+    text-align: center;
+    padding: 7px 6px;
+    font-size: 12px;
+  }
+  #omoc-study .oc-status {
+    padding: 9px 12px 8px;
+    min-height: 4.2em;
+  }
+  #omoc-study .oc-foot {
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 12px 12px;
+  }
+}
+@container (max-width: 580px) {
+  #omoc-study .oc-widget {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #omoc-study .oc-btn,
+  #omoc-study [data-desk],
+  #omoc-study .oc-coffee {
+    min-height: 40px;
+    align-content: center;
+  }
+  #omoc-study .oc-bar-right {
+    gap: 8px;
+  }
+}
+
+    </style>
+  <noscript><style>.game > section, .game > .sr-only {display:none}</style></noscript>
+  </head>
+  <body>
+    <main class="study game" tabindex="-1" data-page="omarchy-oc" ><h1 class="sr-only">omarchy-oc · q’s projects</h1><noscript><div class="plain"><a href="index.html">← Q-MAT</a><h1>omarchy-oc</h1><p>Tune Ryzen and Intel Arc hardware from the Omarchy bar.</p><a href="https://github.com/quinprobably-netizen/omarchy-oc" target="_blank" rel="noopener noreferrer">GitHub ↗</a> <a href="https://buymeacoffee.com/Q_theagenticidiot" target="_blank" rel="noopener noreferrer">Buy q a coffee ↗</a></div></noscript><section
+  id="omoc-study"
+  aria-label="omarchy-oc — Ryzen and Arc safety-net tuning toy"
+>
+  <div class="oc-bar">
+    <div class="oc-bar-left">
+      <a data-desk href="index.html">← Q-MAT</a>
+      <h2>omarchy-oc</h2>
+    </div>
+    <div class="oc-bar-right">
+      <span class="oc-widget" data-state="stock" aria-live="polite"
+        >BAR · STOCK</span
+      >
+      <a class="oc-coffee" href="https://buymeacoffee.com/Q_theagenticidiot" target="_blank" rel="noopener noreferrer">Buy q a coffee ↗</a>
+    </div>
+  </div>
+
+  <div class="oc-stage">
+    <svg
+      class="oc-svg"
+      viewBox="0 0 700 244"
+      role="group"
+      aria-label="Illustrated balance beam under the Omarchy bar holding six Ryzen cores above a rope safety net tended by a watchdog cat with one paw on a Revert lever."
+    >
+      <!-- Backdrop -->
+      <rect width="700" height="244" fill="#131712" />
+      <rect x="0" y="216" width="700" height="28" fill="#1a2019" />
+      <line
+        x1="0"
+        y1="216"
+        x2="700"
+        y2="216"
+        stroke="#313b2f"
+        stroke-width="2"
+      />
+
+      <!-- Architectural stage framing lines -->
+      <g stroke="#222920" stroke-width="1">
+        <line x1="48" y1="18" x2="48" y2="216" />
+        <line x1="504" y1="18" x2="504" y2="216" />
+        <line x1="0" y1="18" x2="700" y2="18" />
+      </g>
+
+      <!-- Top fuse / Keep countdown bar (only filled during pending window) -->
+      <rect x="48" y="6" width="456" height="6" fill="#1e251c" />
+      <rect class="oc-fuse" x="48" y="6" width="0" height="6" fill="#ef6850" />
+
+      <!-- Spotlight cone used during stability check -->
+      <polygon
+        class="oc-spot"
+        points="0,0 0,0 0,0"
+        fill="rgba(235,196,93,0.16)"
+        visibility="hidden"
+      />
+
+      <!-- Suspension cables from top Omarchy bar -->
+      <line
+        x1="276"
+        y1="0"
+        x2="276"
+        y2="112"
+        stroke="#3c4739"
+        stroke-width="2"
+        stroke-dasharray="4 4"
+      />
+
+      <!-- Central fulcrum column -->
+      <polygon
+        points="262,148 290,148 276,120"
+        fill="#2c352a"
+        stroke="#5a6955"
+        stroke-width="2"
+      />
+      <circle cx="276" cy="122" r="5" fill="#ebc45d" />
+
+      <!-- BALANCE BEAM + 6 HYBRID RYZEN CORES (2 Zen 4 + 4 Zen 4c) -->
+      <g class="oc-beam-group" transform="rotate(0 276 122)">
+        <!-- Brass & steel beam -->
+        <rect
+          x="54"
+          y="116"
+          width="444"
+          height="10"
+          fill="#3a4537"
+          stroke="#667661"
+          stroke-width="2"
+        />
+        <rect x="56" y="118" width="440" height="3" fill="#899b83" />
+        <!-- Tier divider tick between Zen 4 (left 2) and Zen 4c (right 4) -->
+        <line
+          x1="208"
+          y1="112"
+          x2="208"
+          y2="130"
+          stroke="#ebc45d"
+          stroke-width="2"
+        />
+        <text
+          x="128"
+          y="139"
+          fill="#90a08b"
+          font-size="10.5"
+          font-weight="600"
+          text-anchor="middle"
+          font-family="Adwaita Sans, sans-serif"
+        >
+          ZEN 4 (FAST)
+        </text>
+        <text
+          x="352"
+          y="139"
+          fill="#90a08b"
+          font-size="10.5"
+          font-weight="600"
+          text-anchor="middle"
+          font-family="Adwaita Sans, sans-serif"
+        >
+          ZEN 4c (COMPACT)
+        </text>
+
+        <!-- Core 0 (Zen 4, tall) -->
+        <g
+          class="oc-core oc-core-hit"
+          data-core="0"
+          transform="translate(96, 56)"
+        >
+          <rect
+            class="oc-card"
+            x="-26"
+            y="-20"
+            width="52"
+            height="22"
+            fill="#1b221a"
+            stroke="#53634f"
+            stroke-width="1.5"
+          />
+          <text
+            class="oc-sum"
+            x="0"
+            y="-5"
+            fill="#f3ede0"
+            font-size="11.5"
+            font-weight="600"
+            text-anchor="middle"
+            font-family="Adwaita Sans, sans-serif"
+          >
+            2+2=4
+          </text>
+          <line
+            x1="0"
+            y1="2"
+            x2="0"
+            y2="10"
+            stroke="#7d8f78"
+            stroke-width="2"
+          />
+          <rect
+            class="oc-body"
+            x="-16"
+            y="10"
+            width="32"
+            height="42"
+            fill="#2c3a2b"
+            stroke="#758a70"
+            stroke-width="2"
+          />
+          <rect x="-10" y="18" width="6" height="5" fill="#ebc45d" />
+          <rect x="4" y="18" width="6" height="5" fill="#ebc45d" />
+          <text
+            x="0"
+            y="44"
+            fill="#c7d2c2"
+            font-size="10.5"
+            font-weight="600"
+            text-anchor="middle"
+            font-family="Adwaita Sans, sans-serif"
+          >
+            C0
+          </text>
+          <rect x="-11" y="52" width="7" height="8" fill="#596856" />
+          <rect x="4" y="52" width="7" height="8" fill="#596856" />
+        </g>
+
+        <!-- Core 1 (Zen 4, tall) -->
+        <g
+          class="oc-core oc-core-hit"
+          data-core="1"
+          transform="translate(166, 56)"
+        >
+          <rect
+            class="oc-card"
+            x="-26"
+            y="-20"
+            width="52"
+            height="22"
+            fill="#1b221a"
+            stroke="#53634f"
+            stroke-width="1.5"
+          />
+          <text
+            class="oc-sum"
+            x="0"
+            y="-5"
+            fill="#f3ede0"
+            font-size="11.5"
+            font-weight="600"
+            text-anchor="middle"
+            font-family="Adwaita Sans, sans-serif"
+          >
+            6×4=24
+          </text>
+          <line
+            x1="0"
+            y1="2"
+            x2="0"
+            y2="10"
+            stroke="#7d8f78"
+            stroke-width="2"
+          />
+          <rect
+            class="oc-body"
+            x="-16"
+            y="10"
+            width="32"
+            height="42"
+            fill="#2c3a2b"
+            stroke="#758a70"
+            stroke-width="2"
+          />
+          <rect x="-10" y="18" width="6" height="5" fill="#ebc45d" />
+          <rect x="4" y="18" width="6" height="5" fill="#ebc45d" />
+          <text
+            x="0"
+            y="44"
+            fill="#c7d2c2"
+            font-size="10.5"
+            font-weight="600"
+            text-anchor="middle"
+            font-family="Adwaita Sans, sans-serif"
+          >
+            C1
+          </text>
+          <rect x="-11" y="52" width="7" height="8" fill="#596856" />
+          <rect x="4" y="52" width="7" height="8" fill="#596856" />
+        </g>
+
+        <!-- Core 2 (Zen 4c, compact) -->
+        <g
+          class="oc-core oc-core-hit"
+          data-core="2"
+          transform="translate(246, 66)"
+        >
+          <rect
+            class="oc-card"
+            x="-25"
+            y="-20"
+            width="50"
+            height="22"
+            fill="#1b221a"
+            stroke="#53634f"
+            stroke-width="1.5"
+          />
+          <text
+            class="oc-sum"
+            x="0"
+            y="-5"
+            fill="#f3ede0"
+            font-size="11.5"
+            font-weight="600"
+            text-anchor="middle"
+            font-family="Adwaita Sans, sans-serif"
+          >
+            9+6=15
+          </text>
+          <line
+            x1="0"
+            y1="2"
+            x2="0"
+            y2="10"
+            stroke="#7d8f78"
+            stroke-width="2"
+          />
+          <rect
+            class="oc-body"
+            x="-14"
+            y="10"
+            width="28"
+            height="34"
+            fill="#243025"
+            stroke="#647861"
+            stroke-width="2"
+          />
+          <rect x="-8" y="17" width="5" height="4" fill="#ebc45d" />
+          <rect x="3" y="17" width="5" height="4" fill="#ebc45d" />
+          <text
+            x="0"
+            y="37"
+            fill="#c7d2c2"
+            font-size="10"
+            font-weight="600"
+            text-anchor="middle"
+            font-family="Adwaita Sans, sans-serif"
+          >
+            C2
+          </text>
+          <rect x="-9" y="44" width="6" height="6" fill="#596856" />
+          <rect x="3" y="44" width="6" height="6" fill="#596856" />
+        </g>
+
+        <!-- Core 3 (Zen 4c, compact — the one that quietly miscalculates on Push -30!) -->
+        <g
+          class="oc-core oc-core-hit oc-core-3"
+          data-core="3"
+          transform="translate(316, 66)"
+        >
+          <rect
+            class="oc-card"
+            x="-25"
+            y="-20"
+            width="50"
+            height="22"
+            fill="#1b221a"
+            stroke="#53634f"
+            stroke-width="1.5"
+          />
+          <text
+            class="oc-sum"
+            x="0"
+            y="-5"
+            fill="#f3ede0"
+            font-size="11.5"
+            font-weight="600"
+            text-anchor="middle"
+            font-family="Adwaita Sans, sans-serif"
+          >
+            7×3=21
+          </text>
+          <line
+            x1="0"
+            y1="2"
+            x2="0"
+            y2="10"
+            stroke="#7d8f78"
+            stroke-width="2"
+          />
+          <rect
+            class="oc-body"
+            x="-14"
+            y="10"
+            width="28"
+            height="34"
+            fill="#243025"
+            stroke="#647861"
+            stroke-width="2"
+          />
+          <rect x="-8" y="17" width="5" height="4" fill="#ebc45d" />
+          <rect x="3" y="17" width="5" height="4" fill="#ebc45d" />
+          <text
+            x="0"
+            y="37"
+            fill="#c7d2c2"
+            font-size="10"
+            font-weight="600"
+            text-anchor="middle"
+            font-family="Adwaita Sans, sans-serif"
+          >
+            C3
+          </text>
+          <rect x="-9" y="44" width="6" height="6" fill="#596856" />
+          <rect x="3" y="44" width="6" height="6" fill="#596856" />
+          <!-- Sweat droplets shown when Core 3 is over-undervolted -->
+          <g class="oc-sweat" visibility="hidden">
+            <rect x="17" y="10" width="3" height="5" fill="#8fd6eb" />
+            <rect x="21" y="17" width="2.5" height="4" fill="#8fd6eb" />
+          </g>
+        </g>
+
+        <!-- Core 4 (Zen 4c, compact) -->
+        <g
+          class="oc-core oc-core-hit"
+          data-core="4"
+          transform="translate(386, 66)"
+        >
+          <rect
+            class="oc-card"
+            x="-25"
+            y="-20"
+            width="50"
+            height="22"
+            fill="#1b221a"
+            stroke="#53634f"
+            stroke-width="1.5"
+          />
+          <text
+            class="oc-sum"
+            x="0"
+            y="-5"
+            fill="#f3ede0"
+            font-size="11.5"
+            font-weight="600"
+            text-anchor="middle"
+            font-family="Adwaita Sans, sans-serif"
+          >
+            8−3=5
+          </text>
+          <line
+            x1="0"
+            y1="2"
+            x2="0"
+            y2="10"
+            stroke="#7d8f78"
+            stroke-width="2"
+          />
+          <rect
+            class="oc-body"
+            x="-14"
+            y="10"
+            width="28"
+            height="34"
+            fill="#243025"
+            stroke="#647861"
+            stroke-width="2"
+          />
+          <rect x="-8" y="17" width="5" height="4" fill="#ebc45d" />
+          <rect x="3" y="17" width="5" height="4" fill="#ebc45d" />
+          <text
+            x="0"
+            y="37"
+            fill="#c7d2c2"
+            font-size="10"
+            font-weight="600"
+            text-anchor="middle"
+            font-family="Adwaita Sans, sans-serif"
+          >
+            C4
+          </text>
+          <rect x="-9" y="44" width="6" height="6" fill="#596856" />
+          <rect x="3" y="44" width="6" height="6" fill="#596856" />
+        </g>
+
+        <!-- Core 5 (Zen 4c, compact) -->
+        <g
+          class="oc-core oc-core-hit"
+          data-core="5"
+          transform="translate(456, 66)"
+        >
+          <rect
+            class="oc-card"
+            x="-25"
+            y="-20"
+            width="50"
+            height="22"
+            fill="#1b221a"
+            stroke="#53634f"
+            stroke-width="1.5"
+          />
+          <text
+            class="oc-sum"
+            x="0"
+            y="-5"
+            fill="#f3ede0"
+            font-size="11.5"
+            font-weight="600"
+            text-anchor="middle"
+            font-family="Adwaita Sans, sans-serif"
+          >
+            5×5=25
+          </text>
+          <line
+            x1="0"
+            y1="2"
+            x2="0"
+            y2="10"
+            stroke="#7d8f78"
+            stroke-width="2"
+          />
+          <rect
+            class="oc-body"
+            x="-14"
+            y="10"
+            width="28"
+            height="34"
+            fill="#243025"
+            stroke="#647861"
+            stroke-width="2"
+          />
+          <rect x="-8" y="17" width="5" height="4" fill="#ebc45d" />
+          <rect x="3" y="17" width="5" height="4" fill="#ebc45d" />
+          <text
+            x="0"
+            y="37"
+            fill="#c7d2c2"
+            font-size="10"
+            font-weight="600"
+            text-anchor="middle"
+            font-family="Adwaita Sans, sans-serif"
+          >
+            C5
+          </text>
+          <rect x="-9" y="44" width="6" height="6" fill="#596856" />
+          <rect x="3" y="44" width="6" height="6" fill="#596856" />
+        </g>
+      </g>
+
+      <!-- Core 3 sitting safely in the net after being caught! (Hidden until fail) -->
+      <g class="oc-caught" transform="translate(316, 173)" visibility="hidden">
+        <rect
+          x="-25"
+          y="-20"
+          width="50"
+          height="20"
+          fill="#2d1713"
+          stroke="#ef6850"
+          stroke-width="1.5"
+        />
+        <text
+          x="0"
+          y="-6"
+          fill="#ffb19f"
+          font-size="10.5"
+          font-weight="700"
+          text-anchor="middle"
+          font-family="Adwaita Sans, sans-serif"
+        >
+          2+2=5!
+        </text>
+        <rect
+          x="-14"
+          y="3"
+          width="28"
+          height="26"
+          fill="#2c3329"
+          stroke="#ef6850"
+          stroke-width="2"
+        />
+        <text
+          x="0"
+          y="15"
+          fill="#ebc45d"
+          font-size="9.5"
+          font-weight="700"
+          text-anchor="middle"
+          font-family="Adwaita Sans, sans-serif"
+        >
+          x x
+        </text>
+        <text
+          x="0"
+          y="25"
+          fill="#f3ede0"
+          font-size="9.5"
+          font-weight="600"
+          text-anchor="middle"
+          font-family="Adwaita Sans, sans-serif"
+        >
+          C3 -25
+        </text>
+      </g>
+
+      <!-- ROPE SAFETY NET (stretches between x=48 and x=504) -->
+      <rect
+        x="42"
+        y="160"
+        width="12"
+        height="58"
+        fill="#485445"
+        stroke="#222a21"
+        stroke-width="2"
+      />
+      <rect
+        x="498"
+        y="160"
+        width="12"
+        height="58"
+        fill="#485445"
+        stroke="#222a21"
+        stroke-width="2"
+      />
+      <g class="oc-net">
+        <path
+          class="oc-net-top"
+          d="M54,174 Q276,184 498,174"
+          fill="none"
+          stroke="#c8be9d"
+          stroke-width="3"
+        />
+        <path
+          class="oc-net-mid"
+          d="M54,190 Q276,204 498,190"
+          fill="none"
+          stroke="#7d7863"
+          stroke-width="2"
+        />
+        <path
+          class="oc-net-bot"
+          d="M54,205 Q276,216 498,205"
+          fill="none"
+          stroke="#5c594a"
+          stroke-width="2"
+        />
+        <g stroke="#7d7863" stroke-width="1.5" opacity="0.8">
+          <line x1="94" y1="177" x2="114" y2="207" />
+          <line x1="114" y1="178" x2="94" y2="207" />
+          <line x1="154" y1="179" x2="174" y2="209" />
+          <line x1="174" y1="180" x2="154" y2="209" />
+          <line x1="214" y1="180" x2="234" y2="210" />
+          <line x1="234" y1="181" x2="214" y2="210" />
+          <line x1="274" y1="181" x2="294" y2="210" />
+          <line x1="294" y1="181" x2="274" y2="210" />
+          <line x1="334" y1="180" x2="354" y2="209" />
+          <line x1="354" y1="179" x2="334" y2="209" />
+          <line x1="394" y1="178" x2="414" y2="208" />
+          <line x1="414" y1="177" x2="394" y2="208" />
+          <line x1="454" y1="176" x2="474" y2="206" />
+          <line x1="474" y1="175" x2="454" y2="206" />
+        </g>
+        <text
+          x="116"
+          y="198"
+          fill="#a8a189"
+          font-size="10"
+          font-weight="600"
+          letter-spacing="1.2"
+          font-family="Adwaita Sans, sans-serif"
+        >
+          KEEP / REVERT NET
+        </text>
+      </g>
+
+      <!-- ARC GPU MINI-RIG ON RIGHT TOWER (x=548..678, y=34..128) -->
+      <g transform="translate(550, 36)">
+        <rect
+          x="0"
+          y="0"
+          width="124"
+          height="86"
+          fill="#192019"
+          stroke="#3b473a"
+          stroke-width="2"
+        />
+        <rect x="0" y="0" width="124" height="19" fill="#232c22" />
+        <text
+          x="10"
+          y="13"
+          fill="#c7d2c2"
+          font-size="10.5"
+          font-weight="600"
+          font-family="Adwaita Sans, sans-serif"
+        >
+          ARC A580 · RP0
+        </text>
+        <circle class="oc-gpu-led" cx="112" cy="9.5" r="3.5" fill="#7ce0a5" />
+        <!-- Twin little vector fans -->
+        <g transform="translate(34, 52)">
+          <circle r="20" fill="#111611" stroke="#475745" stroke-width="2" />
+          <g
+            class="oc-fan-blades"
+            stroke="#79947b"
+            stroke-width="3"
+            stroke-linecap="square"
+          >
+            <line x1="-13" y1="0" x2="13" y2="0" />
+            <line x1="0" y1="-13" x2="0" y2="13" />
+            <line x1="-9" y1="-9" x2="9" y2="9" />
+            <line x1="9" y1="-9" x2="-9" y2="9" />
+          </g>
+          <circle r="4.5" fill="#ebc45d" />
+        </g>
+        <g transform="translate(90, 52)">
+          <circle r="20" fill="#111611" stroke="#475745" stroke-width="2" />
+          <g
+            class="oc-fan-blades"
+            stroke="#79947b"
+            stroke-width="3"
+            stroke-linecap="square"
+          >
+            <line x1="-13" y1="0" x2="13" y2="0" />
+            <line x1="0" y1="-13" x2="0" y2="13" />
+            <line x1="-9" y1="-9" x2="9" y2="9" />
+            <line x1="9" y1="-9" x2="-9" y2="9" />
+          </g>
+          <circle r="4.5" fill="#ebc45d" />
+        </g>
+      </g>
+
+      <!-- WATCHDOG CAT WITH HARDHAT & REVERT LEVER (x=532..674, y=138..218) -->
+      <g class="oc-cat-hit" transform="translate(534, 146)">
+        <!-- Revert spring-lever box -->
+        <rect
+          x="6"
+          y="48"
+          width="44"
+          height="22"
+          fill="#252c24"
+          stroke="#53634f"
+          stroke-width="2"
+        />
+        <text
+          x="28"
+          y="63"
+          fill="#ffb19f"
+          font-size="9"
+          font-weight="700"
+          text-anchor="middle"
+          font-family="Adwaita Sans, sans-serif"
+        >
+          REVERT
+        </text>
+        <!-- Lever arm (rotates when pulled!) -->
+        <g class="oc-lever" transform="rotate(-24 28 48)">
+          <line
+            x1="28"
+            y1="48"
+            x2="28"
+            y2="18"
+            stroke="#c8be9d"
+            stroke-width="4"
+          />
+          <circle
+            cx="28"
+            cy="16"
+            r="7"
+            fill="#ef6850"
+            stroke="#1e0d0b"
+            stroke-width="2"
+          />
+        </g>
+
+        <!-- Cat body sitting right beside lever -->
+        <g transform="translate(64, 10)">
+          <!-- Curled tail -->
+          <path
+            d="M46,56 Q64,54 62,36 Q60,26 52,28"
+            fill="none"
+            stroke="#14141c"
+            stroke-width="6"
+            stroke-linecap="square"
+          />
+          <!-- Torso -->
+          <rect
+            x="8"
+            y="28"
+            width="40"
+            height="32"
+            fill="#14141c"
+            stroke="#363a47"
+            stroke-width="1.5"
+          />
+          <!-- Paw reaching toward the Revert lever -->
+          <rect
+            class="oc-paw"
+            x="-16"
+            y="34"
+            width="26"
+            height="8"
+            fill="#14141c"
+            stroke="#363a47"
+            stroke-width="1.5"
+          />
+          <rect
+            class="oc-paw-tip"
+            x="-18"
+            y="35"
+            width="6"
+            height="6"
+            fill="#2d3140"
+          />
+          <!-- Head -->
+          <rect
+            x="10"
+            y="6"
+            width="32"
+            height="24"
+            fill="#14141c"
+            stroke="#363a47"
+            stroke-width="1.5"
+          />
+          <!-- Ears poking out beside hardhat -->
+          <polygon points="10,9 14,-2 20,8" fill="#14141c" />
+          <polygon points="42,9 38,-2 32,8" fill="#14141c" />
+          <!-- Tiny yellow safety hardhat -->
+          <path
+            d="M12,9 Q26,-5 40,9 Z"
+            fill="#ebc45d"
+            stroke="#8f6d1f"
+            stroke-width="1.5"
+          />
+          <rect x="8" y="8" width="36" height="4" fill="#ebc45d" />
+          <!-- Eyes -->
+          <rect
+            class="oc-eye-l"
+            x="16"
+            y="16"
+            width="6"
+            height="5"
+            fill="#ebc45d"
+          />
+          <rect
+            class="oc-eye-r"
+            x="30"
+            y="16"
+            width="6"
+            height="5"
+            fill="#ebc45d"
+          />
+          <rect x="17" y="16" width="2" height="5" fill="#14141c" />
+          <rect x="31" y="16" width="2" height="5" fill="#14141c" />
+          <!-- Nose -->
+          <rect x="24" y="23" width="4" height="2" fill="#ea8f85" />
+          <!-- Label under watchdog -->
+          <text
+            x="26"
+            y="74"
+            fill="#90a08b"
+            font-size="9.5"
+            font-weight="600"
+            text-anchor="middle"
+            font-family="Adwaita Sans, sans-serif"
+          >
+            WATCHDOG
+          </text>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="oc-deck">
+    <div class="oc-profiles" role="group" aria-label="Tuning profile">
+      <button
+        type="button"
+        class="oc-btn"
+        data-profile="stock"
+        aria-pressed="true"
+      >
+        Stock
+      </button>
+      <button
+        type="button"
+        class="oc-btn"
+        data-profile="mild"
+        aria-pressed="false"
+      >
+        Mild (−10)
+      </button>
+      <button
+        type="button"
+        class="oc-btn"
+        data-profile="push"
+        aria-pressed="false"
+      >
+        Push (−30)
+      </button>
+    </div>
+    <div class="oc-actions">
+      <button type="button" class="oc-btn is-apply" data-action="apply" hidden>
+        Apply
+      </button>
+      <button type="button" class="oc-btn is-keep" data-action="keep" hidden>
+        Keep (8s)
+      </button>
+      <button
+        type="button"
+        class="oc-btn is-revert"
+        data-action="revert"
+        hidden
+      >
+        Revert
+      </button>
+      <button type="button" class="oc-btn" data-action="test">Run check</button>
+    </div>
+  </div>
+
+  <p class="oc-status" role="status" aria-live="polite">
+    Six cores on a balance beam. Pick Mild or Push, then see if they can still
+    do the math.
+  </p>
+
+  <div class="oc-foot">
+    <p>
+      Tune Ryzen and Intel Arc from the Omarchy bar. This simulation shows how a
+      stability check catches silent errors.
+    </p>
+    <a class="oc-repo" href="https://github.com/quinprobably-netizen/omarchy-oc" target="_blank" rel="noopener noreferrer">omarchy-oc on GitHub ↗</a>
+  </div>
+</section>
+</main>
+    <script>
+      (() => {
+"use strict";
+
+const players = {"omarchy-oc": function play(root) {
+  const widgetEl = root.querySelector(".oc-widget");
+  const statusEl = root.querySelector(".oc-status");
+  const beamEl = root.querySelector(".oc-beam-group");
+  const fuseEl = root.querySelector(".oc-fuse");
+  const spotEl = root.querySelector(".oc-spot");
+  const leverEl = root.querySelector(".oc-lever");
+  const caughtEl = root.querySelector(".oc-caught");
+  const core3El = root.querySelector(".oc-core-3");
+  const sweatEl = root.querySelector(".oc-sweat");
+  const gpuLedEl = root.querySelector(".oc-gpu-led");
+  const netTopEl = root.querySelector(".oc-net-top");
+  const netMidEl = root.querySelector(".oc-net-mid");
+  const netBotEl = root.querySelector(".oc-net-bot");
+  const coreEls = [...root.querySelectorAll(".oc-core")];
+  const fanBladeEls = [...root.querySelectorAll(".oc-fan-blades")];
+
+  const profBtns = [...root.querySelectorAll("[data-profile]")];
+  const applyBtn = root.querySelector('[data-action="apply"]');
+  const keepBtn = root.querySelector('[data-action="keep"]');
+  const revertBtn = root.querySelector('[data-action="revert"]');
+  const testBtn = root.querySelector('[data-action="test"]');
+  const catHit = root.querySelector(".oc-cat-hit");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+
+  for (const hit of [...coreEls, catHit]) {
+    hit.setAttribute("role", "button");
+    hit.setAttribute("tabindex", "0");
+    hit.setAttribute(
+      "aria-label",
+      hit === catHit
+        ? "Pet the watchdog cat"
+        : "Inspect core " + hit.dataset.core,
+    );
+    hit.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        hit.dispatchEvent(new MouseEvent("click"));
+      }
+    });
+  }
+  const SUMS = ["2+2=4", "6×4=24", "9+6=15", "7×3=21", "8−3=5", "5×5=25"];
+  const CAT_QUIPS = [
+    "Watchdog armed. Paw stays on the Revert lever until you click Keep.",
+    "Crashes are easy. Silent math errors are why I check everybody’s homework.",
+    "mrrp. If you ignore the countdown, I pull the handle myself.",
+  ];
+
+  let active = "stock"; // stock | mild | push
+  let staged = null; // null | mild | push
+  let pendingLeft = 0; // 0 = no window, 1..8 = countdown active
+  let pendingTimer = 0;
+  let testTimer = 0;
+  let testing = false;
+  let passed = false;
+  let core3Caught = false;
+  let leverPulled = false;
+  let fanRot = 0;
+  let catClicks = 0;
+
+  function clearTimers() {
+    if (pendingTimer) {
+      clearTimeout(pendingTimer);
+      pendingTimer = 0;
+    }
+    if (testTimer) {
+      clearTimeout(testTimer);
+      testTimer = 0;
+    }
+  }
+
+  function setNetSag(deep) {
+    if (deep) {
+      netTopEl.setAttribute("d", "M54,174 Q316,214 498,174");
+      netMidEl.setAttribute("d", "M54,190 Q316,226 498,190");
+      netBotEl.setAttribute("d", "M54,205 Q316,236 498,205");
+    } else {
+      netTopEl.setAttribute("d", "M54,174 Q276,184 498,174");
+      netMidEl.setAttribute("d", "M54,190 Q276,204 498,190");
+      netBotEl.setAttribute("d", "M54,205 Q276,216 498,205");
+    }
+  }
+
+  function resetCoreVisuals() {
+    coreEls.forEach((el, idx) => {
+      const card = el.querySelector(".oc-card");
+      const sum = el.querySelector(".oc-sum");
+      const body = el.querySelector(".oc-body");
+      card.setAttribute("fill", "#1b221a");
+      card.setAttribute("stroke", "#53634f");
+      sum.setAttribute("fill", "#f3ede0");
+      sum.textContent = SUMS[idx];
+      body.setAttribute("stroke", idx < 2 ? "#758a70" : "#647861");
+    });
+    core3El.setAttribute("visibility", "visible");
+    caughtEl.setAttribute("visibility", "hidden");
+    sweatEl.setAttribute("visibility", "hidden");
+    spotEl.setAttribute("visibility", "hidden");
+    setNetSag(false);
+  }
+
+  function syncUI() {
+    const shownProfile = staged || active;
+    profBtns.forEach((b) => {
+      b.setAttribute(
+        "aria-pressed",
+        String(b.dataset.profile === shownProfile),
+      );
+      b.disabled = testing || pendingLeft > 0;
+    });
+
+    applyBtn.hidden = !staged || pendingLeft > 0 || testing;
+    keepBtn.hidden = pendingLeft <= 0;
+    revertBtn.hidden = pendingLeft <= 0;
+    if (pendingLeft > 0) {
+      keepBtn.textContent = `Keep (${pendingLeft}s)`;
+    }
+    testBtn.disabled = testing || pendingLeft > 0 || Boolean(staged);
+
+    // Visual beam angle & GPU LED
+    const tilt = core3Caught
+      ? 0
+      : active === "push"
+        ? 5.5
+        : active === "mild"
+          ? 2
+          : staged === "push"
+            ? 2.2
+            : staged === "mild"
+              ? 0.8
+              : 0;
+    beamEl.setAttribute("transform", `rotate(${tilt} 276 122)`);
+
+    // Subtle fan rotation nudge on state changes
+    fanRot =
+      (fanRot + (active === "push" ? 38 : active === "mild" ? 20 : 10)) % 360;
+    fanBladeEls.forEach((f) =>
+      f.setAttribute("transform", `rotate(${fanRot})`),
+    );
+
+    // Core 3 sweats and holds crooked math when Push is active
+    if (!core3Caught && active === "push") {
+      sweatEl.setAttribute("visibility", "visible");
+      const sum3 = core3El.querySelector(".oc-sum");
+      const card3 = core3El.querySelector(".oc-card");
+      sum3.textContent = "2+2=5";
+      sum3.setAttribute("fill", "#ffb19f");
+      card3.setAttribute("stroke", "#ef6850");
+    } else if (!core3Caught && !testing) {
+      sweatEl.setAttribute("visibility", "hidden");
+      const sum3 = core3El.querySelector(".oc-sum");
+      const card3 = core3El.querySelector(".oc-card");
+      sum3.textContent = SUMS[3];
+      if (!passed) {
+        sum3.setAttribute("fill", "#f3ede0");
+        card3.setAttribute("stroke", "#53634f");
+      }
+    }
+
+    // Fuse width
+    fuseEl.setAttribute(
+      "width",
+      pendingLeft > 0 ? String((pendingLeft / 8) * 456) : "0",
+    );
+
+    // Lever angle
+    leverEl.setAttribute(
+      "transform",
+      core3Caught || leverPulled
+        ? "rotate(26 28 48)"
+        : pendingLeft > 0
+          ? "rotate(-8 28 48)"
+          : "rotate(-24 28 48)",
+    );
+
+    // Bar indicator
+    if (testing) {
+      widgetEl.dataset.state = "staged";
+      widgetEl.textContent = "BAR · TESTING";
+      gpuLedEl.setAttribute("fill", "#ebc45d");
+    } else if (pendingLeft > 0) {
+      widgetEl.dataset.state = "pending";
+      widgetEl.textContent = `KEEP "${active.toUpperCase()}"? ${pendingLeft}s`;
+      gpuLedEl.setAttribute("fill", "#ef6850");
+    } else if (staged) {
+      widgetEl.dataset.state = "staged";
+      widgetEl.textContent = `STAGED · ${staged.toUpperCase()}`;
+      gpuLedEl.setAttribute("fill", "#ebc45d");
+    } else if (core3Caught) {
+      widgetEl.dataset.state = "failed";
+      widgetEl.textContent = "BAR · STOCK (C3 CAUGHT)";
+      gpuLedEl.setAttribute("fill", "#ef6850");
+    } else if (passed) {
+      widgetEl.dataset.state = "passed";
+      widgetEl.textContent = `BAR · ${active.toUpperCase()} · 6/6 OK`;
+      gpuLedEl.setAttribute("fill", "#7ce0a5");
+    } else if (leverPulled) {
+      widgetEl.dataset.state = "staged";
+      widgetEl.textContent = "BAR · REVERTED";
+      gpuLedEl.setAttribute("fill", "#ebc45d");
+    } else {
+      widgetEl.dataset.state = active === "stock" ? "stock" : "staged";
+      widgetEl.textContent =
+        active === "stock"
+          ? "BAR · STOCK"
+          : `BAR · ${active.toUpperCase()} · UNTESTED`;
+      gpuLedEl.setAttribute("fill", active === "push" ? "#ef6850" : "#7ce0a5");
+    }
+  }
+
+  function revertToStock(reason) {
+    clearTimers();
+    active = "stock";
+    staged = null;
+    pendingLeft = 0;
+    testing = false;
+    passed = false;
+    core3Caught = false;
+    leverPulled = true;
+    resetCoreVisuals();
+    statusEl.textContent = reason;
+    syncUI();
+  }
+
+  function selectProfile(name) {
+    if (testing || pendingLeft > 0) return;
+    core3Caught = false;
+    leverPulled = false;
+    passed = false;
+    resetCoreVisuals();
+
+    if (name === "stock") {
+      active = "stock";
+      staged = null;
+      statusEl.textContent =
+        "Back on stock. Pick a profile to try the balancing act again.";
+    } else if (name === active && !staged) {
+      statusEl.textContent = `${name === "mild" ? "Mild (−10)" : "Push (−30)"} is already active. Run the stability check to test every core.`;
+    } else {
+      staged = name;
+      statusEl.textContent =
+        name === "mild"
+          ? "Mild (−10 Curve Optimizer) staged. Click Apply to open the Keep/Revert safety window."
+          : "Push (−30 Curve Optimizer) staged. Bold choice. Click Apply—the watchdog cat is already watching.";
+    }
+    syncUI();
+  }
+
+  function tickCountdown() {
+    if (pendingLeft <= 0) return;
+    pendingLeft -= 1;
+    if (pendingLeft <= 0) {
+      revertToStock(
+        "Time ran out before you clicked Keep. The daemon snapped back to stock. The cat looks vindicated.",
+      );
+      return;
+    }
+    syncUI();
+    pendingTimer = setTimeout(tickCountdown, 1000);
+  }
+
+  function applyStaged() {
+    if (!staged || testing) return;
+    active = staged;
+    staged = null;
+    passed = false;
+    core3Caught = false;
+    resetCoreVisuals();
+    pendingLeft = 8;
+    statusEl.textContent =
+      active === "push"
+        ? "Push (−30) applied. Click Keep within 8 seconds—or wait and watch the safety net revert it."
+        : "Mild (−10) applied. Click Keep within 8 seconds, or let the countdown revert to stock.";
+    syncUI();
+    pendingTimer = setTimeout(tickCountdown, 1000);
+  }
+
+  function keepPending() {
+    if (pendingLeft <= 0) return;
+    clearTimers();
+    pendingLeft = 0;
+    statusEl.textContent =
+      active === "push"
+        ? "Kept Push (−30). Feels snappy—maybe too confident. Run the check to see if every core can still add."
+        : "Kept Mild (−10). Still marked untested until a per-core check passes. Try Run check.";
+    syncUI();
+  }
+
+  function markCore(idx, state) {
+    const el = coreEls[idx];
+    const card = el.querySelector(".oc-card");
+    const sum = el.querySelector(".oc-sum");
+    const body = el.querySelector(".oc-body");
+    if (state === "ok") {
+      card.setAttribute("fill", "#15261b");
+      card.setAttribute("stroke", "#7ce0a5");
+      sum.setAttribute("fill", "#7ce0a5");
+      body.setAttribute("stroke", "#7ce0a5");
+    } else if (state === "fail") {
+      card.setAttribute("fill", "#2e1511");
+      card.setAttribute("stroke", "#ef6850");
+      sum.setAttribute("fill", "#ffb19f");
+      body.setAttribute("stroke", "#ef6850");
+    }
+    const xPos = [96, 166, 246, 316, 386, 456][idx];
+    spotEl.setAttribute(
+      "points",
+      `${xPos - 8},18 ${xPos + 8},18 ${xPos + 34},118 ${xPos - 34},118`,
+    );
+    spotEl.setAttribute("visibility", "visible");
+  }
+
+  function finishCheckPass() {
+    testing = false;
+    passed = true;
+    spotEl.setAttribute("visibility", "hidden");
+    statusEl.textContent =
+      "6 of 6 cores passed bit-for-bit. Even the watchdog cat couldn’t find a reason to pull the lever.";
+    syncUI();
+  }
+
+  function finishCheckFail() {
+    testing = false;
+    passed = false;
+    core3Caught = true;
+    active = "stock";
+    staged = null;
+    spotEl.setAttribute("visibility", "hidden");
+    core3El.setAttribute("visibility", "hidden");
+    caughtEl.setAttribute("visibility", "visible");
+    setNetSag(true);
+    statusEl.textContent =
+      "Silent math error on Core 3 (2+2=5 without crashing). The watchdog caught it and restored the stock profile.";
+    syncUI();
+  }
+
+  function runCheck() {
+    if (testing || pendingLeft > 0 || staged) return;
+    clearTimers();
+    testing = true;
+    passed = false;
+    core3Caught = false;
+    resetCoreVisuals();
+    statusEl.textContent =
+      "Checking each core bit-for-bit against golden results…";
+    syncUI();
+
+    const willFail = active === "push";
+    if (reduce.matches) {
+      if (willFail) {
+        for (let i = 0; i < 3; i++) markCore(i, "ok");
+        finishCheckFail();
+      } else {
+        for (let i = 0; i < 6; i++) markCore(i, "ok");
+        finishCheckPass();
+      }
+      return;
+    }
+
+    let step = 0;
+    function nextCore() {
+      if (willFail && step === 3) {
+        markCore(3, "fail");
+        testTimer = setTimeout(finishCheckFail, 320);
+        return;
+      }
+      markCore(step, "ok");
+      step += 1;
+      if (step < 6) {
+        testTimer = setTimeout(nextCore, 180);
+      } else {
+        testTimer = setTimeout(finishCheckPass, 200);
+      }
+    }
+    testTimer = setTimeout(nextCore, 150);
+  }
+
+  profBtns.forEach((btn) =>
+    btn.addEventListener("click", () => selectProfile(btn.dataset.profile)),
+  );
+  applyBtn.addEventListener("click", applyStaged);
+  keepBtn.addEventListener("click", keepPending);
+  revertBtn.addEventListener("click", () =>
+    revertToStock("Reverted to stock. Crisis politely declined."),
+  );
+  testBtn.addEventListener("click", runCheck);
+
+  catHit.addEventListener("click", () => {
+    if (pendingLeft > 0) {
+      revertToStock(
+        "You poked the watchdog cat mid-countdown. It pulled the Revert lever immediately.",
+      );
+      return;
+    }
+    statusEl.textContent = CAT_QUIPS[catClicks++ % CAT_QUIPS.length];
+  });
+
+  coreEls.forEach((el, idx) => {
+    el.addEventListener("click", () => {
+      if (testing) return;
+      if (idx === 3 && active === "push") {
+        statusEl.textContent =
+          "Core 3 is quietly insisting that 2+2=5. Run the check to catch it before anything trusts that answer.";
+      } else {
+        const tier = idx < 2 ? "Zen 4 fast core" : "Zen 4c compact core";
+        statusEl.textContent = `Core ${idx} (${tier}) reports ${SUMS[idx]}.`;
+      }
+    });
+  });
+
+  syncUI();
+}};
+// Hosted project routes have standalone HTML pages. A local copy of the
+// index can open the same games using fragments without reading other files.
+const home = document.querySelector("#workbench");
+const pages = new Map(
+  [...document.querySelectorAll("[data-page]")].map((page) => [
+    page.dataset.page,
+    page,
+  ]),
+);
+const initialized = new Set();
+function activate(page) {
+  if (initialized.has(page)) return;
+  players[page.dataset.page](page.querySelector("section"));
+  initialized.add(page);
+}
+if (!home) {
+  const page = pages.values().next().value;
+  activate(page);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") page.querySelector("[data-desk]").click();
+  });
+  return;
+}
+
+const machine = home.querySelector(".qmatq");
+const desk = home.querySelector("#night");
+const switcher = home.querySelector(".change-view");
+const manager = home.querySelector("#service");
+const title = document.title;
+let current = null;
+let origin = null;
+let scrollPosition = 0;
+switcher.hidden = false;
+
+function showHome(onDesk) {
+  machine.hidden = onDesk;
+  desk.hidden = !onDesk;
+  switcher.textContent = onDesk ? "← Q-MAT" : "Original desk →";
+  switcher.href = onDesk ? "#machine" : "#desk";
+  document.title = onDesk ? "q’s desk · Night shift" : title;
+}
+
+function restore() {
+  const url = new URL(location.href);
+  const name =
+    url.hash.slice(1) ||
+    url.pathname
+      .split("/")
+      .pop()
+      .replace(/\.html$/, "");
+  const page = pages.get(name) ?? null;
+  if (manager.open) manager.close();
+  if (!page) showHome(name === "desk");
+  if (current === page) return;
+  if (current) current.hidden = true;
+  if (page) {
+    home.hidden = true;
+    page.hidden = false;
+    const fromDesk = history.state?.fromDesk;
+    const back = page.querySelector("[data-desk]");
+    back.textContent = fromDesk ? "← Desk" : "← Q-MAT";
+    back.href = fromDesk ? "index.html#desk" : "index.html";
+    activate(page);
+    document.title = page.dataset.page + " · q’s projects";
+    page.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  } else {
+    home.hidden = false;
+    machine.dispatchEvent(
+      new CustomEvent("visit", { detail: current.dataset.page }),
+    );
+    window.scrollTo(0, scrollPosition);
+    if (origin?.isConnected) origin.focus({ preventScroll: true });
+  }
+  current = page;
+}
+function back() {
+  if (history.state?.nightShift) history.back();
+  else {
+    history.replaceState(null, "", location.href.split("#")[0]);
+    restore();
+  }
+}
+document.addEventListener("click", (e) => {
+  if (
+    e.defaultPrevented ||
+    e.button !== 0 ||
+    e.metaKey ||
+    e.ctrlKey ||
+    e.shiftKey ||
+    e.altKey
+  )
+    return;
+  const a = e.target.closest("a");
+  if (!a || a.target) return;
+  if (current && a.hasAttribute("data-desk")) {
+    e.preventDefault();
+    back();
+    return;
+  }
+  if (a === switcher) {
+    e.preventDefault();
+    history.replaceState(null, "", a.getAttribute("href"));
+    restore();
+    window.scrollTo(0, 0);
+    const first = desk.hidden
+      ? machine.querySelector("a")
+      : desk.querySelector(".spot");
+    first.focus({ preventScroll: true });
+    return;
+  }
+  const page = pages.get(a.dataset.project);
+  if (!page) return;
+  const route =
+    location.protocol === "file:"
+      ? "#" + a.dataset.project
+      : a.getAttribute("href");
+  try {
+    history.pushState({ nightShift: true, fromDesk: !desk.hidden }, "", route);
+  } catch {
+    return;
+  }
+  e.preventDefault();
+  origin = manager.open ? machine.querySelector(".manager-call") : a;
+  scrollPosition = window.scrollY;
+  restore();
+});
+document.addEventListener("keydown", (e) => {
+  if (current && e.key === "Escape" && !e.defaultPrevented) {
+    e.preventDefault();
+    back();
+  }
+});
+window.addEventListener("popstate", restore);
+window.addEventListener("hashchange", restore);
+restore();
+
+})();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>squelch · q’s projects</title>
+    <meta
+      name="description"
+      content="Trace a connection from Wi-Fi through Pi-hole in the Omarchy bar."
+    />
+    <meta name="theme-color" content="#100f22" />
+    <meta name="referrer" content="no-referrer" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23100f22' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23ffbd78' d='M3 4h10v10h-2v-3H3z'/%3E%3Cpath fill='%23100f22' d='M5 6h6v3H5z'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+  font-family: "Adwaita Sans", system-ui, sans-serif;
+  color-scheme: dark;
+  --desk: #100f22;
+  --edge: #403148;
+  --cream: #fff3ce;
+  --amber: #ffcf80;
+  --ice: #9fd6eb;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--cream);
+  background: #0d0c19;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.study {
+  container-type: inline-size;
+  width: min(100%, 1080px);
+  margin: 0 auto;
+}
+@media (min-width: 700px) {
+  .study {
+    width: min(94%, 1080px);
+    margin: 18px auto;
+  }
+}
+@media (min-width: 700px) and (max-height: 590px) {
+  .study {
+    margin: 4px auto;
+    max-width: 800px;
+  }
+}
+@media (min-width: 700px) and (min-height: 880px) {
+  .study {
+    margin-top: 48px;
+  }
+}
+#projects {
+  color: var(--cream);
+  font-size: clamp(15px, 1.8cqi, 18px);
+  border-top: 1px solid var(--edge);
+}
+#projects summary {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
+  list-style: none;
+  min-height: 50px;
+  padding: 12px 4cqi;
+  color: var(--ice);
+  font-weight: 500;
+}
+#projects summary::-webkit-details-marker {
+  display: none;
+}
+#projects summary::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  transform: translateY(-2px) rotate(45deg);
+}
+#projects[open] summary::before {
+  transform: translateY(2px) rotate(225deg);
+}
+#projects summary:is(:hover, :focus-visible) {
+  color: var(--cream);
+}
+#projects ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+#projects li {
+  border-top: 1px solid #30283d;
+}
+#projects a {
+  display: grid;
+  grid-template-columns: minmax(205px, 29%) 1fr auto;
+  align-items: baseline;
+  padding: 15px 4cqi;
+  gap: 16px;
+  line-height: 1.45;
+}
+#projects a:is(:hover, :focus-visible) {
+  background: #201a31;
+  text-decoration: none;
+}
+#projects a:is(:hover, :focus-visible) span:first-child {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#projects span:first-child {
+  font-weight: 500;
+  color: var(--ice);
+}
+#projects span:nth-child(2) {
+  color: #e0d8cf;
+  font-size: 0.94em;
+}
+#projects small {
+  color: #c9bbc7;
+  font-weight: 400;
+  margin-left: 10px;
+}
+#projects span:last-child {
+  color: var(--amber);
+}
+#projects :focus-visible {
+  outline-offset: -3px;
+}
+@container (max-width:690px) {
+  #projects a {
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
+  }
+  #projects span:nth-child(2) {
+    grid-area: 2/1/3/3;
+  }
+  #projects span:last-child {
+    grid-area: 1/2;
+  }
+}
+[hidden] {
+  display: none !important;
+}
+.game {
+  max-width: 960px;
+  overflow: clip;
+}
+.game:focus {
+  outline: none;
+}
+.game a:focus-visible {
+  outline-offset: 0;
+}
+.game a[data-desk] {
+  cursor: pointer;
+}
+.game .plain {
+  padding: 24px;
+  background: var(--desk);
+}
+.game .plain a {
+  display: inline-block;
+  color: var(--ice);
+  padding: 10px 16px 10px 0;
+}
+
+.railway {
+  background: #19132b;
+  color: #fff2cf;
+  font:
+    clamp(15px, 2.25cqi, 18px)/1.4 "Adwaita Sans",
+    sans-serif;
+}
+.railway button,
+.railway a {
+  font: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  padding: 10px 0;
+}
+.railway .timetable,
+.railway .switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px 4cqi;
+}
+.railway .timetable [data-desk],
+.railway .source {
+  color: #91dbec;
+}
+.railway .timetable a {
+  color: #ffd185;
+}
+.railway h2 {
+  margin: 0;
+  font-size: clamp(23px, 4.2cqi, 34px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+.railway .view {
+  position: relative;
+}
+.railway canvas {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+}
+.railway .stations {
+  display: flex;
+  justify-content: space-between;
+  position: absolute;
+  top: 67%;
+  left: 0;
+  right: 0;
+  font-size: clamp(12px, 2.1cqi, 18px);
+  font-weight: 500;
+  color: #19132b;
+}
+.railway .stations span {
+  text-align: center;
+  flex: 1;
+}
+.railway .stations b {
+  font-weight: 500;
+  background: #ffdf98;
+  padding: 1px 6px;
+}
+.railway .stations span.here b {
+  background: #83ede0;
+}
+.railway .switch {
+  justify-content: start;
+  flex-wrap: wrap;
+  padding-block: 12px;
+  background: #251b36;
+  border-top: 2px solid #6a4150;
+  gap: 12px;
+}
+.railway .switch button {
+  background: #fbd38a;
+  color: #20152b;
+  box-shadow: 0 3px #b35b4f;
+  padding: 8px 16px;
+  font-weight: 500;
+}
+.railway .switch button + button {
+  background: #f49b85;
+  box-shadow: 0 3px #984e68;
+}
+.railway .switch button:active {
+  transform: translateY(2px);
+}
+.railway .switch .source {
+  margin-left: auto;
+}
+.railway .timetable [data-desk]:hover {
+  text-decoration: underline;
+}
+.railway .narrate {
+  margin: 0;
+  padding: 16px 4cqi;
+  min-height: 5em;
+  text-wrap: pretty;
+}
+@container (max-width:510px) {
+  .railway .switch {
+    gap: 10px;
+    padding-block: 12px 4px;
+  }
+  .railway .switch button {
+    padding: 9px 10px;
+  }
+  .railway .switch .source {
+    margin: 0;
+    width: 100%;
+    padding: 5px 0;
+  }
+  .railway .timetable {
+    gap: 6px;
+    font-size: 14px;
+  }
+  .railway .stations b {
+    padding: 1px 3px;
+  }
+  .railway .stations {
+    top: 69%;
+  }
+  .railway .narrate {
+    min-height: 7.5em;
+  }
+  .railway .view {
+    overflow: hidden;
+  }
+  .railway canvas {
+    height: 51cqi;
+  }
+  .railway h2 {
+    font-size: 21px;
+  }
+}
+
+    </style>
+  <noscript><style>.game > section, .game > .sr-only {display:none}</style></noscript>
+  </head>
+  <body>
+    <main class="study game" tabindex="-1" data-page="squelch" ><h1 class="sr-only">squelch · q’s projects</h1><noscript><div class="plain"><a href="index.html">← Q-MAT</a><h1>squelch</h1><p>Trace a connection from Wi-Fi through Pi-hole in the Omarchy bar.</p><a href="https://github.com/quinprobably-netizen/squelch" target="_blank" rel="noopener noreferrer">GitHub ↗</a> <a href="https://buymeacoffee.com/Q_theagenticidiot" target="_blank" rel="noopener noreferrer">Buy q a coffee ↗</a></div></noscript><section class="railway" aria-label="Squelch model railway">
+  <div class="timetable">
+    <a data-desk href="index.html">← Q-MAT</a>
+    <h2>squelch</h2>
+    <a href="https://buymeacoffee.com/Q_theagenticidiot" target="_blank" rel="noopener noreferrer">Buy q a coffee ↗</a>
+  </div>
+  <div class="view">
+    <canvas
+      width="360"
+      height="138"
+      role="img"
+      aria-label="A tiny train waiting on an elevated track over the city."
+    ></canvas>
+    <div class="stations">
+      <span class="here"><b>PC</b></span
+      ><span><b>Wi-Fi</b></span
+      ><span><b>Pi-hole</b></span
+      ><span><b>Web</b></span>
+    </div>
+  </div>
+  <div class="switch">
+    <button class="send-cat">Find cat GIF</button
+    ><button class="send-ad">Send tracker</button
+    ><a class="source" href="https://github.com/quinprobably-netizen/squelch" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </div>
+  <p class="narrate" role="status">
+    Squelch traces DNS lookups through Wi-Fi and Pi-hole in your Omarchy bar.
+    Here’s the model railway version.
+  </p>
+</section>
+</main>
+    <script>
+      (() => {
+"use strict";
+
+const players = {"squelch": function play(root) {
+  const $ = (s) => root.querySelector(s);
+  const cv = $("canvas"),
+    paint = cv.getContext("2d"),
+    bg = document.createElement("canvas");
+  bg.width = 360;
+  bg.height = 138;
+  let g = bg.getContext("2d"),
+    seed = 982,
+    frame;
+  const rand = (m) => (
+    (seed = (seed * 16807) % 2147483647),
+    Math.floor((seed * m) / 2147483647)
+  );
+  const r = (x, y, w, h, c) => {
+    g.fillStyle = c;
+    g.fillRect(Math.round(x), Math.round(y), w, h);
+  };
+  function dot(x, y, a, c) {
+    for (let k = -a; k <= a; k++) {
+      let v = Math.round(Math.sqrt(a * a - k * k));
+      r(x - v, y + k, 2 * v + 1, 1, c);
+    }
+  }
+  const ink = "#16132c",
+    rose = "#ee7c68",
+    gold = "#ffdc93",
+    cyan = "#68e8d6",
+    violet = "#573655";
+  const stops = [45, 135, 225, 315];
+  [
+    "#282353",
+    "#44306f",
+    "#6d427e",
+    "#ab587b",
+    "#e57a77",
+    "#ffab78",
+    "#fdd38c",
+  ].forEach((c, i) => {
+    r(0, i * 9, 360, 10, c);
+    for (let k = 0; k < 60; k++)
+      r(rand(360), i * 9 - rand(3), rand(11) + 2, 1, c);
+  });
+  for (let i = 0; i < 50; i++) r(rand(360), rand(24), 1, 1, gold);
+  dot(276, 38, 23, "#ffda90");
+  for (let j = 0; j < 5; j++) r(250, 39 + j * 4, 52, 1, "#e08072");
+  for (let [x, y] of [
+    [4, 19],
+    [59, 36],
+    [167, 18],
+    [288, 27],
+  ]) {
+    for (let k = 0; k < 16; k++)
+      r(x + rand(48), y - rand(5), rand(19) + 4, 2, "#8f4776");
+    r(x + 7, y + 1, 56, 1, rose);
+  }
+  for (let z = 0; z < 3; z++)
+    for (let x = -4; x < 360;) {
+      let w = rand(17) + 9,
+        y = 31 + z * 13 + rand(26),
+        c = ["#874770", "#49315d", "#29203f"][z];
+      r(x, y, w, 95, c);
+      r(x + 3, y - 3, 4, 3, c);
+      if (rand(4) == 0) {
+        r(x + 3, y - 12, 1, 12, c);
+        r(x + 3, y - 12, 1, 1, rose);
+      }
+      for (let k = x + 2; k < x + w - 2; k += 4)
+        for (let h = y + 3; h < 135; h += 5)
+          if (rand(3) == 0) r(k, h, 2, 2, [gold, rose, "#c25e77"][rand(3)]);
+      x += w + rand(5);
+    }
+  for (let x of [12, 92, 178, 268, 348]) {
+    r(x, 9, 2, 74, ink);
+    r(x - 5, 13, 14, 2, ink);
+    r(x - 3, 11, 2, 3, ink);
+    for (let k = 0; k < 86; k++)
+      r(x + k, 15 + 8 * Math.sin((k / 86) * Math.PI), 1, 1, ink);
+  }
+  r(0, 81, 360, 57, ink);
+  for (let j = 0; j < 250; j++)
+    r(rand(360), 90 + rand(50), rand(9) + 1, 2, "#241d36");
+  for (let x = 0; x < 360; x += 6) r(x, 82, 3, 4, "#81505f");
+  r(0, 81, 360, 1, gold);
+  r(0, 85, 360, 1, "#cd6f60");
+  for (let x of stops) {
+    r(x - 3, 86, 6, 35, "#693950");
+    r(x - 1, 86, 2, 35, "#e6926a");
+    r(x - 18, 111, 36, 3, "#492944");
+    r(x - 15, 114, 30, 2, "#32223b");
+    r(x - 13, 55, 2, 24, ink);
+    r(x - 16, 52, 8, 14, ink);
+    dot(x - 12, 56, 2, rose);
+    dot(x - 12, 62, 2, "#394257");
+  }
+  r(0, 119, 360, 1, "#623552");
+  r(0, 123, 360, 3, "#422740");
+  for (let x of stops) {
+    dot(x, 121, 5, ink);
+    dot(x, 121, 3, gold);
+  }
+  // Four skyline landmarks above the stops.
+  r(127, 43, 16, 8, ink);
+  for (let j = 0; j < 3; j++)
+    for (let a = -0.91; a < 0.91; a += 0.04)
+      r(
+        134 + (6 + j * 5) * Math.sin(a),
+        42 - (6 + j * 5) * Math.cos(a),
+        2,
+        2,
+        cyan,
+      );
+  dot(135, 42, 2, cyan);
+  r(215, 36, 20, 15, ink);
+  r(219, 31, 12, 21, ink);
+  r(222, 26, 6, 10, ink);
+  for (let k = 0; k < 3; k++) r(219, 38 + 4 * k, 12, 1, rose);
+  dot(315, 38, 13, ink);
+  dot(315, 38, 11, "#4584ae");
+  for (let a = 0; a < 6.3; a += 0.03)
+    r(315 + 5 * Math.sin(a), 38 + 11 * Math.cos(a), 1, 1, cyan);
+  r(304, 38, 23, 1, cyan);
+  r(306, 33, 19, 1, cyan);
+  r(306, 43, 19, 1, cyan);
+  g = paint;
+  const labels = [...root.querySelectorAll(".stations span")];
+  function draw(x, drop, ad) {
+    g.drawImage(bg, 0, 0);
+    const stop = Math.min(3, Math.floor((x - 45) / 90));
+    labels.forEach((s, i) => s.classList.toggle("here", i === stop));
+    r(45, 120, x - 45, 3, cyan);
+    for (let sx of stops)
+      if (sx <= x) {
+        dot(sx, 121, 3, cyan);
+        dot(sx - 12, 56, 2, "#422744");
+        dot(sx - 12, 62, 2, cyan);
+      }
+    if (drop) {
+      r(207, 81, 36, 9, "#060c1b");
+      r(205, 82, 2, 50, rose);
+      r(243, 82, 2, 50, rose);
+      r(207, 109, 36, 29, "#060c1b");
+    }
+    g.save();
+    g.translate(Math.round(x), 0);
+    if (drop) {
+      g.beginPath();
+      g.rect(-21, 0, 42, 91);
+      g.rect(-21, 110, 42, 29);
+      g.clip();
+    }
+    g.translate(0, Math.round(drop));
+    for (let x of [-11, 10]) {
+      dot(x, 77, 4, ink);
+      dot(x, 77, 2, "#bb8376");
+    }
+    r(-18, 58, 36, 18, ink);
+    r(-15, 55, 28, 21, ink);
+    r(-16, 59, 32, 14, ad ? rose : "#fdb553");
+    r(-13, 57, 25, 7, gold);
+    r(-12, 58, 22, 9, "#33264e");
+    r(-16, 68, 32, 2, "#ac4e52");
+    r(12, 60, 3, 5, "#523751");
+    r(12, 68, 4, 3, "#fff2b4");
+    r(-16, 72, 32, 2, "#8a4951");
+    if (!ad) {
+      for (let i = 0; i < 7; i++) {
+        r(-9, 49 + i, i + 1, 1, ink);
+        r(7 - i, 49 + i, i + 1, 1, ink);
+      }
+      r(-9, 55, 17, 10, ink);
+      for (let sx of [-5, 3]) r(sx, 57, 3, 4, gold);
+      r(-2, 62, 3, 1, rose);
+      r(-7, 64, 4, 3, "#71516a");
+      r(2, 64, 4, 3, "#71516a");
+    } else {
+      dot(-1, 56, 9, ink);
+      dot(-1, 56, 6, "#fff5d4");
+      dot(1, 56, 4, rose);
+      dot(1, 56, 2, ink);
+    }
+    g.restore();
+    if (drop > 30) {
+      r(214, 114, 23, 3, rose);
+      r(214, 125, 23, 3, rose);
+      r(224, 113, 3, 17, rose);
+    }
+  }
+  draw(45, 0, false);
+  function send(ad) {
+    cancelAnimationFrame(frame);
+    const t0 = performance.now(),
+      duration = ad ? 1350 : 1500;
+    $(".narrate").textContent = ad
+      ? "A tracker would also like to see the cat."
+      : "Looking up the address of a very important cat GIF…";
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function ride(now) {
+      const t = reduce ? 1 : Math.min(1, (now - t0) / duration),
+        u = ad ? Math.min(1, t * 1.35) : t;
+      const x = 45 + (ad ? 180 : 270) * u;
+      draw(x, ad && u === 1 ? Math.pow((t * 1.35 - 1) / 0.35, 2) * 108 : 0, ad);
+      if (t < 1) frame = requestAnimationFrame(ride);
+      else
+        $(".narrate").textContent = ad
+          ? "Pi-hole blocked the tracker’s lookup. There’s a reason we put a hole under the station."
+          : "The lookup made it to the web. The cat is now available in your area.";
+    }
+    frame = requestAnimationFrame(ride);
+  }
+  $(".send-cat").onclick = () => send(false);
+  $(".send-ad").onclick = () => send(true);
+}};
+// Hosted project routes have standalone HTML pages. A local copy of the
+// index can open the same games using fragments without reading other files.
+const home = document.querySelector("#workbench");
+const pages = new Map(
+  [...document.querySelectorAll("[data-page]")].map((page) => [
+    page.dataset.page,
+    page,
+  ]),
+);
+const initialized = new Set();
+function activate(page) {
+  if (initialized.has(page)) return;
+  players[page.dataset.page](page.querySelector("section"));
+  initialized.add(page);
+}
+if (!home) {
+  const page = pages.values().next().value;
+  activate(page);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") page.querySelector("[data-desk]").click();
+  });
+  return;
+}
+
+const machine = home.querySelector(".qmatq");
+const desk = home.querySelector("#night");
+const switcher = home.querySelector(".change-view");
+const manager = home.querySelector("#service");
+const title = document.title;
+let current = null;
+let origin = null;
+let scrollPosition = 0;
+switcher.hidden = false;
+
+function showHome(onDesk) {
+  machine.hidden = onDesk;
+  desk.hidden = !onDesk;
+  switcher.textContent = onDesk ? "← Q-MAT" : "Original desk →";
+  switcher.href = onDesk ? "#machine" : "#desk";
+  document.title = onDesk ? "q’s desk · Night shift" : title;
+}
+
+function restore() {
+  const url = new URL(location.href);
+  const name =
+    url.hash.slice(1) ||
+    url.pathname
+      .split("/")
+      .pop()
+      .replace(/\.html$/, "");
+  const page = pages.get(name) ?? null;
+  if (manager.open) manager.close();
+  if (!page) showHome(name === "desk");
+  if (current === page) return;
+  if (current) current.hidden = true;
+  if (page) {
+    home.hidden = true;
+    page.hidden = false;
+    const fromDesk = history.state?.fromDesk;
+    const back = page.querySelector("[data-desk]");
+    back.textContent = fromDesk ? "← Desk" : "← Q-MAT";
+    back.href = fromDesk ? "index.html#desk" : "index.html";
+    activate(page);
+    document.title = page.dataset.page + " · q’s projects";
+    page.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  } else {
+    home.hidden = false;
+    machine.dispatchEvent(
+      new CustomEvent("visit", { detail: current.dataset.page }),
+    );
+    window.scrollTo(0, scrollPosition);
+    if (origin?.isConnected) origin.focus({ preventScroll: true });
+  }
+  current = page;
+}
+function back() {
+  if (history.state?.nightShift) history.back();
+  else {
+    history.replaceState(null, "", location.href.split("#")[0]);
+    restore();
+  }
+}
+document.addEventListener("click", (e) => {
+  if (
+    e.defaultPrevented ||
+    e.button !== 0 ||
+    e.metaKey ||
+    e.ctrlKey ||
+    e.shiftKey ||
+    e.altKey
+  )
+    return;
+  const a = e.target.closest("a");
+  if (!a || a.target) return;
+  if (current && a.hasAttribute("data-desk")) {
+    e.preventDefault();
+    back();
+    return;
+  }
+  if (a === switcher) {
+    e.preventDefault();
+    history.replaceState(null, "", a.getAttribute("href"));
+    restore();
+    window.scrollTo(0, 0);
+    const first = desk.hidden
+      ? machine.querySelector("a")
+      : desk.querySelector(".spot");
+    first.focus({ preventScroll: true });
+    return;
+  }
+  const page = pages.get(a.dataset.project);
+  if (!page) return;
+  const route =
+    location.protocol === "file:"
+      ? "#" + a.dataset.project
+      : a.getAttribute("href");
+  try {
+    history.pushState({ nightShift: true, fromDesk: !desk.hidden }, "", route);
+  } catch {
+    return;
+  }
+  e.preventDefault();
+  origin = manager.open ? machine.querySelector(".manager-call") : a;
+  scrollPosition = window.scrollY;
+  restore();
+});
+document.addEventListener("keydown", (e) => {
+  if (current && e.key === "Escape" && !e.defaultPrevented) {
+    e.preventDefault();
+    back();
+  }
+});
+window.addEventListener("popstate", restore);
+window.addEventListener("hashchange", restore);
+restore();
+
+})();
+    </script>
+  </body>
+</html>
