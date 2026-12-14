@@ -1,0 +1,397 @@
+#night {
+  color: var(--cream);
+  background: var(--desk);
+  font:
+    clamp(15px, 1.94cqi, 19px)/1.4 "Adwaita Sans",
+    system-ui,
+    sans-serif;
+}
+#night .pan {
+  position: relative;
+  isolation: isolate;
+}
+#night canvas {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+}
+#night .spot {
+  position: absolute;
+  display: grid;
+  place-items: end center;
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  background: none;
+  color: #fff6ce;
+  font:
+    500 clamp(13px, 2.1cqi, 19px)/1.1 "Adwaita Sans",
+    sans-serif;
+  padding: 0;
+  bottom: 0;
+}
+#night .spot span {
+  padding: 4px 7px;
+  background: #110f24;
+  box-shadow: inset 0 -2px #726591;
+}
+#night .spot span:before {
+  content: "";
+  display: block;
+  position: absolute;
+  bottom: calc(1.1em + 8px);
+  left: 50%;
+  border: 5px solid transparent;
+  border-bottom-color: #110f24;
+}
+#night .spot:is(:hover, [aria-pressed="true"], :focus-visible) span {
+  background: #ffd78b;
+  color: #1b112a;
+  box-shadow: inset 0 -2px #c77b47;
+}
+#night .spot:is(:hover, [aria-pressed="true"], :focus-visible) span:before {
+  border-bottom-color: #ffd78b;
+}
+#night .spot[data-device="router"] {
+  left: 2%;
+  width: 22%;
+  height: 33%;
+  bottom: 15%;
+}
+#night .spot[data-device="screen"] {
+  left: 24%;
+  width: 35%;
+  height: 50%;
+  bottom: 23%;
+}
+#night .spot[data-device="fans"] {
+  left: 77%;
+  width: 20%;
+  height: 57%;
+  bottom: 12%;
+}
+#night .spot[data-device="mug"] {
+  left: 59%;
+  width: 17%;
+  height: 32%;
+  bottom: 3%;
+}
+#night .read {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 4cqi;
+  border-top: 2px solid var(--edge);
+  min-height: 96px;
+}
+#night .read p {
+  margin: 0;
+  flex: 1;
+  text-wrap: pretty;
+}
+#night .read a {
+  color: var(--amber);
+  font-weight: 500;
+  white-space: nowrap;
+}
+#night .project-links a {
+  color: var(--ice);
+}
+@container (max-width:500px) {
+  #night .spot span {
+    padding: 4px;
+  }
+  #night .spot[data-device="screen"] {
+    bottom: 24%;
+  }
+  #night .spot[data-device="mug"] {
+    bottom: 1%;
+  }
+}
+#night .stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #291e38;
+}
+#night .pan {
+  transform-origin: 42% 46%;
+}
+#night button {
+  cursor: pointer;
+  font-family: inherit;
+}
+#night .read a {
+  display: inline-block;
+}
+
+#night .coffee {
+  border-bottom: 1px solid #90664f;
+}
+#night #monitor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+#night .bezel {
+  position: absolute;
+  left: 26.95%;
+  top: 33.16%;
+  width: 29.44%;
+  height: 26.53%;
+  background: #111127;
+  pointer-events: none;
+  display: grid;
+  align-content: center;
+  padding: 0 1cqi;
+}
+#night .controls {
+  display: none;
+}
+#night .film {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.3cqi;
+}
+#night .film button {
+  display: block;
+  border: none;
+  position: relative;
+  background: none;
+  aspect-ratio: 1;
+  padding: 0;
+  min-width: 0;
+}
+#night .film svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#night .film button:is(:hover, :focus-visible) {
+  z-index: 1;
+  outline: 3px solid #fff6ce;
+  outline-offset: 1px;
+}
+#night .stage.open .pan {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  filter: brightness(0.66);
+}
+#night .stage.open canvas {
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.26);
+  transform-origin: 42% 46%;
+}
+#night .open #monitor {
+  position: relative;
+  padding: 3cqi 0;
+  min-height: 54.45cqi;
+  pointer-events: auto;
+}
+#night .open .bezel {
+  position: relative;
+  inset: auto;
+  width: 86%;
+  height: auto;
+  padding: 0 2cqi 2cqi;
+  pointer-events: auto;
+  outline: 3px solid #111127;
+  border: 1cqi solid #764c60;
+  box-shadow:
+    inset 0 2px #db8b7e,
+    0 6px 0 #1b1227;
+}
+#night .open .film {
+  gap: 0.6cqi;
+}
+#night .open .controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 1cqi 0 1.25cqi;
+}
+#night .controls h2 {
+  margin: 0;
+  text-align: center;
+  text-wrap: balance;
+  color: #fff3ce;
+  font-size: clamp(18px, 3.45cqi, 30px);
+  letter-spacing: -0.03em;
+  font-weight: 500;
+  line-height: 1.1;
+}
+#night .controls button {
+  font-size: clamp(14px, 2.2cqi, 17px);
+  font-weight: 500;
+  color: #ffcb87;
+  padding: 6px 0;
+  min-height: 42px;
+  white-space: nowrap;
+  border: 0;
+  background: none;
+}
+#night .controls button:hover {
+  text-decoration: underline;
+}
+#night .controls .reset {
+  color: #c6bbd0;
+}
+#night #message {
+  line-height: 1.45;
+}
+@container (max-width:540px) {
+  #night .open #monitor {
+    padding: 5cqi 0;
+  }
+  #night .open .bezel {
+    width: 93%;
+    padding: 1cqi 3cqi 3cqi;
+    border-width: 1.4cqi;
+  }
+  #night .open .film {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1cqi;
+  }
+  #night .open .controls {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 0 0 3cqi;
+    gap: 2px;
+  }
+  #night .controls .back {
+    justify-self: start;
+  }
+  #night .controls h2 {
+    grid-row: 2;
+    grid-column: 1/-1;
+    text-align: left;
+    font-size: clamp(20px, 6cqi, 28px);
+  }
+  #night .read {
+    display: block;
+    padding: 14px 16px 16px;
+  }
+  #night .read > a {
+    margin-top: 6px;
+  }
+}
+#night .stage.open .spot {
+  visibility: hidden;
+}
+#night .controls button:focus-visible {
+  outline-offset: 3px;
+}
+#night .stage.cats:not(.open) .spot[data-device="screen"] {
+  place-items: start center;
+  top: 14%;
+  height: 55%;
+  bottom: auto;
+}
+#night .spot[data-device="plant"] span:before,
+#night .stage.cats:not(.open) .spot[data-device="screen"] span:before {
+  top: calc(1.1em + 8px);
+  bottom: auto;
+  transform: rotate(180deg);
+}
+#night .pat {
+  position: absolute;
+  bottom: 7%;
+  left: 36%;
+  width: 23%;
+  height: 24%;
+  background: none;
+  border: 0;
+  appearance: none;
+}
+#night .pat[hidden] {
+  display: none;
+}
+#night .pat:is(:hover, :focus-visible)::after {
+  content: "♥";
+  color: #ffacbd;
+  position: absolute;
+  right: 1%;
+  top: -10%;
+  font-size: max(15px, 3.2cqi);
+  text-shadow: 2px 2px #110f24;
+}
+#night .spot:focus-visible {
+  outline: none;
+}
+#night .spot:focus-visible span {
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
+}
+#night #message {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+#night .spot[data-device="plant"] {
+  place-items: start center;
+  left: 0;
+  width: 19%;
+  bottom: 48%;
+  height: 30%;
+}
+#night .spot[data-device="lights"] {
+  left: 0;
+  width: 100%;
+  height: 22%;
+  top: 0;
+  bottom: auto;
+}
+#night .secret span {
+  opacity: 0;
+}
+#night .secret:is(:focus-visible, [aria-pressed="true"]) span {
+  opacity: 1;
+}
+@media (hover: hover) {
+  #night .secret:hover span {
+    opacity: 1;
+  }
+}
+/* Leave the light string clickable across the window when the cat
+   pushes the screen label up. */
+#night .stage.cats .spot[data-device="screen"] {
+  z-index: 1;
+}
+#night .stage.cats .spot[data-device="lights"] {
+  place-items: end start;
+  padding-left: 5%;
+}
+#night .stage.cats .spot[data-device="lights"] span::before {
+  left: 10%;
+}
+#night .project-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 18px;
+  margin-top: 4px;
+}
+#night .project-links a {
+  padding: 5px 0;
+}
+#night .project-links a:hover {
+  color: var(--cream);
+}
+#night .read .coffee {
+  padding-block: 10px;
+}
+#night .pat {
+  min-height: 38px;
+}
+@container (max-width:540px) {
+  #night .project-links a {
+    padding: 10px 0;
+  }
+  #night .spot span {
+    font-size: 13px;
+  }
+}

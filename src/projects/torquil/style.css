@@ -1,0 +1,537 @@
+#torquil-page {
+  --tq-desk: #100f22;
+  --tq-stage: #231932;
+  --tq-bezel: #111127;
+  --tq-bezel-edge: #764c60;
+  --tq-bezel-hi: #db8b7e;
+  --tq-strip: #0a0917;
+  --tq-card: #16132b;
+  --tq-edge: #403148;
+  --tq-line: #2f2542;
+  --tq-cream: #fff3ce;
+  --tq-muted: #c6bbd0;
+  --tq-amber: #ffcf80;
+  --tq-key-bg: #1c1734;
+  --tq-key-shadow: #574973;
+  --tq-key-on: #ffd78b;
+  --tq-key-on-ink: #1b112a;
+  --tq-key-on-shadow: #c77b47;
+  --tq-ice: #9fd6eb;
+  --tq-coral: #f5683f;
+  --tq-cut-bg: #29121e;
+  --tq-cut-ink: #ffa086;
+  color: var(--tq-cream);
+  background: var(--tq-desk);
+  border: 1px solid var(--tq-edge);
+  font:
+    15px/1.4 "Adwaita Sans",
+    system-ui,
+    sans-serif;
+  box-sizing: border-box;
+}
+#torquil-page *,
+#torquil-page *::before,
+#torquil-page *::after {
+  box-sizing: border-box;
+}
+#torquil-page button,
+#torquil-page input {
+  font-family: inherit;
+}
+#torquil-page :focus-visible {
+  outline: 2px solid var(--tq-amber);
+  outline-offset: 2px;
+}
+#torquil-page .tq-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#torquil-page .tq-stage {
+  background: var(--tq-stage);
+  padding: 9px 12px 10px;
+}
+#torquil-page .tq-bezel {
+  background: var(--tq-bezel);
+  border: 4px solid var(--tq-bezel-edge);
+  box-shadow:
+    inset 0 2px var(--tq-bezel-hi),
+    0 4px 0 #1b1227;
+  padding: 8px 11px 9px;
+}
+#torquil-page .tq-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 30px;
+  margin-bottom: 7px;
+}
+#torquil-page .tq-head-left {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+}
+#torquil-page [data-desk] {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: var(--tq-amber);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  padding: 5px 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#torquil-page [data-desk]:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#torquil-page .tq-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+#torquil-page .tq-brand h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--tq-cream);
+  line-height: 1.1;
+}
+#torquil-page .tq-brand span {
+  font-size: 12px;
+  color: var(--tq-muted);
+  white-space: nowrap;
+}
+#torquil-page .tq-meter {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  padding: 3px 7px;
+  border: 1px solid var(--tq-edge);
+  background: var(--tq-strip);
+  color: var(--tq-ice);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+#torquil-page .tq-meter[data-mode="algo"] {
+  color: var(--tq-cut-ink);
+  border-color: #6b3140;
+}
+#torquil-page .tq-meter[data-mode="empty"] {
+  color: var(--tq-amber);
+  border-color: #7c563a;
+}
+#torquil-page .tq-prompt {
+  display: flex;
+  align-items: stretch;
+  height: 36px;
+  background: var(--tq-strip);
+  border: 2px solid var(--tq-edge);
+  margin-bottom: 7px;
+}
+#torquil-page .tq-prompt:focus-within {
+  border-color: var(--tq-amber);
+}
+#torquil-page .tq-prompt-tag {
+  display: grid;
+  place-items: center;
+  padding: 0 9px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tq-amber);
+  border-right: 1px solid var(--tq-line);
+  background: #141126;
+  flex-shrink: 0;
+}
+#torquil-page .tq-prompt input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--tq-cream);
+  font-size: 14px;
+  padding: 0 10px;
+}
+#torquil-page .tq-prompt input::placeholder {
+  color: #9387a6;
+}
+#torquil-page .tq-prompt input:focus {
+  outline: none;
+}
+#torquil-page .tq-reset {
+  appearance: none;
+  border: 0;
+  border-left: 1px solid var(--tq-line);
+  background: #141126;
+  color: var(--tq-muted);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 0 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+#torquil-page .tq-reset:hover {
+  color: var(--tq-cream);
+  background: #201a35;
+}
+#torquil-page .tq-keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+#torquil-page .tq-key {
+  appearance: none;
+  border: 0;
+  background: var(--tq-key-bg);
+  color: var(--tq-cream);
+  box-shadow: inset 0 -2px var(--tq-key-shadow);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  height: 27px;
+  padding: 0 9px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#torquil-page .tq-key:hover {
+  background: #292246;
+}
+#torquil-page .tq-key[aria-pressed="true"] {
+  background: var(--tq-key-on);
+  color: var(--tq-key-on-ink);
+  box-shadow: inset 0 -2px var(--tq-key-on-shadow);
+}
+#torquil-page .tq-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--tq-edge);
+  margin: 0 1px;
+}
+#torquil-page .tq-strip {
+  background: var(--tq-strip);
+  border: 1px solid var(--tq-line);
+}
+#torquil-page .tq-sprocket {
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 7px,
+    #251e3b 7px 15px,
+    transparent 15px 23px
+  );
+}
+#torquil-page .tq-sprocket-top {
+  border-bottom: 1px solid #211a34;
+}
+#torquil-page .tq-sprocket-bot {
+  border-top: 1px solid #211a34;
+}
+#torquil-page .tq-frames {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  padding: 7px 8px;
+}
+#torquil-page .tq-frame {
+  appearance: none;
+  display: grid;
+  grid-template-rows: 44px auto;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid #322847;
+  background: var(--tq-card);
+  color: var(--tq-cream);
+  text-align: left;
+  cursor: pointer;
+}
+#torquil-page .tq-frame:hover {
+  border-color: var(--tq-cream);
+}
+#torquil-page .tq-frame[aria-pressed="true"] {
+  border-color: var(--tq-amber);
+  box-shadow: inset 0 0 0 1px var(--tq-amber);
+}
+#torquil-page .tq-art {
+  position: relative;
+  overflow: hidden;
+  background: #1b173a;
+  border-bottom: 1px solid #251d39;
+}
+#torquil-page .tq-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#torquil-page .tq-idx {
+  position: absolute;
+  left: 4px;
+  top: 3px;
+  font-size: 9.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding: 0 3px;
+  background: rgba(10, 9, 23, 0.72);
+  color: var(--tq-cream);
+  line-height: 1.35;
+}
+#torquil-page .tq-dur {
+  position: absolute;
+  right: 4px;
+  bottom: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding: 0 4px;
+  background: rgba(10, 9, 23, 0.88);
+  color: var(--tq-cream);
+  line-height: 1.4;
+}
+#torquil-page .tq-slash {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    -14deg,
+    transparent 45%,
+    var(--tq-coral) 45%,
+    var(--tq-coral) 55%,
+    transparent 55%
+  );
+}
+#torquil-page .tq-stamp {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 5px;
+  background: var(--tq-cut-bg);
+  color: var(--tq-cut-ink);
+  border: 1.5px solid var(--tq-coral);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+#torquil-page .tq-meta {
+  padding: 5px 7px 6px;
+  min-width: 0;
+}
+#torquil-page .tq-title {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.22;
+  color: var(--tq-cream);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#torquil-page .tq-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.22;
+  color: var(--tq-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#torquil-page .tq-frame.is-cut {
+  background: #120f21;
+  border-color: #3d2232;
+}
+#torquil-page .tq-frame.is-cut .tq-art svg {
+  opacity: 0.34;
+  filter: grayscale(0.6);
+}
+#torquil-page .tq-frame.is-cut .tq-slash {
+  display: flex;
+}
+#torquil-page .tq-frame.is-cut .tq-title {
+  color: #9e8ea6;
+  text-decoration: line-through;
+  text-decoration-color: var(--tq-coral);
+}
+#torquil-page .tq-frame.is-cut .tq-sub {
+  color: #7e708a;
+}
+#torquil-page .tq-strip-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 8px;
+  border-top: 1px solid #211a34;
+  background: #110e22;
+  font-size: 12px;
+  line-height: 1.3;
+}
+#torquil-page .tq-note {
+  margin: 0;
+  color: var(--tq-amber);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#torquil-page .tq-flag {
+  color: #9f92b3;
+  font-size: 11px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+#torquil-page .tq-read {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 16px 12px;
+  border-top: 2px solid var(--tq-edge);
+  background: var(--tq-desk);
+}
+#torquil-page .tq-read p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--tq-cream);
+  text-wrap: pretty;
+  min-width: 0;
+}
+#torquil-page .tq-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+#torquil-page .tq-links a {
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 4px 0;
+}
+#torquil-page .tq-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#torquil-page .tq-repo {
+  color: var(--tq-ice);
+}
+#torquil-page .tq-coffee {
+  color: var(--tq-amber);
+  border-bottom: 1px solid #90664f;
+}
+
+@container (max-width: 560px) {
+  #torquil-page .tq-brand span {
+    display: none;
+  }
+  #torquil-page .tq-frames {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #torquil-page .tq-read {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px 14px;
+  }
+  #torquil-page .tq-links {
+    flex-wrap: wrap;
+    gap: 6px 16px;
+  }
+}
+
+@container (max-width: 400px) {
+  #torquil-page .tq-stage {
+    padding: 6px;
+  }
+  #torquil-page .tq-bezel {
+    border-width: 3px;
+    padding: 7px 8px 8px;
+  }
+  #torquil-page .tq-head {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+  #torquil-page .tq-head-left {
+    gap: 8px;
+  }
+  #torquil-page .tq-prompt-tag {
+    padding: 0 6px;
+    font-size: 10px;
+  }
+  #torquil-page .tq-prompt input {
+    font-size: 16px;
+    padding: 0 7px;
+  }
+  #torquil-page .tq-reset {
+    padding: 0 8px;
+  }
+  #torquil-page .tq-sep {
+    display: none;
+  }
+  #torquil-page .tq-key {
+    font-size: 12px;
+    padding: 0 8px;
+    height: 36px;
+  }
+  #torquil-page .tq-frames {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 6px;
+  }
+  #torquil-page .tq-frame {
+    grid-template-columns: 92px minmax(0, 1fr);
+    grid-template-rows: auto;
+    align-items: stretch;
+  }
+  #torquil-page .tq-art {
+    border-bottom: 0;
+    border-right: 1px solid #251d39;
+    min-height: 52px;
+  }
+  #torquil-page .tq-meta {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5px 8px;
+  }
+  #torquil-page .tq-title {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  #torquil-page .tq-stamp {
+    font-size: 8.5px;
+    letter-spacing: 0.02em;
+    padding: 1px 3px;
+    max-width: calc(100% - 6px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #torquil-page .tq-strip-bar {
+    flex-direction: column;
+    gap: 2px;
+  }
+  #torquil-page .tq-links a {
+    padding: 7px 0;
+  }
+}

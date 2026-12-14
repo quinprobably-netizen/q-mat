@@ -1,0 +1,148 @@
+.qmatq .manager-call {
+  cursor: pointer;
+  min-height: 40px;
+  padding: 7px;
+  color: #ffad8a;
+  background: #301f27;
+  border: 1px solid #985749;
+  border-bottom-width: 3px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.qmatq .manager-call:hover,
+.qmatq .manager-call:focus-visible {
+  background: #ff936e;
+  color: #20131c;
+}
+#service {
+  --iron: #1d1921;
+  --paper: #feefc8;
+  --heat: #ff7755;
+  --brass: #ffca63;
+  --green: #abebbc;
+  width: min(378px, 94%);
+  padding: 0;
+  border: none;
+  color: var(--paper);
+  background: var(--iron);
+  font:
+    16px/1.35 "Adwaita Sans",
+    system-ui,
+    sans-serif;
+}
+#service::backdrop {
+  background: #06080ed9;
+}
+body:has(#service[open]) {
+  overflow: hidden;
+}
+#service .panel {
+  display: grid;
+  gap: 8px;
+  padding: 8px;
+  border: 5px solid #b84431;
+}
+#service button {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+#service header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 0 0 12px;
+  background: #101119;
+  color: var(--green);
+}
+#service h2 {
+  font: 500 15px/1.3 monospace;
+  margin: 0 auto 0 0;
+}
+#service .ticket-id {
+  color: var(--brass);
+  font: 15px monospace;
+}
+#service .dismiss {
+  font-size: 26px;
+  color: var(--paper);
+  width: 44px;
+  height: 40px;
+}
+#service .dismiss:hover {
+  color: var(--heat);
+}
+#service .counter {
+  background: #582b39;
+  border-bottom: 3px solid #964244;
+}
+#service svg {
+  width: 100%;
+  display: block;
+  max-height: 222px;
+}
+#service .receipt {
+  background: var(--paper);
+  color: var(--iron);
+  padding: 12px 14px;
+  box-shadow: inset 0 3px #ccad84;
+}
+#service p {
+  margin: 0 0 8px;
+  text-wrap: pretty;
+}
+#service .reply:not(:empty) {
+  border-top: 1px dashed #ae936d;
+  padding-top: 8px;
+  font-weight: 500;
+}
+#service .try {
+  color: #732b21;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
+#service .keys {
+  display: flex;
+  gap: 6px;
+}
+#service .keys button {
+  background: var(--heat);
+  color: var(--iron);
+  padding: 10px 6px 13px;
+  font-weight: 500;
+  flex: auto;
+  box-shadow: inset 0 -3px #a43a36;
+}
+#service .keys .next {
+  background: #453d4a;
+  color: var(--paper);
+  box-shadow: inset 0 -3px #0d0a12;
+}
+#service .keys button:active {
+  transform: translateY(2px);
+}
+#service[data-level="0"] :is(.manager, .closed),
+#service:not([data-level="0"]) .open {
+  display: none;
+}
+#service button:focus-visible {
+  outline: 2px solid #ffcf52;
+  outline-offset: -2px;
+}
+#service a:focus-visible {
+  outline-color: #732b21;
+}
+@media (max-height: 570px) {
+  #service svg {
+    max-height: 135px;
+  }
+}
+@container qmatq (max-width:640px) {
+  .qmatq .manager-call {
+    order: -1;
+  }
+}

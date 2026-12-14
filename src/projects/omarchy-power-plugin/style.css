@@ -1,0 +1,97 @@
+.music {
+  --night: #24152b;
+  --ice: #f0b8de;
+  --key: #f6cb83;
+}
+.music .studio {
+  position: relative;
+}
+.music .lid {
+  position: absolute;
+  inset: 15% 27% 3%;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+}
+.music .lid span {
+  color: #24152b;
+  background: #ffdd94;
+  padding: 5px 12px;
+  box-shadow: 0 3px #b75b57;
+  font-weight: 500;
+}
+.music .lid:hover span {
+  background: #fff0c6;
+}
+.music .lid:active span {
+  transform: translateY(2px);
+}
+.music .modes {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: #351e39;
+  padding: 8px 4cqi;
+  color: #ffdda3;
+}
+.music .modes button {
+  border-bottom: 2px solid transparent;
+}
+.music .modes button[aria-pressed="true"] {
+  color: #ffecce;
+  border-color: #ff926a;
+}
+.music .modes button:before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #a97389;
+  margin-right: 7px;
+}
+.music .modes button[aria-pressed="true"]:before {
+  background: #ffc772;
+}
+.music .modes span {
+  color: #dbc5cd;
+}
+.music .modes button:hover {
+  color: white;
+}
+.music .headline {
+  padding: 12px 4cqi 0;
+  color: #ffedae;
+}
+.music .tail {
+  padding-top: 4px;
+}
+.music .head h2 {
+  font-size: clamp(18px, 3cqi, 26px);
+}
+@container (max-width:540px) {
+  .music .head h2 {
+    order: 3;
+    width: 100%;
+    padding-bottom: 6px;
+  }
+  .music .lid {
+    inset: 10% 24% 0;
+    padding-bottom: 6px;
+  }
+  .music .lid span {
+    font-size: 14px;
+    padding: 4px 9px;
+  }
+  .music .modes {
+    gap: 4px 14px;
+    font-size: 14px;
+    padding: 10px 5cqi;
+  }
+  .music .modes span {
+    flex-basis: 100%;
+  }
+  .music .headline {
+    padding-left: 5cqi;
+  }
+}

@@ -1,0 +1,261 @@
+#qarc-study {
+  --qa-bg: #0d1522;
+  --qa-bench: #141f31;
+  --qa-bar: #101929;
+  --qa-edge: #2c4059;
+  --qa-line: #213146;
+  --qa-ink: #f3efe2;
+  --qa-muted: #b5c7d8;
+  --qa-amber: #ffcf78;
+  --qa-amber-ink: #1a1421;
+  --qa-amber-edge: #b7773f;
+  --qa-ice: #80dce9;
+  --qa-ice-ink: #0f1b28;
+  --qa-ice-edge: #408a9b;
+  --qa-coral: #f07664;
+  background: var(--qa-bg);
+  color: var(--qa-ink);
+  border: 1px solid var(--qa-edge);
+  font:
+    15px/1.4 "Adwaita Sans",
+    system-ui,
+    sans-serif;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+#qarc-study *,
+#qarc-study *::before,
+#qarc-study *::after {
+  box-sizing: border-box;
+}
+#qarc-study button,
+#qarc-study a {
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+#qarc-study :focus-visible {
+  outline: 2px solid var(--qa-amber);
+  outline-offset: 2px;
+}
+#qarc-study .qa-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px;
+  background: var(--qa-bar);
+  border-bottom: 1px solid var(--qa-line);
+}
+#qarc-study [data-desk] {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: var(--qa-ice);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 5px 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#qarc-study [data-desk]:hover,
+#qarc-study .qa-coffee:hover,
+#qarc-study .qa-repo:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#qarc-study .qa-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+#qarc-study h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--qa-ink);
+  line-height: 1.1;
+}
+#qarc-study .qa-tag {
+  font-size: 12px;
+  color: var(--qa-muted);
+  white-space: nowrap;
+}
+#qarc-study .qa-coffee {
+  color: var(--qa-amber);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 5px 0;
+  white-space: nowrap;
+}
+#qarc-study .qa-stage {
+  position: relative;
+  background: #0b1320;
+  border-bottom: 1px solid var(--qa-line);
+}
+#qarc-study .qa-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 360 / 132;
+  image-rendering: pixelated;
+  cursor: pointer;
+}
+#qarc-study .qa-deck {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 9px 16px;
+  background: var(--qa-bench);
+  border-bottom: 1px solid var(--qa-line);
+}
+#qarc-study .qa-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+#qarc-study .qa-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--qa-muted);
+  white-space: nowrap;
+  margin-right: 2px;
+}
+#qarc-study .qa-btns {
+  display: flex;
+  gap: 4px;
+}
+#qarc-study .qa-btn {
+  appearance: none;
+  border: 1px solid var(--qa-edge);
+  background: #17263a;
+  color: var(--qa-ink);
+  box-shadow: inset 0 -2px #0c1420;
+  font-size: 12.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  padding: 5px 9px;
+  line-height: 1.1;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#qarc-study .qa-btn:hover {
+  background: #20344f;
+}
+#qarc-study .qa-btn:active {
+  transform: translateY(1px);
+}
+#qarc-study .qa-btn[data-fan][aria-pressed="true"] {
+  background: var(--qa-ice);
+  color: var(--qa-ice-ink);
+  border-color: var(--qa-ice);
+  box-shadow: inset 0 -2px var(--qa-ice-edge);
+}
+#qarc-study .qa-btn[data-pl2][aria-pressed="true"] {
+  background: var(--qa-amber);
+  color: var(--qa-amber-ink);
+  border-color: var(--qa-amber);
+  box-shadow: inset 0 -2px var(--qa-amber-edge);
+}
+#qarc-study .qa-status {
+  margin: 0;
+  padding: 10px 16px 8px;
+  min-height: 3.1em;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--qa-amber);
+  text-wrap: pretty;
+}
+#qarc-study .qa-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px 16px 12px;
+  border-top: 1px solid var(--qa-line);
+  font-size: 13.5px;
+  line-height: 1.38;
+}
+#qarc-study .qa-foot p {
+  margin: 0;
+  color: var(--qa-muted);
+  text-wrap: pretty;
+  min-width: 0;
+}
+#qarc-study .qa-repo {
+  color: var(--qa-ice);
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 3px 0;
+}
+
+@container (max-width: 560px) {
+  #qarc-study .qa-tag {
+    display: none;
+  }
+  #qarc-study .qa-deck {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 9px 12px;
+  }
+  #qarc-study .qa-group {
+    justify-content: space-between;
+  }
+  #qarc-study .qa-btns {
+    flex: 1;
+    max-width: 240px;
+  }
+  #qarc-study .qa-btn {
+    flex: 1;
+    padding: 6px 4px;
+    text-align: center;
+    font-size: 12px;
+  }
+  #qarc-study .qa-foot {
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 12px 12px;
+  }
+  #qarc-study .qa-top {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  #qarc-study .qa-status {
+    padding: 9px 12px 8px;
+    min-height: 4.1em;
+  }
+}
+
+@container (max-width: 360px) {
+  #qarc-study .qa-top {
+    font-size: 13.5px;
+  }
+  #qarc-study h2 {
+    font-size: 18px;
+  }
+  #qarc-study .qa-group {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+  #qarc-study .qa-btns {
+    max-width: none;
+  }
+}
+@container (max-width: 580px) {
+  #qarc-study .qa-btn,
+  #qarc-study [data-desk],
+  #qarc-study .qa-coffee {
+    min-height: 40px;
+    align-content: center;
+  }
+}

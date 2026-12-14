@@ -1,0 +1,885 @@
+<section
+  id="omoc-study"
+  aria-label="omarchy-oc — Ryzen and Arc safety-net tuning toy"
+>
+  <div class="oc-bar">
+    <div class="oc-bar-left">
+      <a data-desk href="index.html">← Q-MAT</a>
+      <h2>omarchy-oc</h2>
+    </div>
+    <div class="oc-bar-right">
+      <span class="oc-widget" data-state="stock" aria-live="polite"
+        >BAR · STOCK</span
+      >
+      <a class="oc-coffee" href="{{coffee}}">Buy q a coffee ↗</a>
+    </div>
+  </div>
+
+  <div class="oc-stage">
+    <svg
+      class="oc-svg"
+      viewBox="0 0 700 244"
+      role="group"
+      aria-label="Illustrated balance beam under the Omarchy bar holding six Ryzen cores above a rope safety net tended by a watchdog cat with one paw on a Revert lever."
+    >
+      <!-- Backdrop -->
+      <rect width="700" height="244" fill="#131712" />
+      <rect x="0" y="216" width="700" height="28" fill="#1a2019" />
+      <line
+        x1="0"
+        y1="216"
+        x2="700"
+        y2="216"
+        stroke="#313b2f"
+        stroke-width="2"
+      />
+
+      <!-- Architectural stage framing lines -->
+      <g stroke="#222920" stroke-width="1">
+        <line x1="48" y1="18" x2="48" y2="216" />
+        <line x1="504" y1="18" x2="504" y2="216" />
+        <line x1="0" y1="18" x2="700" y2="18" />
+      </g>
+
+      <!-- Top fuse / Keep countdown bar (only filled during pending window) -->
+      <rect x="48" y="6" width="456" height="6" fill="#1e251c" />
+      <rect class="oc-fuse" x="48" y="6" width="0" height="6" fill="#ef6850" />
+
+      <!-- Spotlight cone used during stability check -->
+      <polygon
+        class="oc-spot"
+        points="0,0 0,0 0,0"
+        fill="rgba(235,196,93,0.16)"
+        visibility="hidden"
+      />
+
+      <!-- Suspension cables from top Omarchy bar -->
+      <line
+        x1="276"
+        y1="0"
+        x2="276"
+        y2="112"
+        stroke="#3c4739"
+        stroke-width="2"
+        stroke-dasharray="4 4"
+      />
+
+      <!-- Central fulcrum column -->
+      <polygon
+        points="262,148 290,148 276,120"
+        fill="#2c352a"
+        stroke="#5a6955"
+        stroke-width="2"
+      />
+      <circle cx="276" cy="122" r="5" fill="#ebc45d" />
+
+      <!-- BALANCE BEAM + 6 HYBRID RYZEN CORES (2 Zen 4 + 4 Zen 4c) -->
+      <g class="oc-beam-group" transform="rotate(0 276 122)">
+        <!-- Brass & steel beam -->
+        <rect
+          x="54"
+          y="116"
+          width="444"
+          height="10"
+          fill="#3a4537"
+          stroke="#667661"
+          stroke-width="2"
+        />
+        <rect x="56" y="118" width="440" height="3" fill="#899b83" />
+        <!-- Tier divider tick between Zen 4 (left 2) and Zen 4c (right 4) -->
+        <line
+          x1="208"
+          y1="112"
+          x2="208"
+          y2="130"
+          stroke="#ebc45d"
+          stroke-width="2"
+        />
+        <text
+          x="128"
+          y="139"
+          fill="#90a08b"
+          font-size="10.5"
+          font-weight="600"
+          text-anchor="middle"
+          font-family="Adwaita Sans, sans-serif"
+        >
+          ZEN 4 (FAST)
+        </text>
+        <text
+          x="352"
+          y="139"
+          fill="#90a08b"
+          font-size="10.5"
+          font-weight="600"
+          text-anchor="middle"
+          font-family="Adwaita Sans, sans-serif"
+        >
+          ZEN 4c (COMPACT)
+        </text>
+
+        <!-- Core 0 (Zen 4, tall) -->
+        <g
+          class="oc-core oc-core-hit"
+          data-core="0"
+          transform="translate(96, 56)"
+        >
+          <rect
+            class="oc-card"
+            x="-26"
+            y="-20"
+            width="52"
+            height="22"
+            fill="#1b221a"
+            stroke="#53634f"
+            stroke-width="1.5"
+          />
+          <text
+            class="oc-sum"
+            x="0"
+            y="-5"
+            fill="#f3ede0"
+            font-size="11.5"
+            font-weight="600"
+            text-anchor="middle"
+            font-family="Adwaita Sans, sans-serif"
+          >
+            2+2=4
+          </text>
+          <line
+            x1="0"
+            y1="2"
+            x2="0"
+            y2="10"
+            stroke="#7d8f78"
+            stroke-width="2"
+          />
+          <rect
+            class="oc-body"
+            x="-16"
+            y="10"
+            width="32"
+            height="42"
+            fill="#2c3a2b"
+            stroke="#758a70"
+            stroke-width="2"
+          />
+          <rect x="-10" y="18" width="6" height="5" fill="#ebc45d" />
+          <rect x="4" y="18" width="6" height="5" fill="#ebc45d" />
+          <text
+            x="0"
+            y="44"
+            fill="#c7d2c2"
+            font-size="10.5"
+            font-weight="600"
+            text-anchor="middle"
+            font-family="Adwaita Sans, sans-serif"
+          >
+            C0
+          </text>
+          <rect x="-11" y="52" width="7" height="8" fill="#596856" />
+          <rect x="4" y="52" width="7" height="8" fill="#596856" />
+        </g>
+
+        <!-- Core 1 (Zen 4, tall) -->
+        <g
+          class="oc-core oc-core-hit"
+          data-core="1"
+          transform="translate(166, 56)"
+        >
+          <rect
+            class="oc-card"
+            x="-26"
+            y="-20"
+            width="52"
+            height="22"
+            fill="#1b221a"
+            stroke="#53634f"
+            stroke-width="1.5"
+          />
+          <text
+            class="oc-sum"
+            x="0"
+            y="-5"
+            fill="#f3ede0"
+            font-size="11.5"
+            font-weight="600"
+            text-anchor="middle"
+            font-family="Adwaita Sans, sans-serif"
+          >
+            6×4=24
+          </text>
+          <line
+            x1="0"
+            y1="2"
+            x2="0"
+            y2="10"
+            stroke="#7d8f78"
+            stroke-width="2"
+          />
+          <rect
+            class="oc-body"
+            x="-16"
+            y="10"
+            width="32"
+            height="42"
+            fill="#2c3a2b"
+            stroke="#758a70"
+            stroke-width="2"
+          />
+          <rect x="-10" y="18" width="6" height="5" fill="#ebc45d" />
+          <rect x="4" y="18" width="6" height="5" fill="#ebc45d" />
+          <text
+            x="0"
+            y="44"
+            fill="#c7d2c2"
+            font-size="10.5"
+            font-weight="600"
+            text-anchor="middle"
+            font-family="Adwaita Sans, sans-serif"
+          >
+            C1
+          </text>
+          <rect x="-11" y="52" width="7" height="8" fill="#596856" />
+          <rect x="4" y="52" width="7" height="8" fill="#596856" />
+        </g>
+
+        <!-- Core 2 (Zen 4c, compact) -->
+        <g
+          class="oc-core oc-core-hit"
+          data-core="2"
+          transform="translate(246, 66)"
+        >
+          <rect
+            class="oc-card"
+            x="-25"
+            y="-20"
+            width="50"
+            height="22"
+            fill="#1b221a"
+            stroke="#53634f"
+            stroke-width="1.5"
+          />
+          <text
+            class="oc-sum"
+            x="0"
+            y="-5"
+            fill="#f3ede0"
+            font-size="11.5"
+            font-weight="600"
+            text-anchor="middle"
+            font-family="Adwaita Sans, sans-serif"
+          >
+            9+6=15
+          </text>
+          <line
+            x1="0"
+            y1="2"
+            x2="0"
+            y2="10"
+            stroke="#7d8f78"
+            stroke-width="2"
+          />
+          <rect
+            class="oc-body"
+            x="-14"
+            y="10"
+            width="28"
+            height="34"
+            fill="#243025"
+            stroke="#647861"
+            stroke-width="2"
+          />
+          <rect x="-8" y="17" width="5" height="4" fill="#ebc45d" />
+          <rect x="3" y="17" width="5" height="4" fill="#ebc45d" />
+          <text
+            x="0"
+            y="37"
+            fill="#c7d2c2"
+            font-size="10"
+            font-weight="600"
+            text-anchor="middle"
+            font-family="Adwaita Sans, sans-serif"
+          >
+            C2
+          </text>
+          <rect x="-9" y="44" width="6" height="6" fill="#596856" />
+          <rect x="3" y="44" width="6" height="6" fill="#596856" />
+        </g>
+
+        <!-- Core 3 (Zen 4c, compact — the one that quietly miscalculates on Push -30!) -->
+        <g
+          class="oc-core oc-core-hit oc-core-3"
+          data-core="3"
+          transform="translate(316, 66)"
+        >
+          <rect
+            class="oc-card"
+            x="-25"
+            y="-20"
+            width="50"
+            height="22"
+            fill="#1b221a"
+            stroke="#53634f"
+            stroke-width="1.5"
+          />
+          <text
+            class="oc-sum"
+            x="0"
+            y="-5"
+            fill="#f3ede0"
+            font-size="11.5"
+            font-weight="600"
+            text-anchor="middle"
+            font-family="Adwaita Sans, sans-serif"
+          >
+            7×3=21
+          </text>
+          <line
+            x1="0"
+            y1="2"
+            x2="0"
+            y2="10"
+            stroke="#7d8f78"
+            stroke-width="2"
+          />
+          <rect
+            class="oc-body"
+            x="-14"
+            y="10"
+            width="28"
+            height="34"
+            fill="#243025"
+            stroke="#647861"
+            stroke-width="2"
+          />
+          <rect x="-8" y="17" width="5" height="4" fill="#ebc45d" />
+          <rect x="3" y="17" width="5" height="4" fill="#ebc45d" />
+          <text
+            x="0"
+            y="37"
+            fill="#c7d2c2"
+            font-size="10"
+            font-weight="600"
+            text-anchor="middle"
+            font-family="Adwaita Sans, sans-serif"
+          >
+            C3
+          </text>
+          <rect x="-9" y="44" width="6" height="6" fill="#596856" />
+          <rect x="3" y="44" width="6" height="6" fill="#596856" />
+          <!-- Sweat droplets shown when Core 3 is over-undervolted -->
+          <g class="oc-sweat" visibility="hidden">
+            <rect x="17" y="10" width="3" height="5" fill="#8fd6eb" />
+            <rect x="21" y="17" width="2.5" height="4" fill="#8fd6eb" />
+          </g>
+        </g>
+
+        <!-- Core 4 (Zen 4c, compact) -->
+        <g
+          class="oc-core oc-core-hit"
+          data-core="4"
+          transform="translate(386, 66)"
+        >
+          <rect
+            class="oc-card"
+            x="-25"
+            y="-20"
+            width="50"
+            height="22"
+            fill="#1b221a"
+            stroke="#53634f"
+            stroke-width="1.5"
+          />
+          <text
+            class="oc-sum"
+            x="0"
+            y="-5"
+            fill="#f3ede0"
+            font-size="11.5"
+            font-weight="600"
+            text-anchor="middle"
+            font-family="Adwaita Sans, sans-serif"
+          >
+            8−3=5
+          </text>
+          <line
+            x1="0"
+            y1="2"
+            x2="0"
+            y2="10"
+            stroke="#7d8f78"
+            stroke-width="2"
+          />
+          <rect
+            class="oc-body"
+            x="-14"
+            y="10"
+            width="28"
+            height="34"
+            fill="#243025"
+            stroke="#647861"
+            stroke-width="2"
+          />
+          <rect x="-8" y="17" width="5" height="4" fill="#ebc45d" />
+          <rect x="3" y="17" width="5" height="4" fill="#ebc45d" />
+          <text
+            x="0"
+            y="37"
+            fill="#c7d2c2"
+            font-size="10"
+            font-weight="600"
+            text-anchor="middle"
+            font-family="Adwaita Sans, sans-serif"
+          >
+            C4
+          </text>
+          <rect x="-9" y="44" width="6" height="6" fill="#596856" />
+          <rect x="3" y="44" width="6" height="6" fill="#596856" />
+        </g>
+
+        <!-- Core 5 (Zen 4c, compact) -->
+        <g
+          class="oc-core oc-core-hit"
+          data-core="5"
+          transform="translate(456, 66)"
+        >
+          <rect
+            class="oc-card"
+            x="-25"
+            y="-20"
+            width="50"
+            height="22"
+            fill="#1b221a"
+            stroke="#53634f"
+            stroke-width="1.5"
+          />
+          <text
+            class="oc-sum"
+            x="0"
+            y="-5"
+            fill="#f3ede0"
+            font-size="11.5"
+            font-weight="600"
+            text-anchor="middle"
+            font-family="Adwaita Sans, sans-serif"
+          >
+            5×5=25
+          </text>
+          <line
+            x1="0"
+            y1="2"
+            x2="0"
+            y2="10"
+            stroke="#7d8f78"
+            stroke-width="2"
+          />
+          <rect
+            class="oc-body"
+            x="-14"
+            y="10"
+            width="28"
+            height="34"
+            fill="#243025"
+            stroke="#647861"
+            stroke-width="2"
+          />
+          <rect x="-8" y="17" width="5" height="4" fill="#ebc45d" />
+          <rect x="3" y="17" width="5" height="4" fill="#ebc45d" />
+          <text
+            x="0"
+            y="37"
+            fill="#c7d2c2"
+            font-size="10"
+            font-weight="600"
+            text-anchor="middle"
+            font-family="Adwaita Sans, sans-serif"
+          >
+            C5
+          </text>
+          <rect x="-9" y="44" width="6" height="6" fill="#596856" />
+          <rect x="3" y="44" width="6" height="6" fill="#596856" />
+        </g>
+      </g>
+
+      <!-- Core 3 sitting safely in the net after being caught! (Hidden until fail) -->
+      <g class="oc-caught" transform="translate(316, 173)" visibility="hidden">
+        <rect
+          x="-25"
+          y="-20"
+          width="50"
+          height="20"
+          fill="#2d1713"
+          stroke="#ef6850"
+          stroke-width="1.5"
+        />
+        <text
+          x="0"
+          y="-6"
+          fill="#ffb19f"
+          font-size="10.5"
+          font-weight="700"
+          text-anchor="middle"
+          font-family="Adwaita Sans, sans-serif"
+        >
+          2+2=5!
+        </text>
+        <rect
+          x="-14"
+          y="3"
+          width="28"
+          height="26"
+          fill="#2c3329"
+          stroke="#ef6850"
+          stroke-width="2"
+        />
+        <text
+          x="0"
+          y="15"
+          fill="#ebc45d"
+          font-size="9.5"
+          font-weight="700"
+          text-anchor="middle"
+          font-family="Adwaita Sans, sans-serif"
+        >
+          x x
+        </text>
+        <text
+          x="0"
+          y="25"
+          fill="#f3ede0"
+          font-size="9.5"
+          font-weight="600"
+          text-anchor="middle"
+          font-family="Adwaita Sans, sans-serif"
+        >
+          C3 -25
+        </text>
+      </g>
+
+      <!-- ROPE SAFETY NET (stretches between x=48 and x=504) -->
+      <rect
+        x="42"
+        y="160"
+        width="12"
+        height="58"
+        fill="#485445"
+        stroke="#222a21"
+        stroke-width="2"
+      />
+      <rect
+        x="498"
+        y="160"
+        width="12"
+        height="58"
+        fill="#485445"
+        stroke="#222a21"
+        stroke-width="2"
+      />
+      <g class="oc-net">
+        <path
+          class="oc-net-top"
+          d="M54,174 Q276,184 498,174"
+          fill="none"
+          stroke="#c8be9d"
+          stroke-width="3"
+        />
+        <path
+          class="oc-net-mid"
+          d="M54,190 Q276,204 498,190"
+          fill="none"
+          stroke="#7d7863"
+          stroke-width="2"
+        />
+        <path
+          class="oc-net-bot"
+          d="M54,205 Q276,216 498,205"
+          fill="none"
+          stroke="#5c594a"
+          stroke-width="2"
+        />
+        <g stroke="#7d7863" stroke-width="1.5" opacity="0.8">
+          <line x1="94" y1="177" x2="114" y2="207" />
+          <line x1="114" y1="178" x2="94" y2="207" />
+          <line x1="154" y1="179" x2="174" y2="209" />
+          <line x1="174" y1="180" x2="154" y2="209" />
+          <line x1="214" y1="180" x2="234" y2="210" />
+          <line x1="234" y1="181" x2="214" y2="210" />
+          <line x1="274" y1="181" x2="294" y2="210" />
+          <line x1="294" y1="181" x2="274" y2="210" />
+          <line x1="334" y1="180" x2="354" y2="209" />
+          <line x1="354" y1="179" x2="334" y2="209" />
+          <line x1="394" y1="178" x2="414" y2="208" />
+          <line x1="414" y1="177" x2="394" y2="208" />
+          <line x1="454" y1="176" x2="474" y2="206" />
+          <line x1="474" y1="175" x2="454" y2="206" />
+        </g>
+        <text
+          x="116"
+          y="198"
+          fill="#a8a189"
+          font-size="10"
+          font-weight="600"
+          letter-spacing="1.2"
+          font-family="Adwaita Sans, sans-serif"
+        >
+          KEEP / REVERT NET
+        </text>
+      </g>
+
+      <!-- ARC GPU MINI-RIG ON RIGHT TOWER (x=548..678, y=34..128) -->
+      <g transform="translate(550, 36)">
+        <rect
+          x="0"
+          y="0"
+          width="124"
+          height="86"
+          fill="#192019"
+          stroke="#3b473a"
+          stroke-width="2"
+        />
+        <rect x="0" y="0" width="124" height="19" fill="#232c22" />
+        <text
+          x="10"
+          y="13"
+          fill="#c7d2c2"
+          font-size="10.5"
+          font-weight="600"
+          font-family="Adwaita Sans, sans-serif"
+        >
+          ARC A580 · RP0
+        </text>
+        <circle class="oc-gpu-led" cx="112" cy="9.5" r="3.5" fill="#7ce0a5" />
+        <!-- Twin little vector fans -->
+        <g transform="translate(34, 52)">
+          <circle r="20" fill="#111611" stroke="#475745" stroke-width="2" />
+          <g
+            class="oc-fan-blades"
+            stroke="#79947b"
+            stroke-width="3"
+            stroke-linecap="square"
+          >
+            <line x1="-13" y1="0" x2="13" y2="0" />
+            <line x1="0" y1="-13" x2="0" y2="13" />
+            <line x1="-9" y1="-9" x2="9" y2="9" />
+            <line x1="9" y1="-9" x2="-9" y2="9" />
+          </g>
+          <circle r="4.5" fill="#ebc45d" />
+        </g>
+        <g transform="translate(90, 52)">
+          <circle r="20" fill="#111611" stroke="#475745" stroke-width="2" />
+          <g
+            class="oc-fan-blades"
+            stroke="#79947b"
+            stroke-width="3"
+            stroke-linecap="square"
+          >
+            <line x1="-13" y1="0" x2="13" y2="0" />
+            <line x1="0" y1="-13" x2="0" y2="13" />
+            <line x1="-9" y1="-9" x2="9" y2="9" />
+            <line x1="9" y1="-9" x2="-9" y2="9" />
+          </g>
+          <circle r="4.5" fill="#ebc45d" />
+        </g>
+      </g>
+
+      <!-- WATCHDOG CAT WITH HARDHAT & REVERT LEVER (x=532..674, y=138..218) -->
+      <g class="oc-cat-hit" transform="translate(534, 146)">
+        <!-- Revert spring-lever box -->
+        <rect
+          x="6"
+          y="48"
+          width="44"
+          height="22"
+          fill="#252c24"
+          stroke="#53634f"
+          stroke-width="2"
+        />
+        <text
+          x="28"
+          y="63"
+          fill="#ffb19f"
+          font-size="9"
+          font-weight="700"
+          text-anchor="middle"
+          font-family="Adwaita Sans, sans-serif"
+        >
+          REVERT
+        </text>
+        <!-- Lever arm (rotates when pulled!) -->
+        <g class="oc-lever" transform="rotate(-24 28 48)">
+          <line
+            x1="28"
+            y1="48"
+            x2="28"
+            y2="18"
+            stroke="#c8be9d"
+            stroke-width="4"
+          />
+          <circle
+            cx="28"
+            cy="16"
+            r="7"
+            fill="#ef6850"
+            stroke="#1e0d0b"
+            stroke-width="2"
+          />
+        </g>
+
+        <!-- Cat body sitting right beside lever -->
+        <g transform="translate(64, 10)">
+          <!-- Curled tail -->
+          <path
+            d="M46,56 Q64,54 62,36 Q60,26 52,28"
+            fill="none"
+            stroke="#14141c"
+            stroke-width="6"
+            stroke-linecap="square"
+          />
+          <!-- Torso -->
+          <rect
+            x="8"
+            y="28"
+            width="40"
+            height="32"
+            fill="#14141c"
+            stroke="#363a47"
+            stroke-width="1.5"
+          />
+          <!-- Paw reaching toward the Revert lever -->
+          <rect
+            class="oc-paw"
+            x="-16"
+            y="34"
+            width="26"
+            height="8"
+            fill="#14141c"
+            stroke="#363a47"
+            stroke-width="1.5"
+          />
+          <rect
+            class="oc-paw-tip"
+            x="-18"
+            y="35"
+            width="6"
+            height="6"
+            fill="#2d3140"
+          />
+          <!-- Head -->
+          <rect
+            x="10"
+            y="6"
+            width="32"
+            height="24"
+            fill="#14141c"
+            stroke="#363a47"
+            stroke-width="1.5"
+          />
+          <!-- Ears poking out beside hardhat -->
+          <polygon points="10,9 14,-2 20,8" fill="#14141c" />
+          <polygon points="42,9 38,-2 32,8" fill="#14141c" />
+          <!-- Tiny yellow safety hardhat -->
+          <path
+            d="M12,9 Q26,-5 40,9 Z"
+            fill="#ebc45d"
+            stroke="#8f6d1f"
+            stroke-width="1.5"
+          />
+          <rect x="8" y="8" width="36" height="4" fill="#ebc45d" />
+          <!-- Eyes -->
+          <rect
+            class="oc-eye-l"
+            x="16"
+            y="16"
+            width="6"
+            height="5"
+            fill="#ebc45d"
+          />
+          <rect
+            class="oc-eye-r"
+            x="30"
+            y="16"
+            width="6"
+            height="5"
+            fill="#ebc45d"
+          />
+          <rect x="17" y="16" width="2" height="5" fill="#14141c" />
+          <rect x="31" y="16" width="2" height="5" fill="#14141c" />
+          <!-- Nose -->
+          <rect x="24" y="23" width="4" height="2" fill="#ea8f85" />
+          <!-- Label under watchdog -->
+          <text
+            x="26"
+            y="74"
+            fill="#90a08b"
+            font-size="9.5"
+            font-weight="600"
+            text-anchor="middle"
+            font-family="Adwaita Sans, sans-serif"
+          >
+            WATCHDOG
+          </text>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="oc-deck">
+    <div class="oc-profiles" role="group" aria-label="Tuning profile">
+      <button
+        type="button"
+        class="oc-btn"
+        data-profile="stock"
+        aria-pressed="true"
+      >
+        Stock
+      </button>
+      <button
+        type="button"
+        class="oc-btn"
+        data-profile="mild"
+        aria-pressed="false"
+      >
+        Mild (−10)
+      </button>
+      <button
+        type="button"
+        class="oc-btn"
+        data-profile="push"
+        aria-pressed="false"
+      >
+        Push (−30)
+      </button>
+    </div>
+    <div class="oc-actions">
+      <button type="button" class="oc-btn is-apply" data-action="apply" hidden>
+        Apply
+      </button>
+      <button type="button" class="oc-btn is-keep" data-action="keep" hidden>
+        Keep (8s)
+      </button>
+      <button
+        type="button"
+        class="oc-btn is-revert"
+        data-action="revert"
+        hidden
+      >
+        Revert
+      </button>
+      <button type="button" class="oc-btn" data-action="test">Run check</button>
+    </div>
+  </div>
+
+  <p class="oc-status" role="status" aria-live="polite">
+    Six cores on a balance beam. Pick Mild or Push, then see if they can still
+    do the math.
+  </p>
+
+  <div class="oc-foot">
+    <p>
+      Tune Ryzen and Intel Arc from the Omarchy bar. This simulation shows how a
+      stability check catches silent errors.
+    </p>
+    <a class="oc-repo" href="{{repo}}">omarchy-oc on GitHub ↗</a>
+  </div>
+</section>

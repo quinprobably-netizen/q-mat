@@ -1,0 +1,138 @@
+.railway {
+  background: #19132b;
+  color: #fff2cf;
+  font:
+    clamp(15px, 2.25cqi, 18px)/1.4 "Adwaita Sans",
+    sans-serif;
+}
+.railway button,
+.railway a {
+  font: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  padding: 10px 0;
+}
+.railway .timetable,
+.railway .switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px 4cqi;
+}
+.railway .timetable [data-desk],
+.railway .source {
+  color: #91dbec;
+}
+.railway .timetable a {
+  color: #ffd185;
+}
+.railway h2 {
+  margin: 0;
+  font-size: clamp(23px, 4.2cqi, 34px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+.railway .view {
+  position: relative;
+}
+.railway canvas {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+}
+.railway .stations {
+  display: flex;
+  justify-content: space-between;
+  position: absolute;
+  top: 67%;
+  left: 0;
+  right: 0;
+  font-size: clamp(12px, 2.1cqi, 18px);
+  font-weight: 500;
+  color: #19132b;
+}
+.railway .stations span {
+  text-align: center;
+  flex: 1;
+}
+.railway .stations b {
+  font-weight: 500;
+  background: #ffdf98;
+  padding: 1px 6px;
+}
+.railway .stations span.here b {
+  background: #83ede0;
+}
+.railway .switch {
+  justify-content: start;
+  flex-wrap: wrap;
+  padding-block: 12px;
+  background: #251b36;
+  border-top: 2px solid #6a4150;
+  gap: 12px;
+}
+.railway .switch button {
+  background: #fbd38a;
+  color: #20152b;
+  box-shadow: 0 3px #b35b4f;
+  padding: 8px 16px;
+  font-weight: 500;
+}
+.railway .switch button + button {
+  background: #f49b85;
+  box-shadow: 0 3px #984e68;
+}
+.railway .switch button:active {
+  transform: translateY(2px);
+}
+.railway .switch .source {
+  margin-left: auto;
+}
+.railway .timetable [data-desk]:hover {
+  text-decoration: underline;
+}
+.railway .narrate {
+  margin: 0;
+  padding: 16px 4cqi;
+  min-height: 5em;
+  text-wrap: pretty;
+}
+@container (max-width:510px) {
+  .railway .switch {
+    gap: 10px;
+    padding-block: 12px 4px;
+  }
+  .railway .switch button {
+    padding: 9px 10px;
+  }
+  .railway .switch .source {
+    margin: 0;
+    width: 100%;
+    padding: 5px 0;
+  }
+  .railway .timetable {
+    gap: 6px;
+    font-size: 14px;
+  }
+  .railway .stations b {
+    padding: 1px 3px;
+  }
+  .railway .stations {
+    top: 69%;
+  }
+  .railway .narrate {
+    min-height: 7.5em;
+  }
+  .railway .view {
+    overflow: hidden;
+  }
+  .railway canvas {
+    height: 51cqi;
+  }
+  .railway h2 {
+    font-size: 21px;
+  }
+}

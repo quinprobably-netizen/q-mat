@@ -1,0 +1,52 @@
+[
+  {
+    "name": "torquil",
+    "object": "screen",
+    "description": "Watch YouTube and follow channels without a Google account on Linux and Android."
+  },
+  {
+    "name": "squelch",
+    "object": "router",
+    "description": "Trace a connection from Wi-Fi through Pi-hole in the Omarchy bar."
+  },
+  {
+    "name": "qberrypi",
+    "object": "router",
+    "description": "Turn a Raspberry Pi 3 B+ into a network monitor and ad blocker for the whole house."
+  },
+  {
+    "name": "omarchy-fans",
+    "object": "fans",
+    "description": "Draw fan curves for motherboard fans and Intel Arc graphics cards."
+  },
+  {
+    "name": "qarc",
+    "object": "fans",
+    "description": "Control fan speed and power limits on Intel Arc A-series cards under Linux."
+  },
+  {
+    "name": "omarchy-oc",
+    "object": "fans",
+    "description": "Tune Ryzen and Intel Arc hardware from the Omarchy bar."
+  },
+  {
+    "name": "qonifer",
+    "object": "plant",
+    "description": "Shake the snow off a Christmas tree in a live Android wallpaper."
+  },
+  {
+    "name": "omarchy-power-plugin",
+    "object": "lights",
+    "description": "Adjust the keyboard backlight, lid behavior and sleep settings on an Omarchy laptop."
+  },
+  {
+    "name": "arc-fan",
+    "status": "Archived",
+    "description": "My earlier Intel Arc fan controller. Its features now live in qarc."
+  },
+  {
+    "name": "blitz",
+    "status": "Fork",
+    "description": "A modular HTML and CSS rendering engine."
+  }
+]

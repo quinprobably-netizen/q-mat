@@ -1,0 +1,44 @@
+# Q-MAT 24H · q’s projects
+
+Play [Q-MAT](https://quinprobably-netizen.github.io/q-mat/) or run `node build.mjs` and open `dist/index.html` in a browser. With JavaScript enabled, that one file includes all eight playable project scenes. Nothing is fetched until you follow a link to GitHub or Buy Me a Coffee. No accounts, analytics or stored preferences. The games simulate the projects locally.
+
+To host the site, extract the `night-shift.zip` produced by `./package.sh` into one directory on any static host. Keep all nine files together so direct links, new tabs, refreshes and the no-script directory work. No URL rewriting or backend is needed.
+
+## Q-MAT
+
+Tap a project name to play, or tap its qat to send it down to the pickup tray. Tap an empty bay to call the qat back. **PSPSPS** coaxes the next qat into the pile. Fill the tray and pet it. **RESTOCK** brings everyone upstairs.
+
+Select a bay on the keypad and click **Get the manager** for that project’s support ticket. You can escalate, reopen, pet the technician or jump into the game. **C0 · COFFEE** is a toy. **Buy q a coffee ↗** is the real link.
+
+## Original desk
+
+Choose **Original desk** below the machine, or open [the desk directly](https://quinprobably-netizen.github.io/q-mat/#desk).
+
+| Where to look | What opens |
+| --- | --- |
+| Screen | Torquil’s feed editor. Pick cats twice on the desk screen, then go back to meet the keyboard cat. |
+| Router | Squelch’s model railway and Loquat’s house (qberrypi). |
+| Fans | omarchy-fans, qarc and omarchy-oc. Try 190 W on the qarc wall. |
+| Plant | Qonifer’s snow globe. |
+| Lights | omarchy-power-plugin’s record player. |
+| Mug | A coffee break. The support link is also on every project page. |
+| All projects | All eight games, the archived arc-fan project and the blitz fork. |
+
+When you open a game, use **← Q-MAT** or **← Desk**, Escape or browser Back to return to the view you came from. The same tab remembers the feed and game settings until reload. Direct project links work independently.
+
+GitHub Pages serves the root of the `gh-pages` branch. It contains the nine generated HTML files and a `.nojekyll` marker. The editable source lives on `main`.
+
+## Build and edit
+
+Run `node build.mjs` with a current Node.js installation. The build uses only built-in modules. Edit files under [src](src) and rebuild. The output under [dist](dist) is generated.
+
+- [qmat](src/qmat) holds the vending machine and support dialog. The bay order in machine.html matches the project and ticket data in machine.js.
+- [projects.json](src/projects.json) maps each public repository to a desk object or a directory-only status. Each active name has its own folder under [projects](src/projects) containing markup, scoped styles and a `play(root)` function. Use the existing repo and coffee placeholders in new scenes.
+- [build.mjs](build.mjs) sets the GitHub account and support URL, generates the catalog and packages each scene into both a direct page and the homepage. [navigation.js](src/navigation.js) handles in-page navigation. Hosted links use relative HTML filenames. Opening the homepage from disk uses URL fragments.
+- [scene.js](src/scene.js) draws the room. [desk.js](src/desk.js) connects the objects and feed. The house, fan curve and record player share [pixels.js](src/pixels.js) and [pixels.css](src/pixels.css).
+
+## Verify and package
+
+Run `./package.sh` from this folder with Node.js, Bash, zip and unzip installed. It builds, checks the generated files with `node test/package.mjs`, generates the offscreen tests with `node test/render.mjs`, and validates a fresh ZIP. Only the nine HTML files go into the archive.
+
+Render the generated `test/output/machine.html`, `test/output/desk.html`, `test/output/games.html` and `test/output/history.html` tests offscreen. Each prints PASS or a failure reason. The games test advances the railway animation and watchdog timers deterministically. The history test uses browser Back and Forward. Check phone and desktop widths. The `test/output/index-no-script.html` and `test/output/qarc-no-script.html` fixtures show the fallbacks with scripts removed.

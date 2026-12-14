@@ -1,0 +1,128 @@
+<dialog
+  id="service"
+  aria-labelledby="ticket-title"
+  aria-describedby="issue response"
+>
+  <div class="panel">
+    <header>
+      <h2 id="ticket-title">QAT SUPPORT</h2>
+      <span class="ticket-id"></span>
+      <button
+        type="button"
+        class="dismiss"
+        aria-label="Close support window"
+        autofocus
+      >
+        ×
+      </button>
+    </header>
+    <button type="button" class="counter" aria-label="Pet the support qat">
+      <svg viewBox="0 0 320 213" fill="#1c1722" aria-hidden="true">
+        <path fill="#82373d" d="M0 0h320v213H0z" />
+        <circle cx="160" cy="136" r="130" fill="#ed7544" />
+        <path
+          d="M0 33h320v6H0zm0 25h320v6H0zm0 26h320v6H0zm0 26h320v6H0zm0 26h320v6H0z"
+          fill="#a63f37"
+        />
+        <path
+          fill="#381b29"
+          d="M0 0h16v213H0zm304 0h16v213h-16zM0 181h320v32H0z"
+        />
+        <path
+          fill="#582a33"
+          d="M0 2h320v6H0zM16 152h48v8H16zm264 1h24v8h-24z"
+        />
+        <path
+          d="M69 185Q34 135 67 103L66 34Q66 23 77 29L122 56Q157 47 192 56L245 30Q254 25 254 38L252 101Q281 139 253 186Z"
+          fill="#ffba60"
+          stroke="#1c1722"
+          stroke-width="5"
+        />
+        <path d="m78 46 25 19-25 22zm163 0-27 19 26 24Z" fill="#e96c62" />
+        <path
+          d="M157 57q35-4 53-7l40-19-1 69-10 28-44 2-36-47Z"
+          fill="#825344"
+        />
+        <path
+          d="M116 185Q65 167 74 125q24 7 43-4 30-21 37-53 3-13 8 0 10 35 31 49 18 15 48 7 11 36-38 61Z"
+          fill="#fff1c8"
+        />
+        <g class="open">
+          <path d="M94 103h42q0 20-21 20t-21-20zm89 0h42q0 20-21 20t-21-20z" />
+          <path stroke="#fff1c8" stroke-width="4" d="M119 107h5m84 0h5" />
+        </g>
+        <g class="closed" stroke="#1c1722" stroke-width="6" fill="none">
+          <path d="M95 110q19 16 39 0m51 0q19 16 39 0" />
+        </g>
+        <path fill="#b54d50" d="m151 124 17 0-9 10z" />
+        <path
+          d="M145 136q7 7 14-2 10 9 16 2m-81-3-58-4m59 11-52 11m183-18 55-8m-55 15 50 11"
+          stroke="#211825"
+          fill="none"
+          stroke-width="3"
+          stroke-linecap="round"
+        />
+        <path
+          fill="none"
+          stroke="#1c1722"
+          stroke-width="13"
+          d="M58 112C58 8 254 10 262 112"
+        />
+        <path
+          fill="none"
+          stroke="#867788"
+          stroke-width="4"
+          d="M64 85C87 18 220 19 253 85"
+        />
+        <g stroke="#1c1722" stroke-width="5" fill="#4f4051">
+          <rect x="43" y="89" width="30" height="56" rx="11" />
+          <rect x="245" y="89" width="30" height="56" rx="11" />
+        </g>
+        <path
+          fill="none"
+          stroke="#291929"
+          stroke-width="5"
+          d="M261 129q2 34-59 30"
+        />
+        <rect x="175" y="150" width="39" height="18" rx="9" />
+        <path d="M0 178h320v35H0z" />
+        <path d="M0 182h320v9H0z" fill="#be4f34" />
+        <g fill="#fff1c8" stroke="#1c1722" stroke-width="4">
+          <path
+            d="M55 187c0-32 55-31 55 0v4H55zm137 0c0-32 55-31 55 0v4h-55z"
+          />
+          <path d="M73 181v10m16-10v10m120-10v10m15-10v10" />
+        </g>
+        <path fill="#ffcb6a" d="M262 154h30v28h-30zm30 6h10v16h-10z" />
+        <path fill="#74323b" d="M292 163h6v10h-6z" />
+        <g
+          class="manager"
+          stroke="#1c1722"
+          stroke-width="4"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M117 44q-2-14 3-19l2-22 21 11q16-3 29 1l20-12-1 23q7 11 0 21z"
+            fill="#95aebb"
+          />
+          <path stroke-width="3" d="M133 29h9m24 0h10m-26 6h8" />
+          <path
+            d="M120 46q3-8 12-6l15 5 22-2q14-8 21 4l-5 5h-61Z"
+            fill="#fce7bb"
+          />
+        </g>
+      </svg>
+    </button>
+    <div class="receipt" aria-live="polite" aria-atomic="true">
+      <p id="issue" class="complaint"></p>
+      <p id="response" class="reply"></p>
+      <a class="try" href="torquil.html" data-project="torquil"
+        >Try torquil →</a
+      >
+    </div>
+    <div class="keys">
+      <button type="button" class="raise">Escalate</button>
+      <button type="button" class="next">Next ticket</button>
+    </div>
+  </div>
+</dialog>

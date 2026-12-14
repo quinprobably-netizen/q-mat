@@ -1,0 +1,73 @@
+<section
+  id="qarc-study"
+  aria-label="qarc — Intel Arc A-series fan and PL2 workbench toy"
+>
+  <div class="qa-top">
+    <a data-desk href="index.html">← Q-MAT</a>
+    <div class="qa-title">
+      <h2>qarc</h2>
+      <span class="qa-tag">Intel Arc A-series · Linux</span>
+    </div>
+    <a class="qa-coffee" href="{{coffee}}">Buy q a coffee ↗</a>
+  </div>
+
+  <div class="qa-stage">
+    <canvas
+      class="qa-canvas"
+      width="360"
+      height="132"
+      role="button"
+      tabindex="0"
+      aria-label="Pet the cat on the Intel Arc workbench. The card draws 149.9 W at every power setting."
+    ></canvas>
+  </div>
+
+  <div class="qa-deck">
+    <div class="qa-group" role="group" aria-label="Fan mailbox speed">
+      <span class="qa-label">Fan</span>
+      <div class="qa-btns">
+        <button type="button" class="qa-btn" data-fan="0" aria-pressed="false">
+          30%
+        </button>
+        <button type="button" class="qa-btn" data-fan="1" aria-pressed="true">
+          50%
+        </button>
+        <button type="button" class="qa-btn" data-fan="2" aria-pressed="false">
+          80%
+        </button>
+        <button type="button" class="qa-btn" data-fan="3" aria-pressed="false">
+          100%
+        </button>
+      </div>
+    </div>
+    <div class="qa-group" role="group" aria-label="PL2 register value">
+      <span class="qa-label">PL2</span>
+      <div class="qa-btns">
+        <button type="button" class="qa-btn" data-pl2="0" aria-pressed="true">
+          150W
+        </button>
+        <button type="button" class="qa-btn" data-pl2="1" aria-pressed="false">
+          165W
+        </button>
+        <button type="button" class="qa-btn" data-pl2="2" aria-pressed="false">
+          175W
+        </button>
+        <button type="button" class="qa-btn" data-pl2="3" aria-pressed="false">
+          190W
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <p class="qa-status" role="status" aria-live="polite">
+    Try changing the fan speed or power limit. The cat accepts feedback too.
+  </p>
+
+  <div class="qa-foot">
+    <p>
+      qarc controls fan speeds and power limits on Intel Arc A-series cards in
+      Linux. This simulation replays an A580 test.
+    </p>
+    <a class="qa-repo" href="{{repo}}">qarc on GitHub ↗</a>
+  </div>
+</section>

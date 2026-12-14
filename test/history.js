@@ -1,0 +1,45 @@
+// Exercise the browser's history stack, including a second visit via Forward.
+(() => {
+  const one = (selector) => document.querySelector(selector);
+  one(".change-view").click();
+  const start = location.href;
+  const report = (message) => {
+    document.body.innerText = message;
+  };
+  one(".spot[data-device=fans]").click();
+  const origin = one("#message [data-project=qarc]");
+  origin.click();
+  one('[data-pl2="3"]').click();
+  const project = location.href;
+  let step = 0;
+  const fail = setTimeout(
+    () => report("FAIL · history stalled at " + step),
+    2500,
+  );
+  window.addEventListener("popstate", () => {
+    step++;
+    if (step === 2) {
+      if (
+        location.href !== project ||
+        one("[data-page=qarc]").hidden ||
+        !one(".qa-status").textContent.includes("Gorbachev")
+      ) {
+        return report("FAIL · forward lost the project");
+      }
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+      return;
+    }
+    if (
+      location.href !== start ||
+      start === project ||
+      one("#workbench").hidden ||
+      document.activeElement !== origin
+    ) {
+      return report("FAIL · desk URL, visibility or focus");
+    }
+    if (step === 1) return history.forward();
+    clearTimeout(fail);
+    report("PASS · Desk, Forward, Escape, game state and focus");
+  });
+  one("[data-page=qarc] [data-desk]").click();
+})();
