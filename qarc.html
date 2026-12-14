@@ -1219,7 +1219,11 @@ document.addEventListener("click", (e) => {
     return;
   }
   e.preventDefault();
-  origin = manager.open ? machine.querySelector(".manager-call") : a;
+  origin = manager.open
+    ? machine.querySelector(".manager-call")
+    : document.activeElement === machine.querySelector("input")
+      ? document.activeElement
+      : a;
   scrollPosition = window.scrollY;
   restore();
 });

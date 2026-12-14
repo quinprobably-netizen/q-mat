@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Q-MAT · q’s projects</title>
+    <title>Q-MAT BBS · q’s projects</title>
     <meta
       name="description"
       content="I’m q. I research intelligent systems. Play with eight qats and explore my software for Linux, Android and Raspberry Pi."
@@ -587,417 +587,6 @@ a:hover {
   }
 }
 
-.qmatq {
-  --qm-chassis: #0e1118;
-  --qm-metal: #151a26;
-  --qm-recess: #090c13;
-  --qm-bay: #101521;
-  --qm-cubby: #171e2e;
-  --qm-cubby-hi: #20293e;
-  --qm-line: #2d374f;
-  --qm-line-hi: #485678;
-  --qm-ink: #f4ebd9;
-  --qm-muted: #a9b5cc;
-  --qm-amber: #f0b34c;
-  --qm-amber-dim: #9e6c24;
-  --qm-amber-ink: #14100a;
-  --qm-ice: #84d6e8;
-  --qm-coral: #ea7863;
-  --qm-coral-dim: #9e4333;
-  --qm-coral-ink: #160c0a;
-  --qm-green: #64c780;
-
-  container-type: inline-size;
-  container-name: qmatq;
-  width: 100%;
-  max-width: 960px;
-  margin: 0 auto;
-  font-family: "Adwaita Sans", system-ui, sans-serif;
-  font-size: 14px;
-  line-height: 1.3;
-  color: var(--qm-ink);
-  box-sizing: border-box;
-}
-
-.qmatq *,
-.qmatq *::before,
-.qmatq *::after {
-  box-sizing: border-box;
-}
-
-:where(.qmatq) button,
-:where(.qmatq) a {
-  font: inherit;
-  color: inherit;
-  text-decoration: none;
-}
-
-.qmatq :focus-visible {
-  outline: 2px solid var(--qm-amber);
-  outline-offset: 2px;
-}
-
-.qmatq-cabinet {
-  background: var(--qm-chassis);
-  border: 1px solid var(--qm-line-hi);
-  border-bottom: 4px solid #232a3d;
-  border-radius: 3px;
-  padding: 8px;
-  position: relative;
-}
-
-.qmatq-cabinet.is-shaking {
-  animation: qmatq-shake 320ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
-}
-
-@keyframes qmatq-shake {
-  0%,
-  100% {
-    transform: translate(0, 0) rotate(0deg);
-  }
-  18% {
-    transform: translate(-4px, -1px) rotate(-0.4deg);
-  }
-  38% {
-    transform: translate(5px, 1px) rotate(0.45deg);
-  }
-  58% {
-    transform: translate(-4px, 1px) rotate(-0.3deg);
-  }
-  78% {
-    transform: translate(3px, -1px) rotate(0.2deg);
-  }
-}
-
-/* Top marquee bar */
-.qmatq-marquee {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 6px 9px;
-  background: var(--qm-metal);
-  border: 1px solid var(--qm-line);
-  border-top: 2px solid var(--qm-amber);
-  border-radius: 2px;
-  margin-bottom: 8px;
-}
-
-.qmatq-brand {
-  display: flex;
-  align-items: baseline;
-  gap: 9px;
-  min-width: 0;
-  flex-wrap: wrap;
-}
-
-.qmatq-plate {
-  display: inline-block;
-  background: var(--qm-amber);
-  color: var(--qm-amber-ink);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  padding: 2px 7px;
-  border-radius: 2px;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-.qmatq-intro {
-  margin: 0;
-  font-size: 13.5px;
-  color: var(--qm-ink);
-  font-weight: 500;
-}
-
-.qmatq-coffee {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 9px;
-  background: var(--qm-recess);
-  border: 1px solid var(--qm-amber);
-  border-bottom: 2px solid var(--qm-amber-dim);
-  border-radius: 2px;
-  color: var(--qm-amber);
-  font-size: 12.5px;
-  font-weight: 600;
-  white-space: nowrap;
-  flex-shrink: 0;
-  transition:
-    background-color 140ms ease,
-    color 140ms ease;
-}
-
-.qmatq-coffee:hover,
-.qmatq-coffee:focus-visible,
-.qmatq[data-coffee-cue="1"] .qmatq-coffee {
-  background: var(--qm-amber);
-  color: var(--qm-amber-ink);
-}
-
-/* Main two-column body */
-.qmatq-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 182px;
-  gap: 8px;
-  align-items: stretch;
-}
-
-.qmatq-left {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-}
-
-/* Glass showcase with 8 qat bays */
-.qmatq-glass {
-  background: var(--qm-bay);
-  border: 1px solid var(--qm-line-hi);
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.qmatq-lamp {
-  height: 3px;
-  background: #f0d394;
-  border-bottom: 1px solid #8c6e34;
-}
-
-.qmatq-shelves {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 5px;
-  padding: 6px;
-}
-
-.qmatq-bay {
-  display: flex;
-  flex-direction: column;
-  background: var(--qm-cubby);
-  border: 1px solid var(--qm-line);
-  border-bottom: 2px solid #2b354d;
-  border-radius: 2px;
-  min-width: 0;
-  overflow: hidden;
-  transition:
-    border-color 120ms ease,
-    background-color 120ms ease;
-}
-
-.qmatq-bay[data-selected="true"] {
-  background: var(--qm-cubby-hi);
-  border-color: var(--qm-amber);
-  border-bottom-color: var(--qm-amber-dim);
-}
-
-.qmatq-bay[data-vended="true"] {
-  background: #111622;
-  border-color: #262f44;
-}
-
-.qmatq-bay[data-selected="true"][data-vended="true"] {
-  border-color: var(--qm-amber);
-}
-
-.qmatq-stage-btn {
-  appearance: none;
-  position: relative;
-  border: 0;
-  padding: 0;
-  margin: 0;
-  width: 100%;
-  aspect-ratio: 48 / 34;
-  background: var(--qm-recess);
-  cursor: pointer;
-  display: block;
-  overflow: hidden;
-}
-
-.qmatq-stage-btn:hover {
-  background: #0d121d;
-}
-
-.qmatq-code {
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  z-index: 2;
-  padding: 1px 4px;
-  background: rgba(9, 12, 19, 0.88);
-  border: 1px solid #303b54;
-  border-radius: 2px;
-  font-size: 9.5px;
-  font-weight: 600;
-  line-height: 1.1;
-  color: var(--qm-amber);
-  font-variant-numeric: tabular-nums;
-  pointer-events: none;
-}
-
-.qmatq-bay[data-selected="true"] .qmatq-code {
-  background: var(--qm-amber);
-  color: var(--qm-amber-ink);
-  border-color: var(--qm-amber);
-}
-
-.qmatq-visited-pip {
-  display: none;
-  position: absolute;
-  top: 3px;
-  right: 3px;
-  z-index: 2;
-  padding: 1px 4px;
-  background: #173322;
-  border: 1px solid var(--qm-green);
-  border-radius: 2px;
-  font-size: 8.5px;
-  font-weight: 600;
-  line-height: 1.1;
-  color: var(--qm-green);
-  pointer-events: none;
-}
-
-.qmatq-bay[data-visited="true"] .qmatq-visited-pip {
-  display: block;
-}
-
-.qmatq-bay-svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.qmatq-bay .bay-empty {
-  display: none;
-}
-
-.qmatq-bay[data-vended="true"] .bay-occupied {
-  display: none;
-}
-
-.qmatq-bay[data-vended="true"] .bay-empty {
-  display: block;
-}
-
-.qmatq-bay.is-cranking .qmatq-bay-svg {
-  animation: qmatq-crank 280ms ease-in-out;
-}
-
-@keyframes qmatq-crank {
-  0% {
-    transform: translateY(0);
-  }
-  35% {
-    transform: translateY(-2px);
-  }
-  72% {
-    transform: translateY(6px);
-    opacity: 0.55;
-  }
-  100% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-.qmatq-bay-foot {
-  border-top: 1px solid var(--qm-line);
-  padding: 2px 4px;
-  min-height: 36px;
-  display: flex;
-  align-items: center;
-}
-
-.qmatq-project-link {
-  display: block;
-  width: 100%;
-  color: var(--qm-ice);
-  font-size: 12.5px;
-  font-weight: 600;
-  line-height: 1.18;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-
-.qmatq-project-link:hover,
-.qmatq-project-link:focus-visible {
-  color: var(--qm-ink);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-/* Bottom Pickup Chute */
-.qmatq-chute-wrap {
-  background: var(--qm-recess);
-  border: 1px solid var(--qm-line-hi);
-  border-radius: 2px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-.qmatq-chute-btn {
-  appearance: none;
-  border: 0;
-  padding: 0;
-  margin: 0;
-  background: transparent;
-  width: 100%;
-  display: block;
-  cursor: pointer;
-  text-align: left;
-}
-
-.qmatq-chute-svg {
-  display: block;
-  width: 100%;
-  aspect-ratio: 3.6;
-}
-
-.qmatq-chute-wrap.is-drop .qmatq-chute-svg {
-  animation: qmatq-drop 240ms ease-out;
-}
-
-@keyframes qmatq-drop {
-  0% {
-    transform: translateY(-4px);
-  }
-  55% {
-    transform: translateY(2px);
-  }
-  100% {
-    transform: translateY(0);
-  }
-}
-
-.qmatq-chute-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 4px 8px;
-  background: var(--qm-metal);
-  border-top: 1px solid var(--qm-line);
-  font-size: 11.5px;
-  color: var(--qm-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.qmatq-chute-tag {
-  color: var(--qm-amber);
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.qmatq-chute-hint {
-  text-align: right;
-  min-width: 0;
-}
-
-/* Chute dynamic layer visibility */
 .qmatq .chute-open-bay {
   display: none;
 }
@@ -1045,348 +634,6 @@ a:hover {
   display: block;
 }
 
-/* Right column: Control fascia */
-.qmatq-fascia {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  background: var(--qm-metal);
-  border: 1px solid var(--qm-line);
-  border-radius: 2px;
-  padding: 7px;
-  min-width: 0;
-}
-
-.qmatq-led {
-  background: #070a10;
-  border: 1px solid var(--qm-line-hi);
-  border-radius: 2px;
-  padding: 7px 8px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 6px;
-  flex: 1 1 auto;
-  min-height: 132px;
-}
-
-.qmatq-led-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--qm-green);
-  font-variant-numeric: tabular-nums;
-  border-bottom: 1px solid #1b2335;
-  padding-bottom: 4px;
-}
-
-.qmatq-led-count {
-  color: var(--qm-amber);
-  font-weight: 600;
-}
-
-.qmatq-led-msg {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.35;
-  color: #f6c770;
-  min-height: 60px;
-}
-
-.qmatq-led-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px;
-  padding-top: 4px;
-  border-top: 1px solid #1b2335;
-}
-
-.qmatq-led-open {
-  color: var(--qm-ice);
-  font-size: 13px;
-  font-weight: 600;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-
-.qmatq-led-open:hover,
-.qmatq-led-open:focus-visible {
-  color: var(--qm-ink);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-/* 4x2 Keypad mirroring shelves */
-.qmatq-keypad {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 4px;
-}
-
-.qmatq-key {
-  appearance: none;
-  position: relative;
-  background: var(--qm-cubby);
-  color: var(--qm-ink);
-  border: 1px solid var(--qm-line);
-  border-bottom: 2px solid #080b10;
-  border-radius: 2px;
-  padding: 5px 2px;
-  min-height: 31px;
-  font-size: 11.5px;
-  font-weight: 600;
-  cursor: pointer;
-  font-variant-numeric: tabular-nums;
-  text-align: center;
-  transition:
-    background-color 100ms ease,
-    color 100ms ease,
-    border-color 100ms ease;
-}
-
-.qmatq-key:hover {
-  border-color: var(--qm-amber);
-}
-
-.qmatq-key:active {
-  transform: translateY(1px);
-}
-
-.qmatq-key[data-vended="true"] {
-  color: var(--qm-muted);
-  background: #101520;
-  border-style: dashed;
-}
-
-.qmatq-key[aria-pressed="true"] {
-  background: var(--qm-amber);
-  color: var(--qm-amber-ink);
-  border: 1px solid var(--qm-amber);
-  border-bottom: 2px solid var(--qm-amber-dim);
-}
-
-/* Hardware buttons */
-.qmatq-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 5px;
-}
-
-.qmatq-btn-vend,
-.qmatq-btn-psps,
-.qmatq-btn-sub {
-  appearance: none;
-  border-radius: 2px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  padding: 7px 5px;
-  min-height: 36px;
-  cursor: pointer;
-  text-align: center;
-  transition:
-    transform 90ms ease,
-    border-color 120ms ease;
-}
-
-.qmatq-btn-vend:active,
-.qmatq-btn-psps:active,
-.qmatq-btn-sub:active {
-  transform: translateY(1px);
-}
-
-.qmatq-btn-vend {
-  background: var(--qm-amber);
-  color: var(--qm-amber-ink);
-  border: 1px solid var(--qm-amber);
-  border-bottom: 3px solid var(--qm-amber-dim);
-}
-
-.qmatq-btn-psps {
-  background: var(--qm-coral);
-  color: var(--qm-coral-ink);
-  border: 1px solid var(--qm-coral);
-  border-bottom: 3px solid var(--qm-coral-dim);
-}
-
-.qmatq-sub-actions {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 5px;
-}
-
-.qmatq-btn-sub {
-  background: var(--qm-recess);
-  color: var(--qm-ink);
-  border: 1px solid var(--qm-line-hi);
-  border-bottom: 2px solid #05070b;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  padding: 6px 7px;
-  min-height: 32px;
-}
-
-.qmatq-btn-sub:hover {
-  border-color: var(--qm-amber);
-  color: var(--qm-amber);
-}
-
-/* Responsive restructuring via container queries */
-@container qmatq (max-width:640px) {
-  .qmatq-marquee {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .qmatq-brand {
-    display: contents;
-  }
-
-  .qmatq-plate {
-    justify-self: start;
-  }
-
-  .qmatq-intro {
-    grid-column: span 2;
-    grid-row: 2;
-    font-size: 14px;
-  }
-
-  .qmatq-body {
-    grid-template-columns: 1fr;
-  }
-
-  .qmatq-chute-bar {
-    flex-wrap: wrap;
-    font-size: 12px;
-  }
-  .qmatq-chute-hint {
-    text-align: left;
-  }
-  .qmatq-led-msg {
-    min-height: 42px;
-  }
-  .qmatq-key {
-    min-height: 38px;
-  }
-  .qmatq-btn-vend,
-  .qmatq-btn-psps {
-    min-height: 42px;
-  }
-  .qmatq-btn-sub {
-    min-height: 38px;
-  }
-}
-@container qmatq (max-width:390px) {
-  .qmatq-cabinet {
-    padding: 6px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .qmatq-cabinet.is-shaking,
-  .qmatq-bay.is-cranking .qmatq-bay-svg,
-  .qmatq-chute-wrap.is-drop .qmatq-chute-svg {
-    animation: none;
-  }
-
-  .qmatq * {
-    transition: none !important;
-  }
-}
-
-.qmatq-stage-btn:focus-visible,
-.qmatq-chute-btn:focus-visible {
-  outline-offset: -3px;
-}
-.qmatq-bay-foot a:focus-visible {
-  outline-offset: -1px;
-}
-.qmatq-project-link {
-  padding-block: 3px;
-}
-.qmatq-project-link .abbrev {
-  display: none;
-}
-.qmatq-chute-hint {
-  text-wrap: pretty;
-}
-.qmatq-btn-vend,
-.qmatq-btn-psps,
-.qmatq-key,
-.qmatq-led-msg {
-  font-size: 14px;
-}
-.qmatq .qmatq-project-link,
-.qmatq .qmatq-led-open {
-  font-weight: 500;
-  font-size: 14px;
-}
-.qmatq-btn-sub {
-  font-size: 12px;
-  padding-inline: 4px;
-}
-@container qmatq (max-width:640px) {
-  .qmatq-bay-foot {
-    min-height: 34px;
-    padding: 0 1px;
-  }
-  .qmatq-project-link .abbrev {
-    display: inline;
-  }
-  .qmatq-project-link .longname {
-    display: none;
-  }
-  .qmatq .qmatq-project-link {
-    padding-block: 7px;
-    text-align: center;
-    font-size: clamp(13px, 3.2cqi, 15px);
-  }
-  .qmatq-shelves {
-    gap: 3px;
-    padding: 4px;
-  }
-  .qmatq-stage-btn {
-    height: clamp(60px, 17cqi, 95px);
-    aspect-ratio: auto;
-    padding-top: 12px;
-  }
-  .qmatq-code {
-    top: 1px;
-    left: 1px;
-    padding: 1px 3px;
-  }
-  .qmatq-chute-svg {
-    height: clamp(82px, 25cqi, 124px);
-    aspect-ratio: auto;
-  }
-  .qmatq-btn-sub {
-    font-size: 14px;
-  }
-  .qmatq-led {
-    min-height: 0;
-  }
-  .qmatq-visited-pip {
-    font-size: 0;
-    background: #94e8ad;
-    width: 7px;
-    height: 7px;
-    padding: 0;
-    top: 5px;
-    right: 4px;
-  }
-}
-#workbench:has(.qmatq:not([hidden])) {
-  max-width: 960px;
-}
 .directory {
   position: relative;
   background: var(--desk);
@@ -1410,27 +657,612 @@ a:hover {
 .plain-intro a {
   color: var(--ice);
 }
-
-.qmatq .manager-call {
+/* Alleycat BBS */
+#workbench:has(.qmatq:not([hidden])) {
+  --cy: #70efff;
+  --pink: #ff7cc8;
+  --sun: #ffe58a;
+  --line: #565bb8;
+  --night: #080921;
+  --mono: "DejaVu Sans Mono", "Liberation Mono", monospace;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  background: var(--night);
+  color: #edebff;
+}
+.qmatq {
+  font: clamp(14px, 1.33cqi, 22px)/1.35 var(--mono);
+}
+.qmatq :is(button, input) {
+  display: inline-block;
   cursor: pointer;
+  border: 0;
+  background: none;
+  color: inherit;
+  padding: 0;
+  font: inherit;
+}
+.qmatq button:hover {
+  text-decoration: underline;
+}
+.qmatq :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.qmatq :is(.session, .greet, .stock, .pair, .strip) {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+.qmatq .session {
+  background: #29206d;
+  padding: 0 2.5%;
+  color: var(--cy);
+}
+.qmatq .baud {
+  color: #d4c9ff;
+}
+.qmatq-coffee {
+  margin-left: auto;
+  padding: 8px 0;
+  color: var(--sun);
+}
+.qmatq .skyline {
+  display: block;
+  width: 100%;
+  height: clamp(68px, 17.5cqi, 340px);
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+.qmatq .greet {
+  justify-content: center;
+  background: #111037;
+  padding: 6px 2%;
+}
+.qmatq .greet span {
+  color: var(--pink);
+}
+.qmatq .board {
+  display: grid;
+  grid-template-columns: 1.46fr 1fr 1.04fr;
+  gap: 1.4cqi;
+  margin: 1.7em 2% 1em;
+}
+.qmatq .board section {
+  position: relative;
+  border: 3px double var(--line);
+  padding: 1em 0.8em 0.7em;
+  min-width: 0;
+}
+.qmatq h2 {
+  font: inherit;
+  margin: 0;
+}
+.qmatq .board h2 {
+  position: absolute;
+  top: -0.8em;
+  left: 12px;
+  color: var(--pink);
+  background: var(--night);
+  padding: 0 8px;
+  text-transform: uppercase;
+}
+.qmatq .listing {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-rows: repeat(8, 1fr);
+}
+.qmatq-bay {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.65em;
+  padding: 0 0.4em;
+  color: var(--cy);
+}
+.qmatq-bay[data-selected="true"] {
+  background: var(--cy);
+  color: #13112c;
+}
+.qmatq .thumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 36px;
+}
+.qmatq .thumb span {
+  color: var(--sun);
+}
+.qmatq [data-selected="true"] .thumb span {
+  color: inherit;
+}
+.qmatq .thumb svg {
+  display: block;
+  width: clamp(42px, 4.45cqi, 80px);
+  height: auto;
+}
+.qmatq .bay-empty,
+.qmatq-bay[data-vended="true"] .bay-occupied {
+  display: none;
+}
+.qmatq-bay[data-vended="true"] .bay-empty {
+  display: block;
+}
+.qmatq-project-link {
+  overflow-wrap: anywhere;
+  line-height: 1.15;
+  padding: 6px 0;
+}
+.qmatq .abbrev {
+  display: none;
+}
+.qmatq .tag {
+  font-size: 0.8em;
+  color: #b5a9f8;
+  text-align: right;
+}
+.qmatq [data-selected="true"] .tag {
+  color: #29205d;
+}
+.qmatq [data-visited="true"] .thumb span {
+  font-size: 0;
+}
+.qmatq [data-visited="true"] .thumb span::after {
+  content: "✓";
+  font: clamp(14px, 1.33cqi, 22px) var(--mono);
+  display: inline-block;
+  width: 2ch;
+  text-align: center;
+}
+.qmatq #qat-cam,
+.qmatq .sysop {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+.qmatq .camera {
+  background: #0d121d;
+  width: 100%;
+  position: relative;
+}
+.qmatq .camera svg {
+  width: 100%;
+  height: auto;
+  max-height: 16cqi;
+  display: block;
+}
+.qmatq .camera:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(transparent 0 3px, #0a002326 3px 4px);
+  pointer-events: none;
+}
+.qmatq .description {
+  line-height: 1.3;
+  min-height: 3.9em;
+}
+.qmatq-led-open {
+  text-align: center;
+  background: #4537a2;
+  color: #fff;
+  padding: 7px 0;
+  overflow-wrap: anywhere;
+}
+.qmatq .pair {
+  gap: 4px;
+  justify-content: space-around;
+  color: var(--sun);
+}
+.qmatq .pair button {
+  min-height: 34px;
+  flex: 1;
+}
+.qmatq .pair .qmatq-btn-psps {
+  color: var(--cy);
+}
+.qmatq .manager-call {
+  color: var(--sun);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.qmatq .manager-call svg {
+  width: 100%;
+  max-height: 13cqi;
+}
+.qmatq .manager-call .closed {
+  display: none;
+}
+.qmatq-chute-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: hue-rotate(26deg) saturate(1.5);
+}
+.qmatq .stock {
+  color: var(--sun);
+  justify-content: space-between;
+  font-size: 0.85em;
+  gap: 4px;
+}
+.qmatq .stock button {
+  color: var(--cy);
+  min-height: 32px;
+}
+.qmatq .shell {
+  --lime: #baff39;
+  background: #050c08;
+  color: var(--lime);
+  margin: 0 2% 1em;
+  border: 1px solid #356b43;
+}
+.qmatq .strip {
+  background: var(--lime);
+  color: #071308;
+  padding: 2px 8px;
+  font-size: 0.9em;
+  font-weight: 600;
+}
+.qmatq .strip::before {
+  content: "";
+  flex: 1;
+  background: repeating-linear-gradient(
+    -55deg,
+    #081509 0 4px,
+    transparent 4px 8px
+  );
+  height: 0.92em;
+  order: 1;
+}
+.qmatq .qmatq-led-code {
+  order: 2;
+}
+.qmatq .console {
+  display: grid;
+  grid-template-columns: 1.42fr 1fr;
+  align-items: center;
+  gap: 1.5em;
+  padding: 8px 12px;
+}
+.qmatq .qmatq-led-msg {
+  color: #b7efb2;
+  overflow-wrap: anywhere;
+  min-height: 2.7em;
+  align-content: center;
+}
+.qmatq form {
+  display: flex;
+  padding-left: 8px;
+  border: 1px solid #458358;
+  align-items: center;
+}
+.qmatq form:focus-within {
+  border-color: var(--lime);
+}
+.qmatq label {
+  display: flex;
+  align-items: center;
+  gap: 1ch;
+  white-space: nowrap;
+  flex: 1;
+}
+.qmatq input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  min-height: 38px;
+  outline: 0;
+  cursor: text;
+  color: #ddffcc;
+}
+.qmatq input::placeholder {
+  color: #9ab99a;
+}
+.qmatq form button {
+  background: #14391a;
+  width: 44px;
+  min-height: 38px;
+}
+.shortcuts {
+  display: none;
+}
+.qmatq:not([hidden]) ~ .directory {
+  font: clamp(14px, 1.33cqi, 22px)/1.35 var(--mono);
+  background: #29206d;
+}
+.qmatq:not([hidden]) ~ .directory :is(.change-view, #projects) {
+  font: inherit;
+  color: var(--cy);
+}
+.qmatq:not([hidden]) ~ .directory #projects summary {
+  margin-left: auto;
+  padding: 6px 2cqi;
   min-height: 40px;
-  padding: 7px;
-  color: #ffad8a;
-  background: #301f27;
-  border: 1px solid #985749;
-  border-bottom-width: 3px;
-  font-size: 15px;
-  font-weight: 500;
+  color: var(--cy);
 }
-.qmatq .manager-call:hover,
-.qmatq .manager-call:focus-visible {
-  background: #ff936e;
-  color: #20131c;
+.qmatq:not([hidden]) ~ .directory #projects ul {
+  background: var(--night);
 }
+.qmatq:not([hidden]) ~ .directory .change-view {
+  left: 60%;
+  right: auto;
+  min-height: 40px;
+}
+.qmatq:not([hidden]) ~ .directory .shortcuts {
+  position: absolute;
+  left: 2%;
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--sun);
+}
+@container (max-width:1160px) {
+  .qmatq .tag {
+    display: none;
+  }
+  .qmatq-bay {
+    grid-template-columns: auto 1fr;
+  }
+}
+@container (max-width:920px) {
+  .qmatq .board {
+    grid-template-columns: 1.35fr 1fr;
+    gap: 20px 1.5cqi;
+  }
+  .qmatq .sysop {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1fr 1.65fr;
+    align-items: center;
+    gap: 4px 1em;
+  }
+  .qmatq .manager-call {
+    grid-row: span 2;
+  }
+  .qmatq .manager-call svg {
+    max-height: 16cqi;
+  }
+  .qmatq-chute-svg {
+    max-height: 14cqi;
+  }
+  .qmatq .stock {
+    font-size: 1em;
+    justify-content: space-around;
+  }
+  .qmatq .camera svg {
+    max-height: clamp(135px, 20cqi, 195px);
+  }
+  .qmatq .skyline {
+    height: 20.8cqi;
+  }
+  .qmatq .console {
+    gap: 12px;
+  }
+}
+@container (max-width:820px) {
+  .qmatq:not([hidden]) ~ .directory .shortcuts {
+    display: none;
+  }
+  .qmatq:not([hidden]) ~ .directory .change-view {
+    left: 3%;
+  }
+  .qmatq .console {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .qmatq .qmatq-led-msg {
+    min-height: 0;
+  }
+}
+@container (max-width:650px) {
+  .qmatq .board {
+    grid-template-columns: 1.05fr 1fr;
+  }
+  .qmatq .board section {
+    padding: 12px 5px 4px;
+  }
+  .qmatq .board h2 {
+    font-size: 12px;
+    left: 5px;
+    padding: 0 4px;
+  }
+  .qmatq .abbrev {
+    display: inline;
+  }
+  .qmatq .longname,
+  .qmatq .thumb span {
+    display: none;
+  }
+  .qmatq .thumb svg {
+    width: clamp(35px, 11cqi, 58px);
+  }
+  .qmatq-bay {
+    gap: 4px;
+    padding-inline: 3px;
+  }
+  .qmatq .thumb {
+    min-height: 39px;
+  }
+  .qmatq-project-link {
+    font-size: clamp(13px, 3.2cqi, 16px);
+  }
+  .qmatq [data-visited="true"] .thumb {
+    border-bottom: 2px solid var(--pink);
+  }
+  .qmatq .greet {
+    flex-wrap: wrap;
+    gap: 2px 8px;
+    text-align: center;
+  }
+  .qmatq .pair {
+    flex-wrap: wrap;
+  }
+  .qmatq .pair button {
+    flex: auto;
+  }
+  .qmatq .sysop {
+    gap: 4px;
+  }
+  .qmatq .manager-call {
+    font-size: 13px;
+  }
+  .qmatq .manager-call svg {
+    max-height: 20cqi;
+  }
+  .qmatq .stock {
+    flex-wrap: wrap;
+    font-size: 13px;
+    line-height: 1.1;
+  }
+  .qmatq .session {
+    font-size: 13px;
+    gap: 8px;
+  }
+  .qmatq .console {
+    padding: 8px;
+  }
+  .qmatq input {
+    font-size: 16px;
+  }
+  .qmatq form button,
+  .qmatq input {
+    min-height: 42px;
+  }
+}
+@container (max-width:450px) {
+  .qmatq .session {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 0;
+    padding-top: 5px;
+  }
+  .qmatq .baud {
+    grid-row: 2;
+    text-align: left;
+  }
+  .qmatq-coffee {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+  .qmatq .description,
+  .qmatq .qmatq-led-open,
+  .qmatq .pair {
+    font-size: 13px;
+  }
+  .qmatq .thumb,
+  .qmatq .pair button {
+    min-height: 40px;
+  }
+  .qmatq .baud {
+    min-height: 26px;
+    text-align: left;
+  }
+  .qmatq .sysop {
+    grid-template-columns: 1fr 1.4fr;
+  }
+  .qmatq .stock > span {
+    width: 100%;
+    text-align: center;
+  }
+  .qmatq .board {
+    margin-top: 1.45em;
+  }
+  .qmatq .strip {
+    font-size: 12px;
+  }
+}
+@media (min-width: 921px) and (max-height: 950px) {
+  .qmatq {
+    font-size: clamp(14px, 1.3cqi, 17px);
+  }
+  .qmatq .board {
+    margin-block: 1.35em 0.68em;
+  }
+  .qmatq .skyline {
+    height: min(18cqi, 220px);
+  }
+  .qmatq .camera svg {
+    max-height: min(16cqi, 178px);
+  }
+  .qmatq .thumb svg {
+    width: min(4.45cqi, 54px);
+  }
+  .qmatq .manager-call svg {
+    max-height: min(155px, 13cqi);
+  }
+  .qmatq-chute-svg {
+    max-height: 108px;
+  }
+  .qmatq .shell {
+    margin-bottom: 0.6em;
+  }
+  .qmatq .console {
+    padding-block: 5px;
+  }
+}
+@media (min-width: 921px) and (max-height: 800px) {
+  .qmatq {
+    font-size: clamp(14px, 1.25cqi, 16px);
+  }
+  .qmatq .skyline {
+    height: clamp(155px, 18.5cqi, 184px);
+  }
+  .qmatq .camera svg {
+    max-height: 150px;
+  }
+  .qmatq .manager-call svg {
+    max-height: 132px;
+  }
+  .qmatq .thumb svg {
+    width: 46px;
+  }
+  .qmatq .board {
+    margin-block: 21px 10px;
+  }
+  .qmatq .board section {
+    padding-block: 12px 6px;
+  }
+  .qmatq-chute-svg {
+    max-height: 90px;
+  }
+  .qmatq .console {
+    padding-block: 4px;
+  }
+}
+
+@media (min-width: 1600px) and (min-height: 951px) and (max-height: 1140px) {
+  .qmatq {
+    font-size: 19px;
+  }
+  .qmatq .skyline {
+    height: 272px;
+  }
+  .qmatq .camera svg {
+    max-height: 246px;
+  }
+  .qmatq .manager-call svg {
+    max-height: 195px;
+  }
+  .qmatq .thumb svg {
+    width: 71px;
+  }
+  .qmatq-chute-svg {
+    max-height: 124px;
+  }
+}
+
 #service {
-  --iron: #1d1921;
-  --paper: #feefc8;
-  --heat: #ff7755;
+  --iron: #0d1030;
+  --paper: #d5d5ff;
+  --heat: #ff78bb;
   --brass: #ffca63;
   --green: #abebbc;
   width: min(378px, 94%);
@@ -1453,7 +1285,7 @@ body:has(#service[open]) {
   display: grid;
   gap: 8px;
   padding: 8px;
-  border: 5px solid #b84431;
+  border: 5px solid #695ae4;
 }
 #service button {
   cursor: pointer;
@@ -1552,11 +1384,6 @@ body:has(#service[open]) {
 @media (max-height: 570px) {
   #service svg {
     max-height: 135px;
-  }
-}
-@container qmatq (max-width:640px) {
-  .qmatq .manager-call {
-    order: -1;
   }
 }
 
@@ -3349,945 +3176,878 @@ body:has(#service[open]) {
   <body>
     <main class="study" id="workbench">
   <h1 class="sr-only">q’s projects · Q-MAT</h1>
-  <section
-  class="qmatq" hidden
-  data-has-chute="0"
-  data-has-coffee="0"
-  data-full="0"
-  data-purr="0"
-  data-coffee-cue="0"
-  aria-label="Q-MAT 24H — q’s qat-filled hardware vending machine"
->
-  <div class="qmatq-cabinet">
-    <header class="qmatq-marquee">
-      <div class="qmatq-brand">
-        <span class="qmatq-plate">Q-MAT 24H · QATS</span>
-        <p class="qmatq-intro">I’m q. I research intelligent systems.</p>
-      </div>
-      <a
-        class="qmatq-coffee"
-        href="https://buymeacoffee.com/Q_theagenticidiot"
-        target="_blank"
-        rel="noopener noreferrer"
-        >Buy q a coffee ↗</a
-      >
-    </header>
-
-    <div class="qmatq-body">
-      <div class="qmatq-left">
-        <div class="qmatq-glass">
-          <div class="qmatq-lamp" aria-hidden="true"></div>
-          <div class="qmatq-shelves" role="list" aria-label="Eight qat bays on the shelves">
-            <!-- A1: torquil — Tuxedo Qat watching bird TV with a remote -->
-            <div class="qmatq-bay" role="listitem" data-slot="0" data-selected="true" data-vended="false">
-              <button type="button" class="qmatq-stage-btn" data-vend-slot="0" aria-label="Vend A1 torquil tuxedo qat">
-                <span class="qmatq-code">A1</span>
-                <span class="qmatq-visited-pip" aria-hidden="true">PLAYED</span>
-                <svg class="qmatq-bay-svg" viewBox="0 0 48 34" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true">
-                  <rect x="0" y="0" width="48" height="34" fill="#0d121d"/>
-                  <!-- Back metal coil -->
-                  <rect x="19" y="6" width="10" height="1" fill="#2a354d"/>
-                  <rect x="18" y="10" width="12" height="1" fill="#2a354d"/>
-                  <rect x="19" y="14" width="10" height="1" fill="#2a354d"/>
-                  <rect x="18" y="18" width="12" height="1" fill="#2a354d"/>
-                  <!-- Shelf rail -->
-                  <rect x="0" y="30" width="48" height="4" fill="#1e273a"/>
-                  <rect x="0" y="30" width="48" height="1" fill="#3a4866"/>
-                  <g class="bay-occupied">
-                    <!-- Mini CRT / Film tube on left -->
-                    <rect x="3" y="11" width="16" height="15" fill="#2b354b"/>
-                    <rect x="4" y="12" width="14" height="11" fill="#101521"/>
-                    <rect x="5" y="13" width="12" height="9" fill="#f0b34c"/>
-                    <!-- Tiny pixel fish/bird on screen -->
-                    <rect x="8" y="16" width="5" height="3" fill="#14100a"/>
-                    <rect x="13" y="15" width="2" height="5" fill="#14100a"/>
-                    <rect x="9" y="17" width="1" height="1" fill="#84d6e8"/>
-                    <!-- Film sprockets + stand -->
-                    <rect x="5" y="24" width="2" height="1" fill="#84d6e8"/>
-                    <rect x="9" y="24" width="2" height="1" fill="#84d6e8"/>
-                    <rect x="13" y="24" width="2" height="1" fill="#ea7863"/>
-                    <rect x="6" y="26" width="10" height="4" fill="#232c40"/>
-                    <!-- Tuxedo Qat on right -->
-                    <rect x="26" y="17" width="14" height="13" fill="#1a2130"/>
-                    <rect x="24" y="9" width="14" height="10" fill="#1a2130"/>
-                    <!-- Ears -->
-                    <rect x="24" y="6" width="4" height="4" fill="#1a2130"/>
-                    <rect x="34" y="6" width="4" height="4" fill="#1a2130"/>
-                    <rect x="25" y="7" width="2" height="2" fill="#e8949f"/>
-                    <rect x="35" y="7" width="2" height="2" fill="#e8949f"/>
-                    <!-- Golden eyes watching TV -->
-                    <rect x="25" y="12" width="3" height="3" fill="#f5c24f"/>
-                    <rect x="31" y="12" width="3" height="3" fill="#f5c24f"/>
-                    <rect x="25" y="13" width="1" height="2" fill="#0b0d12"/>
-                    <rect x="31" y="13" width="1" height="2" fill="#0b0d12"/>
-                    <!-- White bib, muzzle & paws -->
-                    <rect x="26" y="16" width="6" height="3" fill="#f4ebd9"/>
-                    <rect x="28" y="15" width="2" height="1" fill="#e8949f"/>
-                    <rect x="27" y="19" width="6" height="9" fill="#f4ebd9"/>
-                    <!-- Paw reaching for remote -->
-                    <rect x="20" y="25" width="7" height="4" fill="#f4ebd9"/>
-                    <rect x="18" y="27" width="5" height="3" fill="#3a455e"/>
-                    <rect x="19" y="27" width="1" height="1" fill="#ea7863"/>
-                    <!-- Curled tail with white tip -->
-                    <rect x="40" y="23" width="4" height="6" fill="#1a2130"/>
-                    <rect x="42" y="17" width="3" height="7" fill="#1a2130"/>
-                    <rect x="42" y="14" width="3" height="3" fill="#f4ebd9"/>
-                  </g>
-                  <g class="bay-empty">
-                    <rect x="15" y="25" width="7" height="4" fill="#3a455e"/>
-                    <rect x="16" y="25" width="1" height="1" fill="#ea7863"/>
-                    <rect x="26" y="24" width="3" height="3" fill="#2e3b54"/>
-                    <rect x="31" y="26" width="2" height="2" fill="#2e3b54"/>
-                    <rect x="10" y="10" width="28" height="7" fill="#141c2b"/>
-                    <rect x="13" y="12" width="22" height="3" fill="#f0b34c" opacity="0.35"/>
-                  </g>
-                </svg>
-              </button>
-              <div class="qmatq-bay-foot">
-                <a class="qmatq-project-link" data-project="torquil" href="torquil.html">torquil</a>
-              </div>
-            </div>
-
-            <!-- A2: squelch — Ginger Tabby Conductor batting a tiny packet train -->
-            <div class="qmatq-bay" role="listitem" data-slot="1" data-selected="false" data-vended="false">
-              <button type="button" class="qmatq-stage-btn" data-vend-slot="1" aria-label="Vend A2 squelch ginger tabby qat">
-                <span class="qmatq-code">A2</span>
-                <span class="qmatq-visited-pip" aria-hidden="true">PLAYED</span>
-                <svg class="qmatq-bay-svg" viewBox="0 0 48 34" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true">
-                  <rect x="0" y="0" width="48" height="34" fill="#0d121d"/>
-                  <rect x="19" y="6" width="10" height="1" fill="#2a354d"/>
-                  <rect x="18" y="10" width="12" height="1" fill="#2a354d"/>
-                  <rect x="19" y="14" width="10" height="1" fill="#2a354d"/>
-                  <rect x="0" y="30" width="48" height="4" fill="#1e273a"/>
-                  <rect x="0" y="30" width="48" height="1" fill="#3a4866"/>
-                  <g class="bay-occupied">
-                    <!-- Ginger Tabby Qat on left -->
-                    <rect x="6" y="16" width="15" height="13" fill="#e3843b"/>
-                    <rect x="9" y="18" width="2" height="8" fill="#a84e1c"/>
-                    <rect x="14" y="18" width="2" height="8" fill="#a84e1c"/>
-                    <rect x="7" y="9" width="14" height="9" fill="#e3843b"/>
-                    <!-- Ears -->
-                    <rect x="7" y="6" width="4" height="4" fill="#e3843b"/>
-                    <rect x="17" y="6" width="4" height="4" fill="#e3843b"/>
-                    <!-- Tiny conductor cap! -->
-                    <rect x="9" y="4" width="10" height="4" fill="#2c5380"/>
-                    <rect x="12" y="5" width="4" height="2" fill="#f0b34c"/>
-                    <rect x="8" y="7" width="12" height="1" fill="#1b3452"/>
-                    <!-- Green eyes looking at train -->
-                    <rect x="10" y="11" width="3" height="3" fill="#64c780"/>
-                    <rect x="16" y="11" width="3" height="3" fill="#64c780"/>
-                    <rect x="12" y="12" width="1" height="2" fill="#0b0d12"/>
-                    <rect x="18" y="12" width="1" height="2" fill="#0b0d12"/>
-                    <rect x="12" y="15" width="5" height="3" fill="#f7dec0"/>
-                    <rect x="14" y="14" width="2" height="1" fill="#ea7863"/>
-                    <!-- Raised paw batting toward train -->
-                    <rect x="20" y="19" width="6" height="4" fill="#f7dec0"/>
-                    <!-- Striped tail -->
-                    <rect x="3" y="21" width="4" height="7" fill="#e3843b"/>
-                    <rect x="2" y="15" width="3" height="7" fill="#a84e1c"/>
-                    <rect x="2" y="12" width="3" height="3" fill="#e3843b"/>
-                    <!-- Elevated model railway & red/cream packet train -->
-                    <rect x="22" y="27" width="24" height="2" fill="#61708f"/>
-                    <rect x="25" y="28" width="2" height="2" fill="#3a455e"/>
-                    <rect x="33" y="28" width="2" height="2" fill="#3a455e"/>
-                    <rect x="41" y="28" width="2" height="2" fill="#3a455e"/>
-                    <rect x="26" y="21" width="17" height="6" fill="#d45547"/>
-                    <rect x="26" y="23" width="17" height="2" fill="#f4ebd9"/>
-                    <rect x="37" y="18" width="5" height="4" fill="#d45547"/>
-                    <rect x="28" y="18" width="3" height="3" fill="#2c354c"/>
-                    <rect x="29" y="22" width="3" height="2" fill="#84d6e8"/>
-                    <rect x="34" y="22" width="3" height="2" fill="#84d6e8"/>
-                    <!-- Puff of packet steam -->
-                    <rect x="27" y="14" width="3" height="2" fill="#84d6e8"/>
-                    <rect x="31" y="11" width="4" height="2" fill="#84d6e8"/>
-                  </g>
-                  <g class="bay-empty">
-                    <rect x="20" y="27" width="22" height="2" fill="#4f5c78"/>
-                    <rect x="26" y="23" width="10" height="4" fill="#d45547" opacity="0.65"/>
-                    <rect x="10" y="10" width="28" height="7" fill="#141c2b"/>
-                    <rect x="13" y="12" width="22" height="3" fill="#e3843b" opacity="0.35"/>
-                  </g>
-                </svg>
-              </button>
-              <div class="qmatq-bay-foot">
-                <a class="qmatq-project-link" data-project="squelch" href="squelch.html">squelch</a>
-              </div>
-            </div>
-
-            <!-- A3: qberrypi — Calico Qat guarding Raspberry Pi, swatting AD popup -->
-            <div class="qmatq-bay" role="listitem" data-slot="2" data-selected="false" data-vended="false">
-              <button type="button" class="qmatq-stage-btn" data-vend-slot="2" aria-label="Vend A3 qberrypi calico qat">
-                <span class="qmatq-code">A3</span>
-                <span class="qmatq-visited-pip" aria-hidden="true">PLAYED</span>
-                <svg class="qmatq-bay-svg" viewBox="0 0 48 34" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true">
-                  <rect x="0" y="0" width="48" height="34" fill="#0d121d"/>
-                  <rect x="19" y="6" width="10" height="1" fill="#2a354d"/>
-                  <rect x="18" y="10" width="12" height="1" fill="#2a354d"/>
-                  <rect x="19" y="14" width="10" height="1" fill="#2a354d"/>
-                  <rect x="0" y="30" width="48" height="4" fill="#1e273a"/>
-                  <rect x="0" y="30" width="48" height="1" fill="#3a4866"/>
-                  <g class="bay-occupied">
-                    <!-- Green Raspberry Pi PCB on left -->
-                    <rect x="3" y="19" width="17" height="11" fill="#2b7a4b"/>
-                    <rect x="4" y="20" width="15" height="9" fill="#38995e"/>
-                    <rect x="5" y="21" width="9" height="2" fill="#f0b34c"/>
-                    <rect x="15" y="21" width="4" height="3" fill="#b7c3d9"/>
-                    <rect x="15" y="25" width="4" height="3" fill="#8f9db8"/>
-                    <rect x="7" y="24" width="5" height="4" fill="#1a2130"/>
-                    <rect x="5" y="27" width="2" height="2" fill="#ea7863"/>
-                    <!-- Calico Qat on right -->
-                    <rect x="24" y="17" width="15" height="13" fill="#f4ebd9"/>
-                    <rect x="32" y="19" width="7" height="7" fill="#e3843b"/>
-                    <rect x="24" y="23" width="6" height="5" fill="#232b3d"/>
-                    <rect x="24" y="9" width="14" height="9" fill="#f4ebd9"/>
-                    <!-- Patchwork ears & face patch -->
-                    <rect x="24" y="6" width="4" height="4" fill="#232b3d"/>
-                    <rect x="34" y="6" width="4" height="4" fill="#e3843b"/>
-                    <rect x="24" y="9" width="6" height="5" fill="#232b3d"/>
-                    <rect x="33" y="9" width="5" height="4" fill="#e3843b"/>
-                    <!-- Focused amber eyes -->
-                    <rect x="26" y="12" width="3" height="3" fill="#f0b34c"/>
-                    <rect x="32" y="12" width="3" height="3" fill="#f0b34c"/>
-                    <rect x="26" y="13" width="1" height="2" fill="#0b0d12"/>
-                    <rect x="32" y="13" width="1" height="2" fill="#0b0d12"/>
-                    <rect x="29" y="15" width="2" height="1" fill="#e8949f"/>
-                    <!-- Swatting paw + floating red AD box! -->
-                    <rect x="18" y="14" width="6" height="4" fill="#f4ebd9"/>
-                    <rect x="6" y="7" width="10" height="8" fill="#d94e4e"/>
-                    <rect x="7" y="8" width="8" height="6" fill="#f4ebd9"/>
-                    <!-- tiny pixel "AD" -->
-                    <rect x="8" y="9" width="2" height="4" fill="#d94e4e"/>
-                    <rect x="10" y="9" width="1" height="2" fill="#d94e4e"/>
-                    <rect x="12" y="9" width="2" height="4" fill="#d94e4e"/>
-                    <rect x="14" y="10" width="1" height="2" fill="#d94e4e"/>
-                    <!-- Swat sparks -->
-                    <rect x="17" y="10" width="2" height="2" fill="#f0b34c"/>
-                    <rect x="19" y="7" width="2" height="2" fill="#f0b34c"/>
-                    <!-- Calico tail -->
-                    <rect x="39" y="22" width="4" height="6" fill="#232b3d"/>
-                    <rect x="41" y="15" width="3" height="8" fill="#e3843b"/>
-                  </g>
-                  <g class="bay-empty">
-                    <rect x="14" y="24" width="10" height="5" fill="#2b7a4b" opacity="0.65"/>
-                    <rect x="28" y="25" width="6" height="4" fill="#d94e4e" opacity="0.6"/>
-                    <rect x="10" y="10" width="28" height="7" fill="#141c2b"/>
-                    <rect x="13" y="12" width="22" height="3" fill="#64c780" opacity="0.35"/>
-                  </g>
-                </svg>
-              </button>
-              <div class="qmatq-bay-foot">
-                <a class="qmatq-project-link" data-project="qberrypi" href="qberrypi.html" aria-label="Open qberrypi"><span class="longname">qberrypi</span><span class="abbrev">loquat</span></a>
-              </div>
-            </div>
-
-            <!-- A4: qonifer — Snow-White Qat poking a lit Christmas snow globe -->
-            <div class="qmatq-bay" role="listitem" data-slot="3" data-selected="false" data-vended="false">
-              <button type="button" class="qmatq-stage-btn" data-vend-slot="3" aria-label="Vend A4 qonifer snow-white qat">
-                <span class="qmatq-code">A4</span>
-                <span class="qmatq-visited-pip" aria-hidden="true">PLAYED</span>
-                <svg class="qmatq-bay-svg" viewBox="0 0 48 34" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true">
-                  <rect x="0" y="0" width="48" height="34" fill="#0d121d"/>
-                  <rect x="19" y="6" width="10" height="1" fill="#2a354d"/>
-                  <rect x="18" y="10" width="12" height="1" fill="#2a354d"/>
-                  <rect x="19" y="14" width="10" height="1" fill="#2a354d"/>
-                  <rect x="0" y="30" width="48" height="4" fill="#1e273a"/>
-                  <rect x="0" y="30" width="48" height="1" fill="#3a4866"/>
-                  <g class="bay-occupied">
-                    <!-- Snow-White Qat on left -->
-                    <rect x="6" y="17" width="14" height="13" fill="#eef3fa"/>
-                    <rect x="6" y="25" width="14" height="5" fill="#cad6e8"/>
-                    <rect x="7" y="9" width="14" height="9" fill="#eef3fa"/>
-                    <!-- Ears -->
-                    <rect x="7" y="6" width="4" height="4" fill="#eef3fa"/>
-                    <rect x="17" y="6" width="4" height="4" fill="#eef3fa"/>
-                    <rect x="8" y="7" width="2" height="2" fill="#eb94a4"/>
-                    <rect x="18" y="7" width="2" height="2" fill="#eb94a4"/>
-                    <!-- Tiny snowflake on forehead -->
-                    <rect x="13" y="7" width="2" height="2" fill="#84d6e8"/>
-                    <!-- Ice-blue eyes -->
-                    <rect x="10" y="12" width="3" height="3" fill="#6cd4f0"/>
-                    <rect x="16" y="12" width="3" height="3" fill="#6cd4f0"/>
-                    <rect x="12" y="13" width="1" height="2" fill="#0d1a26"/>
-                    <rect x="18" y="13" width="1" height="2" fill="#0d1a26"/>
-                    <rect x="13" y="15" width="2" height="1" fill="#eb94a4"/>
-                    <!-- White paw poking glass dome -->
-                    <rect x="20" y="19" width="5" height="4" fill="#eef3fa"/>
-                    <!-- Fluffy white tail -->
-                    <rect x="3" y="21" width="4" height="8" fill="#cad6e8"/>
-                    <rect x="2" y="15" width="3" height="7" fill="#eef3fa"/>
-                    <!-- Snow Globe with Pine Tree on right -->
-                    <rect x="27" y="26" width="14" height="4" fill="#8c5938"/>
-                    <rect x="29" y="27" width="10" height="2" fill="#a86d46"/>
-                    <rect x="25" y="11" width="18" height="15" fill="#1a3447"/>
-                    <rect x="27" y="9" width="14" height="2" fill="#84d6e8"/>
-                    <rect x="25" y="11" width="1" height="15" fill="#84d6e8"/>
-                    <rect x="42" y="11" width="1" height="15" fill="#84d6e8"/>
-                    <!-- Pine tree + lights -->
-                    <rect x="33" y="12" width="2" height="3" fill="#64c780"/>
-                    <rect x="31" y="15" width="6" height="4" fill="#49a868"/>
-                    <rect x="29" y="19" width="10" height="5" fill="#378a52"/>
-                    <rect x="33" y="24" width="2" height="2" fill="#7a4c2e"/>
-                    <rect x="32" y="16" width="1" height="1" fill="#f0b34c"/>
-                    <rect x="36" y="20" width="1" height="1" fill="#ea7863"/>
-                    <rect x="31" y="21" width="1" height="1" fill="#f0b34c"/>
-                    <!-- Snowflakes inside globe -->
-                    <rect x="28" y="13" width="1" height="1" fill="#ffffff"/>
-                    <rect x="39" y="14" width="1" height="1" fill="#ffffff"/>
-                    <rect x="27" y="22" width="1" height="1" fill="#ffffff"/>
-                    <rect x="39" y="19" width="1" height="1" fill="#ffffff"/>
-                  </g>
-                  <g class="bay-empty">
-                    <rect x="19" y="26" width="2" height="2" fill="#eef3fa" opacity="0.6"/>
-                    <rect x="27" y="24" width="2" height="2" fill="#84d6e8" opacity="0.7"/>
-                    <rect x="10" y="10" width="28" height="7" fill="#141c2b"/>
-                    <rect x="13" y="12" width="22" height="3" fill="#84d6e8" opacity="0.35"/>
-                  </g>
-                </svg>
-              </button>
-              <div class="qmatq-bay-foot">
-                <a class="qmatq-project-link" data-project="qonifer" href="qonifer.html">qonifer</a>
-              </div>
-            </div>
-
-            <!-- B1: omarchy-fans — Fluffy Grey Persian Qat in wind-tunnel blast -->
-            <div class="qmatq-bay" role="listitem" data-slot="4" data-selected="false" data-vended="false">
-              <button type="button" class="qmatq-stage-btn" data-vend-slot="4" aria-label="Vend B1 omarchy-fans fluffy grey qat">
-                <span class="qmatq-code">B1</span>
-                <span class="qmatq-visited-pip" aria-hidden="true">PLAYED</span>
-                <svg class="qmatq-bay-svg" viewBox="0 0 48 34" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true">
-                  <rect x="0" y="0" width="48" height="34" fill="#0d121d"/>
-                  <rect x="19" y="6" width="10" height="1" fill="#2a354d"/>
-                  <rect x="18" y="10" width="12" height="1" fill="#2a354d"/>
-                  <rect x="19" y="14" width="10" height="1" fill="#2a354d"/>
-                  <rect x="0" y="30" width="48" height="4" fill="#1e273a"/>
-                  <rect x="0" y="30" width="48" height="1" fill="#3a4866"/>
-                  <g class="bay-occupied">
-                    <!-- Big Test Fan on left -->
-                    <rect x="3" y="8" width="11" height="22" fill="#28334a"/>
-                    <rect x="5" y="10" width="7" height="18" fill="#101622"/>
-                    <rect x="6" y="12" width="5" height="3" fill="#5e7094"/>
-                    <rect x="6" y="17" width="5" height="4" fill="#84d6e8"/>
-                    <rect x="6" y="23" width="5" height="3" fill="#5e7094"/>
-                    <!-- Wind lines -->
-                    <rect x="15" y="12" width="6" height="1" fill="#84d6e8"/>
-                    <rect x="16" y="18" width="5" height="1" fill="#84d6e8"/>
-                    <rect x="15" y="24" width="7" height="1" fill="#84d6e8"/>
-                    <!-- Fluffy Silver-Grey Qat leaning into wind, fur blown right! -->
-                    <rect x="23" y="17" width="15" height="13" fill="#8f9eb8"/>
-                    <rect x="36" y="18" width="5" height="3" fill="#8f9eb8"/>
-                    <rect x="37" y="22" width="6" height="3" fill="#a8b7d1"/>
-                    <rect x="36" y="26" width="4" height="2" fill="#6d7b96"/>
-                    <!-- Blown-back mane & head -->
-                    <rect x="22" y="10" width="13" height="9" fill="#9aa9c4"/>
-                    <rect x="34" y="11" width="5" height="3" fill="#cfd9eb"/>
-                    <rect x="34" y="15" width="4" height="2" fill="#9aa9c4"/>
-                    <!-- Flattened wind-swept ears -->
-                    <rect x="25" y="8" width="5" height="3" fill="#7786a3"/>
-                    <rect x="31" y="8" width="5" height="3" fill="#7786a3"/>
-                    <!-- Squinting golden eyes facing wind -->
-                    <rect x="23" y="13" width="3" height="2" fill="#f5c24f"/>
-                    <rect x="28" y="13" width="3" height="2" fill="#f5c24f"/>
-                    <rect x="25" y="16" width="2" height="1" fill="#e8949f"/>
-                    <!-- White chest fluff -->
-                    <rect x="23" y="19" width="5" height="7" fill="#dce5f2"/>
-                    <!-- Horizontal wind-blown plume tail -->
-                    <rect x="40" y="19" width="6" height="5" fill="#dce5f2"/>
-                    <rect x="42" y="17" width="4" height="3" fill="#9aa9c4"/>
-                  </g>
-                  <g class="bay-empty">
-                    <rect x="24" y="26" width="4" height="3" fill="#9aa9c4" opacity="0.65"/>
-                    <rect x="31" y="27" width="3" height="2" fill="#dce5f2" opacity="0.6"/>
-                    <rect x="10" y="10" width="28" height="7" fill="#141c2b"/>
-                    <rect x="13" y="12" width="22" height="3" fill="#84d6e8" opacity="0.35"/>
-                  </g>
-                </svg>
-              </button>
-              <div class="qmatq-bay-foot">
-                <a class="qmatq-project-link" data-project="omarchy-fans" href="omarchy-fans.html" aria-label="Open omarchy-fans"><span class="longname">omarchy-fans</span><span class="abbrev">fans</span></a>
-              </div>
-            </div>
-
-            <!-- B2: qarc — Black Void Qat loafing on 149.9W Intel Arc GPU -->
-            <div class="qmatq-bay" role="listitem" data-slot="5" data-selected="false" data-vended="false">
-              <button type="button" class="qmatq-stage-btn" data-vend-slot="5" aria-label="Vend B2 qarc black void qat">
-                <span class="qmatq-code">B2</span>
-                <span class="qmatq-visited-pip" aria-hidden="true">PLAYED</span>
-                <svg class="qmatq-bay-svg" viewBox="0 0 48 34" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true">
-                  <rect x="0" y="0" width="48" height="34" fill="#0d121d"/>
-                  <rect x="19" y="6" width="10" height="1" fill="#2a354d"/>
-                  <rect x="18" y="10" width="12" height="1" fill="#2a354d"/>
-                  <rect x="0" y="30" width="48" height="4" fill="#1e273a"/>
-                  <rect x="0" y="30" width="48" height="1" fill="#3a4866"/>
-                  <g class="bay-occupied">
-                    <!-- Warm heat waves -->
-                    <rect x="8" y="8" width="2" height="4" fill="#e87a48"/>
-                    <rect x="38" y="7" width="2" height="5" fill="#f0b34c"/>
-                    <rect x="42" y="11" width="2" height="4" fill="#e87a48"/>
-                    <!-- Intel Arc 149.9W Card as heated bed -->
-                    <rect x="4" y="23" width="40" height="7" fill="#222b3e"/>
-                    <rect x="5" y="22" width="38" height="2" fill="#e87a48"/>
-                    <rect x="9" y="25" width="7" height="4" fill="#3d4b69"/>
-                    <rect x="11" y="26" width="3" height="2" fill="#84d6e8"/>
-                    <rect x="32" y="25" width="7" height="4" fill="#3d4b69"/>
-                    <rect x="34" y="26" width="3" height="2" fill="#84d6e8"/>
-                    <rect x="20" y="26" width="8" height="2" fill="#f0b34c"/>
-                    <!-- Void Qat full contented loaf on GPU -->
-                    <rect x="10" y="14" width="28" height="9" fill="#141822"/>
-                    <rect x="12" y="13" width="24" height="2" fill="#262f42"/>
-                    <!-- Head & pointy ears -->
-                    <rect x="14" y="8" width="14" height="8" fill="#141822"/>
-                    <rect x="14" y="5" width="4" height="4" fill="#141822"/>
-                    <rect x="24" y="5" width="4" height="4" fill="#141822"/>
-                    <rect x="15" y="6" width="2" height="2" fill="#3a4359"/>
-                    <rect x="25" y="6" width="2" height="2" fill="#3a4359"/>
-                    <!-- Huge glowing amber void eyes -->
-                    <rect x="16" y="10" width="4" height="4" fill="#f5c24f"/>
-                    <rect x="22" y="10" width="4" height="4" fill="#f5c24f"/>
-                    <rect x="18" y="10" width="1" height="4" fill="#090b10"/>
-                    <rect x="24" y="10" width="1" height="4" fill="#090b10"/>
-                    <rect x="17" y="11" width="1" height="1" fill="#fff7e3"/>
-                    <rect x="23" y="11" width="1" height="1" fill="#fff7e3"/>
-                    <!-- Tucked void tail -->
-                    <rect x="37" y="16" width="4" height="6" fill="#141822"/>
-                    <rect x="39" y="12" width="3" height="5" fill="#262f42"/>
-                  </g>
-                  <g class="bay-empty">
-                    <rect x="11" y="26" width="26" height="3" fill="#e87a48" opacity="0.4"/>
-                    <rect x="10" y="10" width="28" height="7" fill="#141c2b"/>
-                    <rect x="13" y="12" width="22" height="3" fill="#e87a48" opacity="0.45"/>
-                  </g>
-                </svg>
-              </button>
-              <div class="qmatq-bay-foot">
-                <a class="qmatq-project-link" data-project="qarc" href="qarc.html">qarc</a>
-              </div>
-            </div>
-
-            <!-- B3: omarchy-oc — Seal-Point Siamese Qat with goggles pushing redline dial -->
-            <div class="qmatq-bay" role="listitem" data-slot="6" data-selected="false" data-vended="false">
-              <button type="button" class="qmatq-stage-btn" data-vend-slot="6" aria-label="Vend B3 omarchy-oc siamese qat">
-                <span class="qmatq-code">B3</span>
-                <span class="qmatq-visited-pip" aria-hidden="true">PLAYED</span>
-                <svg class="qmatq-bay-svg" viewBox="0 0 48 34" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true">
-                  <rect x="0" y="0" width="48" height="34" fill="#0d121d"/>
-                  <rect x="19" y="6" width="10" height="1" fill="#2a354d"/>
-                  <rect x="18" y="10" width="12" height="1" fill="#2a354d"/>
-                  <rect x="19" y="14" width="10" height="1" fill="#2a354d"/>
-                  <rect x="0" y="30" width="48" height="4" fill="#1e273a"/>
-                  <rect x="0" y="30" width="48" height="1" fill="#3a4866"/>
-                  <g class="bay-occupied">
-                    <!-- Siamese Qat on left -->
-                    <rect x="6" y="17" width="14" height="13" fill="#ebd8bc"/>
-                    <rect x="7" y="10" width="14" height="9" fill="#ebd8bc"/>
-                    <!-- Chocolate ears, mask & paws -->
-                    <rect x="7" y="6" width="4" height="5" fill="#3a2d28"/>
-                    <rect x="17" y="6" width="4" height="5" fill="#3a2d28"/>
-                    <rect x="10" y="12" width="9" height="6" fill="#3a2d28"/>
-                    <!-- Amber tuning goggles on forehead! -->
-                    <rect x="8" y="9" width="12" height="3" fill="#5e6d8a"/>
-                    <rect x="9" y="9" width="4" height="3" fill="#f0b34c"/>
-                    <rect x="15" y="9" width="4" height="3" fill="#f0b34c"/>
-                    <!-- Vivid blue Siamese eyes -->
-                    <rect x="11" y="13" width="3" height="2" fill="#78d6f5"/>
-                    <rect x="16" y="13" width="3" height="2" fill="#78d6f5"/>
-                    <!-- Dark paw nudging redline gauge -->
-                    <rect x="20" y="19" width="7" height="4" fill="#3a2d28"/>
-                    <!-- Chocolate tail -->
-                    <rect x="3" y="21" width="4" height="8" fill="#3a2d28"/>
-                    <rect x="2" y="14" width="3" height="8" fill="#3a2d28"/>
-                    <!-- Overclocking Boost Gauge on right -->
-                    <rect x="27" y="11" width="17" height="19" fill="#232c40"/>
-                    <rect x="29" y="13" width="13" height="14" fill="#0d121c"/>
-                    <!-- Gauge arc -->
-                    <rect x="30" y="19" width="2" height="4" fill="#64c780"/>
-                    <rect x="32" y="15" width="5" height="2" fill="#f0b34c"/>
-                    <rect x="37" y="16" width="4" height="6" fill="#ea7863"/>
-                    <!-- Needle pegged in redline! -->
-                    <rect x="34" y="22" width="3" height="3" fill="#f4ebd9"/>
-                    <rect x="36" y="20" width="3" height="2" fill="#f4ebd9"/>
-                    <rect x="38" y="18" width="3" height="2" fill="#f4ebd9"/>
-                  </g>
-                  <g class="bay-empty">
-                    <rect x="16" y="25" width="10" height="4" fill="#5e6d8a" opacity="0.7"/>
-                    <rect x="17" y="26" width="3" height="2" fill="#f0b34c" opacity="0.7"/>
-                    <rect x="22" y="26" width="3" height="2" fill="#f0b34c" opacity="0.7"/>
-                    <rect x="10" y="10" width="28" height="7" fill="#141c2b"/>
-                    <rect x="13" y="12" width="22" height="3" fill="#ea7863" opacity="0.4"/>
-                  </g>
-                </svg>
-              </button>
-              <div class="qmatq-bay-foot">
-                <a class="qmatq-project-link" data-project="omarchy-oc" href="omarchy-oc.html" aria-label="Open omarchy-oc"><span class="longname">omarchy-oc</span><span class="abbrev">oc</span></a>
-              </div>
-            </div>
-
-            <!-- B4: omarchy-power-plugin — Tortie Qat curled on glowing backlit laptop -->
-            <div class="qmatq-bay" role="listitem" data-slot="7" data-selected="false" data-vended="false">
-              <button type="button" class="qmatq-stage-btn" data-vend-slot="7" aria-label="Vend B4 omarchy-power-plugin tortie qat">
-                <span class="qmatq-code">B4</span>
-                <span class="qmatq-visited-pip" aria-hidden="true">PLAYED</span>
-                <svg class="qmatq-bay-svg" viewBox="0 0 48 34" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true">
-                  <rect x="0" y="0" width="48" height="34" fill="#0d121d"/>
-                  <rect x="19" y="6" width="10" height="1" fill="#2a354d"/>
-                  <rect x="18" y="10" width="12" height="1" fill="#2a354d"/>
-                  <rect x="0" y="30" width="48" height="4" fill="#1e273a"/>
-                  <rect x="0" y="30" width="48" height="1" fill="#3a4866"/>
-                  <g class="bay-occupied">
-                    <!-- Open laptop lid on left with sleep moon -->
-                    <rect x="4" y="10" width="12" height="16" fill="#2c364d"/>
-                    <rect x="6" y="12" width="8" height="12" fill="#111726"/>
-                    <rect x="9" y="14" width="3" height="1" fill="#f0b34c"/>
-                    <rect x="8" y="15" width="2" height="3" fill="#f0b34c"/>
-                    <rect x="9" y="18" width="3" height="1" fill="#f0b34c"/>
-                    <!-- Glowing backlit keyboard base -->
-                    <rect x="5" y="25" width="39" height="5" fill="#252e42"/>
-                    <rect x="8" y="26" width="4" height="2" fill="#84d6e8"/>
-                    <rect x="14" y="26" width="4" height="2" fill="#84d6e8"/>
-                    <rect x="20" y="26" width="4" height="2" fill="#f0b34c"/>
-                    <rect x="26" y="26" width="4" height="2" fill="#f0b34c"/>
-                    <rect x="32" y="26" width="4" height="2" fill="#84d6e8"/>
-                    <rect x="38" y="26" width="4" height="2" fill="#84d6e8"/>
-                    <!-- Tortoiseshell Qat curled cozily across keyboard -->
-                    <rect x="15" y="17" width="24" height="9" fill="#2e2420"/>
-                    <rect x="18" y="18" width="5" height="4" fill="#e39a3b"/>
-                    <rect x="28" y="18" width="6" height="5" fill="#c45d3a"/>
-                    <rect x="33" y="21" width="5" height="4" fill="#e39a3b"/>
-                    <!-- Head nestled on left -->
-                    <rect x="15" y="12" width="13" height="8" fill="#2e2420"/>
-                    <rect x="15" y="9" width="4" height="4" fill="#2e2420"/>
-                    <rect x="24" y="9" width="4" height="4" fill="#e39a3b"/>
-                    <rect x="21" y="13" width="5" height="4" fill="#e39a3b"/>
-                    <!-- Sleepy happy green eyes -->
-                    <rect x="17" y="15" width="3" height="2" fill="#64c780"/>
-                    <rect x="23" y="15" width="3" height="2" fill="#64c780"/>
-                    <rect x="20" y="17" width="2" height="1" fill="#e8949f"/>
-                    <!-- Curled tortie tail over right edge -->
-                    <rect x="38" y="19" width="5" height="5" fill="#2e2420"/>
-                    <rect x="40" y="16" width="3" height="4" fill="#e39a3b"/>
-                  </g>
-                  <g class="bay-empty">
-                    <rect x="10" y="26" width="28" height="3" fill="#252e42"/>
-                    <rect x="14" y="27" width="4" height="1" fill="#84d6e8"/>
-                    <rect x="22" y="27" width="4" height="1" fill="#f0b34c"/>
-                    <rect x="30" y="27" width="4" height="1" fill="#84d6e8"/>
-                    <rect x="10" y="10" width="28" height="7" fill="#141c2b"/>
-                    <rect x="13" y="12" width="22" height="3" fill="#f0b34c" opacity="0.35"/>
-                  </g>
-                </svg>
-              </button>
-              <div class="qmatq-bay-foot">
-                <a class="qmatq-project-link" data-project="omarchy-power-plugin" href="omarchy-power-plugin.html" aria-label="Open omarchy-power-plugin"><span class="longname">omarchy-power-plugin</span><span class="abbrev">power</span></a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Wide Pickup Chute: Accumulates all 8 distinct qats into a cozy pileup -->
-        <div class="qmatq-chute-wrap">
-          <button
-            type="button"
-            class="qmatq-chute-btn"
-            aria-label="Inspect or pet the qats in the pickup chute"
-          >
-            <svg class="qmatq-chute-svg" viewBox="0 0 480 140" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true">
-              <!-- Steel chute recess -->
-              <rect x="0" y="0" width="480" height="140" fill="#070a10"/>
-              <rect x="8" y="6" width="464" height="128" fill="#0c101a"/>
-              <!-- Side rivets -->
-              <rect x="14" y="14" width="4" height="4" fill="#263047"/>
-              <rect x="462" y="14" width="4" height="4" fill="#263047"/>
-              <rect x="14" y="114" width="4" height="4" fill="#263047"/>
-              <rect x="462" y="114" width="4" height="4" fill="#263047"/>
-              <!-- Chute tray floor -->
-              <rect x="8" y="118" width="464" height="16" fill="#182032"/>
-              <rect x="8" y="118" width="464" height="2" fill="#2e3b57"/>
-
-              <!-- CLOSED FLAP (0 qats vended) -->
-              <g class="chute-closed-flap">
-                <rect x="26" y="14" width="428" height="98" fill="#1d2536"/>
-                <rect x="26" y="14" width="428" height="4" fill="#2f3b57"/>
-                <rect x="26" y="108" width="428" height="4" fill="#111622"/>
-                <rect x="36" y="28" width="408" height="2" fill="#263045"/>
-                <rect x="36" y="96" width="408" height="2" fill="#263045"/>
-                <!-- Yellow hazard plaque -->
-                <rect x="46" y="44" width="76" height="34" fill="#d99d3b"/>
-                <rect x="50" y="48" width="68" height="5" fill="#17140d"/>
-                <rect x="54" y="58" width="24" height="4" fill="#17140d"/>
-                <rect x="84" y="58" width="28" height="4" fill="#17140d"/>
-                <rect x="54" y="67" width="50" height="4" fill="#17140d"/>
-                <!-- Stamped pixel PUSH lettering -->
-                <rect x="186" y="48" width="5" height="26" fill="#637396"/>
-                <rect x="191" y="48" width="13" height="5" fill="#637396"/>
-                <rect x="201" y="53" width="5" height="8" fill="#637396"/>
-                <rect x="191" y="61" width="13" height="5" fill="#637396"/>
-                <rect x="218" y="48" width="5" height="24" fill="#637396"/>
-                <rect x="234" y="48" width="5" height="24" fill="#637396"/>
-                <rect x="223" y="69" width="11" height="5" fill="#637396"/>
-                <rect x="252" y="48" width="16" height="5" fill="#637396"/>
-                <rect x="250" y="53" width="5" height="6" fill="#637396"/>
-                <rect x="252" y="59" width="14" height="5" fill="#637396"/>
-                <rect x="263" y="64" width="5" height="6" fill="#637396"/>
-                <rect x="250" y="69" width="16" height="5" fill="#637396"/>
-                <rect x="280" y="48" width="5" height="26" fill="#637396"/>
-                <rect x="296" y="48" width="5" height="26" fill="#637396"/>
-                <rect x="285" y="59" width="11" height="5" fill="#637396"/>
-                <!-- Two suspicious tail tips peeking under flap -->
-                <rect x="372" y="112" width="20" height="8" fill="#181f2d"/>
-                <rect x="392" y="110" width="14" height="10" fill="#f4ebd9"/>
-                <rect x="408" y="114" width="18" height="7" fill="#e3843b"/>
-                <rect x="414" y="114" width="4" height="7" fill="#a84e1c"/>
+  <section class="qmatq" hidden aria-label="Q-MAT · Alleycat BBS">
+  <header class="session">
+    <span><span aria-hidden="true">▓▒░ </span>Q-MAT BBS</span>
+    <button type="button" class="baud">9600 baud</button>
+    <a class="qmatq-coffee" href="https://buymeacoffee.com/Q_theagenticidiot" target="_blank" rel="noopener noreferrer">Buy q a coffee ↗</a>
+  </header>
+  <canvas class="skyline" width="1200" height="100" role="img" aria-label="Q-MAT. A black qat watches the city from a rooftop at sunset."></canvas>
+  <div class="greet"><span>SYSOP &lt;q&gt;</span> I’m q. I research intelligent systems.</div>
+  <div class="board">
+    <section class="files">
+      <h2>01 / File area</h2>
+      <ul class="listing">
+        <li class="qmatq-bay">
+          <button class="thumb" type="button" data-select-slot="0" aria-controls="qat-cam">
+            <span>A1</span>
+            <svg class="qmatq-bay-svg" viewBox="0 0 48 34" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="0" y="0" width="48" height="34" fill="#0d121d"/>
+              <!-- Back metal coil -->
+              <rect x="19" y="6" width="10" height="1" fill="#2a354d"/>
+              <rect x="18" y="10" width="12" height="1" fill="#2a354d"/>
+              <rect x="19" y="14" width="10" height="1" fill="#2a354d"/>
+              <rect x="18" y="18" width="12" height="1" fill="#2a354d"/>
+              <!-- Shelf rail -->
+              <rect x="0" y="30" width="48" height="4" fill="#1e273a"/>
+              <rect x="0" y="30" width="48" height="1" fill="#3a4866"/>
+              <g class="bay-occupied">
+                <!-- Mini CRT / Film tube on left -->
+                <rect x="3" y="11" width="16" height="15" fill="#2b354b"/>
+                <rect x="4" y="12" width="14" height="11" fill="#101521"/>
+                <rect x="5" y="13" width="12" height="9" fill="#f0b34c"/>
+                <!-- Tiny pixel fish/bird on screen -->
+                <rect x="8" y="16" width="5" height="3" fill="#14100a"/>
+                <rect x="13" y="15" width="2" height="5" fill="#14100a"/>
+                <rect x="9" y="17" width="1" height="1" fill="#84d6e8"/>
+                <!-- Film sprockets + stand -->
+                <rect x="5" y="24" width="2" height="1" fill="#84d6e8"/>
+                <rect x="9" y="24" width="2" height="1" fill="#84d6e8"/>
+                <rect x="13" y="24" width="2" height="1" fill="#ea7863"/>
+                <rect x="6" y="26" width="10" height="4" fill="#232c40"/>
+                <!-- Tuxedo Qat on right -->
+                <rect x="26" y="17" width="14" height="13" fill="#1a2130"/>
+                <rect x="24" y="9" width="14" height="10" fill="#1a2130"/>
+                <!-- Ears -->
+                <rect x="24" y="6" width="4" height="4" fill="#1a2130"/>
+                <rect x="34" y="6" width="4" height="4" fill="#1a2130"/>
+                <rect x="25" y="7" width="2" height="2" fill="#e8949f"/>
+                <rect x="35" y="7" width="2" height="2" fill="#e8949f"/>
+                <!-- Golden eyes watching TV -->
+                <rect x="25" y="12" width="3" height="3" fill="#f5c24f"/>
+                <rect x="31" y="12" width="3" height="3" fill="#f5c24f"/>
+                <rect x="25" y="13" width="1" height="2" fill="#0b0d12"/>
+                <rect x="31" y="13" width="1" height="2" fill="#0b0d12"/>
+                <!-- White bib, muzzle & paws -->
+                <rect x="26" y="16" width="6" height="3" fill="#f4ebd9"/>
+                <rect x="28" y="15" width="2" height="1" fill="#e8949f"/>
+                <rect x="27" y="19" width="6" height="9" fill="#f4ebd9"/>
+                <!-- Paw reaching for remote -->
+                <rect x="20" y="25" width="7" height="4" fill="#f4ebd9"/>
+                <rect x="18" y="27" width="5" height="3" fill="#3a455e"/>
+                <rect x="19" y="27" width="1" height="1" fill="#ea7863"/>
+                <!-- Curled tail with white tip -->
+                <rect x="40" y="23" width="4" height="6" fill="#1a2130"/>
+                <rect x="42" y="17" width="3" height="7" fill="#1a2130"/>
+                <rect x="42" y="14" width="3" height="3" fill="#f4ebd9"/>
               </g>
-
-              <!-- OPEN CHUTE INTERIOR (>= 1 qat vended) -->
-              <g class="chute-open-bay">
-                <!-- Flipped-up metal flap -->
-                <rect x="26" y="6" width="428" height="10" fill="#232c40"/>
-                <rect x="26" y="14" width="428" height="2" fill="#3b4969"/>
-                <!-- Recessed inner parcel shelf so upper-tier qats have a perch -->
-                <rect x="48" y="74" width="308" height="8" fill="#161d2e"/>
-                <rect x="48" y="74" width="308" height="2" fill="#2b3752"/>
-                <!-- Center warm 53C deck -->
-                <rect x="180" y="114" width="116" height="6" fill="#2a3347"/>
-                <rect x="186" y="112" width="104" height="3" fill="#e87a48"/>
-
-                <!-- UPPER TIER QATS (4: omarchy-fans, 7: power-plugin, 6: omarchy-oc) -->
-
-                <!-- Qat 4: Fluffy Grey Persian (omarchy-fans) upper-left perch -->
-                <g class="chute-qat" data-chute-qat="4" data-here="0">
-                  <rect x="54" y="46" width="54" height="28" fill="#8f9eb8"/>
-                  <rect x="48" y="50" width="10" height="16" fill="#a8b7d1"/>
-                  <rect x="104" y="50" width="14" height="12" fill="#dce5f2"/>
-                  <rect x="62" y="32" width="34" height="22" fill="#9aa9c4"/>
-                  <rect x="64" y="26" width="10" height="8" fill="#7786a3"/>
-                  <rect x="84" y="26" width="10" height="8" fill="#7786a3"/>
-                  <rect x="68" y="48" width="22" height="18" fill="#dce5f2"/>
-                  <g class="q-eyes-open">
-                    <rect x="68" y="38" width="7" height="5" fill="#f5c24f"/>
-                    <rect x="83" y="38" width="7" height="5" fill="#f5c24f"/>
-                    <rect x="71" y="38" width="2" height="5" fill="#0b0d12"/>
-                    <rect x="86" y="38" width="2" height="5" fill="#0b0d12"/>
-                  </g>
-                  <g class="q-eyes-purr">
-                    <rect x="68" y="40" width="7" height="2" fill="#f5c24f"/>
-                    <rect x="83" y="40" width="7" height="2" fill="#f5c24f"/>
-                  </g>
-                  <rect x="77" y="44" width="4" height="2" fill="#e8949f"/>
-                </g>
-
-                <!-- Qat 7: Tortie Qat (omarchy-power-plugin) upper-center on mini glowing laptop -->
-                <g class="chute-qat" data-chute-qat="7" data-here="0">
-                  <rect x="148" y="68" width="68" height="7" fill="#252e42"/>
-                  <rect x="154" y="70" width="8" height="2" fill="#84d6e8"/>
-                  <rect x="168" y="70" width="8" height="2" fill="#f0b34c"/>
-                  <rect x="182" y="70" width="8" height="2" fill="#84d6e8"/>
-                  <rect x="196" y="70" width="8" height="2" fill="#f0b34c"/>
-                  <rect x="154" y="46" width="54" height="22" fill="#2e2420"/>
-                  <rect x="160" y="48" width="14" height="10" fill="#e39a3b"/>
-                  <rect x="186" y="50" width="16" height="12" fill="#c45d3a"/>
-                  <rect x="158" y="32" width="32" height="20" fill="#2e2420"/>
-                  <rect x="158" y="25" width="9" height="8" fill="#2e2420"/>
-                  <rect x="181" y="25" width="9" height="8" fill="#e39a3b"/>
-                  <rect x="172" y="34" width="12" height="8" fill="#e39a3b"/>
-                  <g class="q-eyes-open">
-                    <rect x="163" y="38" width="6" height="5" fill="#64c780"/>
-                    <rect x="178" y="38" width="6" height="5" fill="#64c780"/>
-                    <rect x="165" y="38" width="2" height="5" fill="#0b0d12"/>
-                    <rect x="180" y="38" width="2" height="5" fill="#0b0d12"/>
-                  </g>
-                  <g class="q-eyes-purr">
-                    <rect x="163" y="40" width="6" height="2" fill="#64c780"/>
-                    <rect x="178" y="40" width="6" height="2" fill="#64c780"/>
-                  </g>
-                  <rect x="172" y="44" width="4" height="2" fill="#e8949f"/>
-                </g>
-
-                <!-- Qat 6: Seal-Point Siamese (omarchy-oc) upper-right with amber goggles -->
-                <g class="chute-qat" data-chute-qat="6" data-here="0">
-                  <rect x="262" y="46" width="52" height="28" fill="#ebd8bc"/>
-                  <rect x="312" y="42" width="8" height="24" fill="#3a2d28"/>
-                  <rect x="270" y="30" width="34" height="22" fill="#ebd8bc"/>
-                  <rect x="270" y="23" width="9" height="9" fill="#3a2d28"/>
-                  <rect x="295" y="23" width="9" height="9" fill="#3a2d28"/>
-                  <rect x="276" y="36" width="22" height="14" fill="#3a2d28"/>
-                  <!-- Goggles -->
-                  <rect x="272" y="30" width="30" height="5" fill="#5e6d8a"/>
-                  <rect x="275" y="30" width="9" height="5" fill="#f0b34c"/>
-                  <rect x="290" y="30" width="9" height="5" fill="#f0b34c"/>
-                  <g class="q-eyes-open">
-                    <rect x="278" y="39" width="6" height="4" fill="#78d6f5"/>
-                    <rect x="290" y="39" width="6" height="4" fill="#78d6f5"/>
-                  </g>
-                  <g class="q-eyes-purr">
-                    <rect x="278" y="41" width="6" height="2" fill="#78d6f5"/>
-                    <rect x="290" y="41" width="6" height="2" fill="#78d6f5"/>
-                  </g>
-                  <rect x="264" y="68" width="12" height="8" fill="#3a2d28"/>
-                  <rect x="294" y="68" width="12" height="8" fill="#3a2d28"/>
-                </g>
-
-                <!-- FRONT FLOOR QATS (0: torquil, 1: squelch, 5: qarc, 2: qberrypi, 3: qonifer) -->
-
-                <!-- Qat 0: Tuxedo (torquil) far-left with mini TV -->
-                <g class="chute-qat" data-chute-qat="0" data-here="0">
-                  <!-- Mini TV -->
-                  <rect x="18" y="96" width="22" height="20" fill="#2b354b"/>
-                  <rect x="21" y="99" width="16" height="11" fill="#f0b34c"/>
-                  <rect x="26" y="103" width="6" height="3" fill="#14100a"/>
-                  <!-- Tuxedo body & head -->
-                  <rect x="42" y="88" width="44" height="30" fill="#1a2130"/>
-                  <rect x="46" y="70" width="34" height="22" fill="#1a2130"/>
-                  <rect x="46" y="62" width="9" height="9" fill="#1a2130"/>
-                  <rect x="71" y="62" width="9" height="9" fill="#1a2130"/>
-                  <rect x="49" y="65" width="4" height="4" fill="#e8949f"/>
-                  <rect x="73" y="65" width="4" height="4" fill="#e8949f"/>
-                  <rect x="54" y="86" width="18" height="30" fill="#f4ebd9"/>
-                  <rect x="56" y="81" width="14" height="7" fill="#f4ebd9"/>
-                  <rect x="61" y="80" width="4" height="3" fill="#e8949f"/>
-                  <g class="q-eyes-open">
-                    <rect x="51" y="75" width="7" height="5" fill="#f5c24f"/>
-                    <rect x="68" y="75" width="7" height="5" fill="#f5c24f"/>
-                    <rect x="54" y="75" width="2" height="5" fill="#0b0d12"/>
-                    <rect x="71" y="75" width="2" height="5" fill="#0b0d12"/>
-                  </g>
-                  <g class="q-eyes-purr">
-                    <rect x="51" y="77" width="7" height="2" fill="#f5c24f"/>
-                    <rect x="68" y="77" width="7" height="2" fill="#f5c24f"/>
-                  </g>
-                  <!-- Dangling white paws -->
-                  <rect x="44" y="114" width="12" height="8" fill="#f4ebd9"/>
-                  <rect x="70" y="114" width="12" height="8" fill="#f4ebd9"/>
-                </g>
-
-                <!-- Qat 1: Ginger Tabby (squelch) left-center with conductor cap + tiny train -->
-                <g class="chute-qat" data-chute-qat="1" data-here="0">
-                  <rect x="108" y="88" width="50" height="30" fill="#e3843b"/>
-                  <rect x="116" y="92" width="5" height="18" fill="#a84e1c"/>
-                  <rect x="130" y="92" width="5" height="18" fill="#a84e1c"/>
-                  <rect x="144" y="92" width="5" height="18" fill="#a84e1c"/>
-                  <rect x="114" y="70" width="34" height="22" fill="#e3843b"/>
-                  <rect x="114" y="63" width="9" height="8" fill="#e3843b"/>
-                  <rect x="139" y="63" width="9" height="8" fill="#e3843b"/>
-                  <!-- Conductor cap -->
-                  <rect x="120" y="58" width="22" height="7" fill="#2c5380"/>
-                  <rect x="128" y="60" width="6" height="3" fill="#f0b34c"/>
-                  <rect x="124" y="83" width="14" height="7" fill="#f7dec0"/>
-                  <rect x="129" y="82" width="4" height="2" fill="#ea7863"/>
-                  <g class="q-eyes-open">
-                    <rect x="119" y="75" width="7" height="5" fill="#64c780"/>
-                    <rect x="136" y="75" width="7" height="5" fill="#64c780"/>
-                    <rect x="122" y="75" width="2" height="5" fill="#0b0d12"/>
-                    <rect x="139" y="75" width="2" height="5" fill="#0b0d12"/>
-                  </g>
-                  <g class="q-eyes-purr">
-                    <rect x="119" y="77" width="7" height="2" fill="#64c780"/>
-                    <rect x="136" y="77" width="7" height="2" fill="#64c780"/>
-                  </g>
-                  <!-- Mini train parked at paws -->
-                  <rect x="116" y="110" width="28" height="10" fill="#d45547"/>
-                  <rect x="116" y="114" width="28" height="3" fill="#f4ebd9"/>
-                  <rect x="120" y="112" width="5" height="3" fill="#84d6e8"/>
-                  <rect x="129" y="112" width="5" height="3" fill="#84d6e8"/>
-                </g>
-
-                <!-- Qat 5: Black Void (qarc) center hero loaf on 149.9W Arc GPU! -->
-                <g class="chute-qat" data-chute-qat="5" data-here="0">
-                  <rect x="184" y="108" width="108" height="12" fill="#222b3e"/>
-                  <rect x="188" y="105" width="100" height="4" fill="#e87a48"/>
-                  <rect x="196" y="112" width="14" height="5" fill="#84d6e8"/>
-                  <rect x="266" y="112" width="14" height="5" fill="#84d6e8"/>
-                  <!-- Big round void loaf -->
-                  <rect x="196" y="84" width="84" height="24" fill="#141822"/>
-                  <rect x="202" y="79" width="72" height="8" fill="#222a3b"/>
-                  <rect x="212" y="66" width="44" height="26" fill="#141822"/>
-                  <rect x="212" y="57" width="11" height="10" fill="#141822"/>
-                  <rect x="245" y="57" width="11" height="10" fill="#141822"/>
-                  <rect x="215" y="60" width="5" height="5" fill="#3a4359"/>
-                  <rect x="248" y="60" width="5" height="5" fill="#3a4359"/>
-                  <g class="q-eyes-open">
-                    <rect x="219" y="74" width="10" height="8" fill="#f5c24f"/>
-                    <rect x="239" y="74" width="10" height="8" fill="#f5c24f"/>
-                    <rect x="223" y="74" width="3" height="8" fill="#090b10"/>
-                    <rect x="243" y="74" width="3" height="8" fill="#090b10"/>
-                    <rect x="221" y="76" width="2" height="2" fill="#fff7e3"/>
-                    <rect x="241" y="76" width="2" height="2" fill="#fff7e3"/>
-                  </g>
-                  <g class="q-eyes-purr">
-                    <rect x="219" y="78" width="10" height="3" fill="#f5c24f"/>
-                    <rect x="239" y="78" width="10" height="3" fill="#f5c24f"/>
-                  </g>
-                  <rect x="232" y="83" width="4" height="2" fill="#e8949f"/>
-                  <!-- Curled void tail -->
-                  <rect x="278" y="92" width="10" height="14" fill="#141822"/>
-                  <rect x="282" y="82" width="8" height="12" fill="#222a3b"/>
-                </g>
-
-                <!-- Qat 2: Calico (qberrypi) right-center guarding green Pi + squashed AD -->
-                <g class="chute-qat" data-chute-qat="2" data-here="0">
-                  <rect x="302" y="88" width="48" height="30" fill="#f4ebd9"/>
-                  <rect x="302" y="92" width="16" height="16" fill="#232b3d"/>
-                  <rect x="330" y="90" width="20" height="14" fill="#e3843b"/>
-                  <rect x="308" y="70" width="34" height="22" fill="#f4ebd9"/>
-                  <rect x="308" y="63" width="9" height="8" fill="#232b3d"/>
-                  <rect x="333" y="63" width="9" height="8" fill="#e3843b"/>
-                  <rect x="308" y="70" width="14" height="10" fill="#232b3d"/>
-                  <g class="q-eyes-open">
-                    <rect x="313" y="75" width="7" height="5" fill="#f0b34c"/>
-                    <rect x="330" y="75" width="7" height="5" fill="#f0b34c"/>
-                    <rect x="316" y="75" width="2" height="5" fill="#0b0d12"/>
-                    <rect x="333" y="75" width="2" height="5" fill="#0b0d12"/>
-                  </g>
-                  <g class="q-eyes-purr">
-                    <rect x="313" y="77" width="7" height="2" fill="#f0b34c"/>
-                    <rect x="330" y="77" width="7" height="2" fill="#f0b34c"/>
-                  </g>
-                  <rect x="323" y="82" width="4" height="2" fill="#e8949f"/>
-                  <!-- Mini Pi board & pinned AD box -->
-                  <rect x="306" y="112" width="22" height="8" fill="#2b7a4b"/>
-                  <rect x="310" y="114" width="10" height="2" fill="#f0b34c"/>
-                  <rect x="332" y="112" width="14" height="8" fill="#d94e4e"/>
-                  <rect x="334" y="114" width="10" height="4" fill="#f4ebd9"/>
-                </g>
-
-                <!-- Qat 3: Snow-White (qonifer) far-right with snow globe -->
-                <g class="chute-qat" data-chute-qat="3" data-here="0">
-                  <rect x="366" y="88" width="46" height="30" fill="#eef3fa"/>
-                  <rect x="366" y="106" width="46" height="12" fill="#cad6e8"/>
-                  <rect x="372" y="70" width="34" height="22" fill="#eef3fa"/>
-                  <rect x="372" y="62" width="9" height="9" fill="#eef3fa"/>
-                  <rect x="397" y="62" width="9" height="9" fill="#eef3fa"/>
-                  <rect x="375" y="65" width="4" height="4" fill="#eb94a4"/>
-                  <rect x="399" y="65" width="4" height="4" fill="#eb94a4"/>
-                  <g class="q-eyes-open">
-                    <rect x="377" y="75" width="7" height="5" fill="#6cd4f0"/>
-                    <rect x="394" y="75" width="7" height="5" fill="#6cd4f0"/>
-                    <rect x="380" y="75" width="2" height="5" fill="#0d1a26"/>
-                    <rect x="397" y="75" width="2" height="5" fill="#0d1a26"/>
-                  </g>
-                  <g class="q-eyes-purr">
-                    <rect x="377" y="77" width="7" height="2" fill="#6cd4f0"/>
-                    <rect x="394" y="77" width="7" height="2" fill="#6cd4f0"/>
-                  </g>
-                  <rect x="387" y="82" width="4" height="2" fill="#eb94a4"/>
-                  <!-- Mini snow globe at side -->
-                  <rect x="414" y="114" width="16" height="6" fill="#8c5938"/>
-                  <rect x="413" y="96" width="18" height="18" fill="#1a3447"/>
-                  <rect x="415" y="94" width="14" height="2" fill="#84d6e8"/>
-                  <rect x="421" y="99" width="2" height="4" fill="#64c780"/>
-                  <rect x="418" y="103" width="8" height="7" fill="#378a52"/>
-                </g>
-
-                <!-- Steaming coffee cup pushed to right rim -->
-                <g class="chute-coffee-cup">
-                  <rect x="436" y="84" width="26" height="34" fill="#f4ebd9"/>
-                  <rect x="433" y="79" width="32" height="6" fill="#d4dde8"/>
-                  <rect x="436" y="94" width="26" height="13" fill="#d99442"/>
-                  <rect x="444" y="99" width="10" height="4" fill="#17140d"/>
-                  <rect x="443" y="68" width="3" height="7" fill="#9daac4"/>
-                  <rect x="450" y="64" width="3" height="9" fill="#9daac4"/>
-                  <rect x="456" y="69" width="3" height="6" fill="#9daac4"/>
-                </g>
-
-                <!-- 8/8 FULL PILEUP pixel plaque -->
-                <g class="chute-full-plate">
-                  <rect x="348" y="22" width="106" height="22" fill="#f0b34c"/>
-                  <rect x="350" y="24" width="102" height="18" fill="#14100a"/>
-                  <!-- Pixel "8/8 QATS" -->
-                  <rect x="358" y="28" width="8" height="10" fill="#f0b34c"/>
-                  <rect x="360" y="30" width="4" height="2" fill="#14100a"/>
-                  <rect x="360" y="34" width="4" height="2" fill="#14100a"/>
-                  <rect x="370" y="34" width="3" height="4" fill="#f0b34c"/>
-                  <rect x="372" y="30" width="3" height="4" fill="#f0b34c"/>
-                  <rect x="374" y="28" width="3" height="3" fill="#f0b34c"/>
-                  <rect x="380" y="28" width="8" height="10" fill="#f0b34c"/>
-                  <rect x="382" y="30" width="4" height="2" fill="#14100a"/>
-                  <rect x="382" y="34" width="4" height="2" fill="#14100a"/>
-                  <!-- Q -->
-                  <rect x="396" y="28" width="9" height="10" fill="#84d6e8"/>
-                  <rect x="398" y="30" width="5" height="6" fill="#14100a"/>
-                  <rect x="403" y="36" width="3" height="3" fill="#84d6e8"/>
-                  <!-- A -->
-                  <rect x="410" y="28" width="8" height="10" fill="#84d6e8"/>
-                  <rect x="412" y="30" width="4" height="3" fill="#14100a"/>
-                  <rect x="412" y="35" width="4" height="3" fill="#14100a"/>
-                  <!-- T -->
-                  <rect x="421" y="28" width="9" height="2" fill="#84d6e8"/>
-                  <rect x="424" y="30" width="3" height="8" fill="#84d6e8"/>
-                  <!-- S -->
-                  <rect x="434" y="28" width="8" height="2" fill="#84d6e8"/>
-                  <rect x="434" y="30" width="3" height="3" fill="#84d6e8"/>
-                  <rect x="434" y="32" width="8" height="2" fill="#84d6e8"/>
-                  <rect x="439" y="34" width="3" height="2" fill="#84d6e8"/>
-                  <rect x="434" y="36" width="8" height="2" fill="#84d6e8"/>
-                </g>
-
-                <!-- Purr badge on pet / pspsps -->
-                <g class="chute-mrrp">
-                  <rect x="18" y="22" width="58" height="20" fill="#f0b34c"/>
-                  <rect x="20" y="24" width="54" height="16" fill="#14100a"/>
-                  <rect x="26" y="28" width="2" height="8" fill="#f0b34c"/>
-                  <rect x="28" y="28" width="2" height="2" fill="#f0b34c"/>
-                  <rect x="30" y="30" width="2" height="6" fill="#f0b34c"/>
-                  <rect x="32" y="28" width="2" height="2" fill="#f0b34c"/>
-                  <rect x="34" y="28" width="2" height="8" fill="#f0b34c"/>
-                  <rect x="39" y="28" width="2" height="8" fill="#f0b34c"/>
-                  <rect x="41" y="28" width="4" height="2" fill="#f0b34c"/>
-                  <rect x="47" y="28" width="2" height="8" fill="#f0b34c"/>
-                  <rect x="49" y="28" width="4" height="2" fill="#f0b34c"/>
-                  <rect x="56" y="28" width="2" height="10" fill="#f0b34c"/>
-                  <rect x="58" y="28" width="4" height="2" fill="#f0b34c"/>
-                  <rect x="62" y="28" width="2" height="6" fill="#f0b34c"/>
-                  <rect x="58" y="32" width="4" height="2" fill="#f0b34c"/>
-                </g>
+              <g class="bay-empty">
+                <rect x="15" y="25" width="7" height="4" fill="#3a455e"/>
+                <rect x="16" y="25" width="1" height="1" fill="#ea7863"/>
+                <rect x="26" y="24" width="3" height="3" fill="#2e3b54"/>
+                <rect x="31" y="26" width="2" height="2" fill="#2e3b54"/>
+                <rect x="10" y="10" width="28" height="7" fill="#141c2b"/>
+                <rect x="13" y="12" width="22" height="3" fill="#f0b34c" opacity="0.35"/>
               </g>
             </svg>
           </button>
-          <div class="qmatq-chute-bar">
-            <span class="qmatq-chute-tag">CHUTE · 0/8 QATS</span>
-            <span class="qmatq-chute-hint">Click any project name to play, or click a qat bay to vend it</span>
-          </div>
-        </div>
+          <a class="qmatq-project-link" data-project="torquil" href="torquil.html">torquil</a>
+          <span class="tag">Video feed</span>
+        </li>
+        <li class="qmatq-bay">
+          <button class="thumb" type="button" data-select-slot="1" aria-controls="qat-cam">
+            <span>A2</span>
+            <svg class="qmatq-bay-svg" viewBox="0 0 48 34" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="0" y="0" width="48" height="34" fill="#0d121d"/>
+              <rect x="19" y="6" width="10" height="1" fill="#2a354d"/>
+              <rect x="18" y="10" width="12" height="1" fill="#2a354d"/>
+              <rect x="19" y="14" width="10" height="1" fill="#2a354d"/>
+              <rect x="0" y="30" width="48" height="4" fill="#1e273a"/>
+              <rect x="0" y="30" width="48" height="1" fill="#3a4866"/>
+              <g class="bay-occupied">
+                <!-- Ginger Tabby Qat on left -->
+                <rect x="6" y="16" width="15" height="13" fill="#e3843b"/>
+                <rect x="9" y="18" width="2" height="8" fill="#a84e1c"/>
+                <rect x="14" y="18" width="2" height="8" fill="#a84e1c"/>
+                <rect x="7" y="9" width="14" height="9" fill="#e3843b"/>
+                <!-- Ears -->
+                <rect x="7" y="6" width="4" height="4" fill="#e3843b"/>
+                <rect x="17" y="6" width="4" height="4" fill="#e3843b"/>
+                <!-- Tiny conductor cap! -->
+                <rect x="9" y="4" width="10" height="4" fill="#2c5380"/>
+                <rect x="12" y="5" width="4" height="2" fill="#f0b34c"/>
+                <rect x="8" y="7" width="12" height="1" fill="#1b3452"/>
+                <!-- Green eyes looking at train -->
+                <rect x="10" y="11" width="3" height="3" fill="#64c780"/>
+                <rect x="16" y="11" width="3" height="3" fill="#64c780"/>
+                <rect x="12" y="12" width="1" height="2" fill="#0b0d12"/>
+                <rect x="18" y="12" width="1" height="2" fill="#0b0d12"/>
+                <rect x="12" y="15" width="5" height="3" fill="#f7dec0"/>
+                <rect x="14" y="14" width="2" height="1" fill="#ea7863"/>
+                <!-- Raised paw batting toward train -->
+                <rect x="20" y="19" width="6" height="4" fill="#f7dec0"/>
+                <!-- Striped tail -->
+                <rect x="3" y="21" width="4" height="7" fill="#e3843b"/>
+                <rect x="2" y="15" width="3" height="7" fill="#a84e1c"/>
+                <rect x="2" y="12" width="3" height="3" fill="#e3843b"/>
+                <!-- Elevated model railway & red/cream packet train -->
+                <rect x="22" y="27" width="24" height="2" fill="#61708f"/>
+                <rect x="25" y="28" width="2" height="2" fill="#3a455e"/>
+                <rect x="33" y="28" width="2" height="2" fill="#3a455e"/>
+                <rect x="41" y="28" width="2" height="2" fill="#3a455e"/>
+                <rect x="26" y="21" width="17" height="6" fill="#d45547"/>
+                <rect x="26" y="23" width="17" height="2" fill="#f4ebd9"/>
+                <rect x="37" y="18" width="5" height="4" fill="#d45547"/>
+                <rect x="28" y="18" width="3" height="3" fill="#2c354c"/>
+                <rect x="29" y="22" width="3" height="2" fill="#84d6e8"/>
+                <rect x="34" y="22" width="3" height="2" fill="#84d6e8"/>
+                <!-- Puff of packet steam -->
+                <rect x="27" y="14" width="3" height="2" fill="#84d6e8"/>
+                <rect x="31" y="11" width="4" height="2" fill="#84d6e8"/>
+              </g>
+              <g class="bay-empty">
+                <rect x="20" y="27" width="22" height="2" fill="#4f5c78"/>
+                <rect x="26" y="23" width="10" height="4" fill="#d45547" opacity="0.65"/>
+                <rect x="10" y="10" width="28" height="7" fill="#141c2b"/>
+                <rect x="13" y="12" width="22" height="3" fill="#e3843b" opacity="0.35"/>
+              </g>
+            </svg>
+          </button>
+          <a class="qmatq-project-link" data-project="squelch" href="squelch.html">squelch</a>
+          <span class="tag">Wi-Fi trace</span>
+        </li>
+        <li class="qmatq-bay">
+          <button class="thumb" type="button" data-select-slot="2" aria-controls="qat-cam">
+            <span>A3</span>
+            <svg class="qmatq-bay-svg" viewBox="0 0 48 34" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="0" y="0" width="48" height="34" fill="#0d121d"/>
+              <rect x="19" y="6" width="10" height="1" fill="#2a354d"/>
+              <rect x="18" y="10" width="12" height="1" fill="#2a354d"/>
+              <rect x="19" y="14" width="10" height="1" fill="#2a354d"/>
+              <rect x="0" y="30" width="48" height="4" fill="#1e273a"/>
+              <rect x="0" y="30" width="48" height="1" fill="#3a4866"/>
+              <g class="bay-occupied">
+                <!-- Green Raspberry Pi PCB on left -->
+                <rect x="3" y="19" width="17" height="11" fill="#2b7a4b"/>
+                <rect x="4" y="20" width="15" height="9" fill="#38995e"/>
+                <rect x="5" y="21" width="9" height="2" fill="#f0b34c"/>
+                <rect x="15" y="21" width="4" height="3" fill="#b7c3d9"/>
+                <rect x="15" y="25" width="4" height="3" fill="#8f9db8"/>
+                <rect x="7" y="24" width="5" height="4" fill="#1a2130"/>
+                <rect x="5" y="27" width="2" height="2" fill="#ea7863"/>
+                <!-- Calico Qat on right -->
+                <rect x="24" y="17" width="15" height="13" fill="#f4ebd9"/>
+                <rect x="32" y="19" width="7" height="7" fill="#e3843b"/>
+                <rect x="24" y="23" width="6" height="5" fill="#232b3d"/>
+                <rect x="24" y="9" width="14" height="9" fill="#f4ebd9"/>
+                <!-- Patchwork ears & face patch -->
+                <rect x="24" y="6" width="4" height="4" fill="#232b3d"/>
+                <rect x="34" y="6" width="4" height="4" fill="#e3843b"/>
+                <rect x="24" y="9" width="6" height="5" fill="#232b3d"/>
+                <rect x="33" y="9" width="5" height="4" fill="#e3843b"/>
+                <!-- Focused amber eyes -->
+                <rect x="26" y="12" width="3" height="3" fill="#f0b34c"/>
+                <rect x="32" y="12" width="3" height="3" fill="#f0b34c"/>
+                <rect x="26" y="13" width="1" height="2" fill="#0b0d12"/>
+                <rect x="32" y="13" width="1" height="2" fill="#0b0d12"/>
+                <rect x="29" y="15" width="2" height="1" fill="#e8949f"/>
+                <!-- Swatting paw + floating red AD box! -->
+                <rect x="18" y="14" width="6" height="4" fill="#f4ebd9"/>
+                <rect x="6" y="7" width="10" height="8" fill="#d94e4e"/>
+                <rect x="7" y="8" width="8" height="6" fill="#f4ebd9"/>
+                <!-- tiny pixel "AD" -->
+                <rect x="8" y="9" width="2" height="4" fill="#d94e4e"/>
+                <rect x="10" y="9" width="1" height="2" fill="#d94e4e"/>
+                <rect x="12" y="9" width="2" height="4" fill="#d94e4e"/>
+                <rect x="14" y="10" width="1" height="2" fill="#d94e4e"/>
+                <!-- Swat sparks -->
+                <rect x="17" y="10" width="2" height="2" fill="#f0b34c"/>
+                <rect x="19" y="7" width="2" height="2" fill="#f0b34c"/>
+                <!-- Calico tail -->
+                <rect x="39" y="22" width="4" height="6" fill="#232b3d"/>
+                <rect x="41" y="15" width="3" height="8" fill="#e3843b"/>
+              </g>
+              <g class="bay-empty">
+                <rect x="14" y="24" width="10" height="5" fill="#2b7a4b" opacity="0.65"/>
+                <rect x="28" y="25" width="6" height="4" fill="#d94e4e" opacity="0.6"/>
+                <rect x="10" y="10" width="28" height="7" fill="#141c2b"/>
+                <rect x="13" y="12" width="22" height="3" fill="#64c780" opacity="0.35"/>
+              </g>
+            </svg>
+          </button>
+          <a class="qmatq-project-link" data-project="qberrypi" href="qberrypi.html" aria-label="Open qberrypi"><span class="longname">qberrypi</span><span class="abbrev">loquat</span></a>
+          <span class="tag">Ad blocker</span>
+        </li>
+        <li class="qmatq-bay">
+          <button class="thumb" type="button" data-select-slot="3" aria-controls="qat-cam">
+            <span>A4</span>
+            <svg class="qmatq-bay-svg" viewBox="0 0 48 34" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="0" y="0" width="48" height="34" fill="#0d121d"/>
+              <rect x="19" y="6" width="10" height="1" fill="#2a354d"/>
+              <rect x="18" y="10" width="12" height="1" fill="#2a354d"/>
+              <rect x="19" y="14" width="10" height="1" fill="#2a354d"/>
+              <rect x="0" y="30" width="48" height="4" fill="#1e273a"/>
+              <rect x="0" y="30" width="48" height="1" fill="#3a4866"/>
+              <g class="bay-occupied">
+                <!-- Snow-White Qat on left -->
+                <rect x="6" y="17" width="14" height="13" fill="#eef3fa"/>
+                <rect x="6" y="25" width="14" height="5" fill="#cad6e8"/>
+                <rect x="7" y="9" width="14" height="9" fill="#eef3fa"/>
+                <!-- Ears -->
+                <rect x="7" y="6" width="4" height="4" fill="#eef3fa"/>
+                <rect x="17" y="6" width="4" height="4" fill="#eef3fa"/>
+                <rect x="8" y="7" width="2" height="2" fill="#eb94a4"/>
+                <rect x="18" y="7" width="2" height="2" fill="#eb94a4"/>
+                <!-- Tiny snowflake on forehead -->
+                <rect x="13" y="7" width="2" height="2" fill="#84d6e8"/>
+                <!-- Ice-blue eyes -->
+                <rect x="10" y="12" width="3" height="3" fill="#6cd4f0"/>
+                <rect x="16" y="12" width="3" height="3" fill="#6cd4f0"/>
+                <rect x="12" y="13" width="1" height="2" fill="#0d1a26"/>
+                <rect x="18" y="13" width="1" height="2" fill="#0d1a26"/>
+                <rect x="13" y="15" width="2" height="1" fill="#eb94a4"/>
+                <!-- White paw poking glass dome -->
+                <rect x="20" y="19" width="5" height="4" fill="#eef3fa"/>
+                <!-- Fluffy white tail -->
+                <rect x="3" y="21" width="4" height="8" fill="#cad6e8"/>
+                <rect x="2" y="15" width="3" height="7" fill="#eef3fa"/>
+                <!-- Snow Globe with Pine Tree on right -->
+                <rect x="27" y="26" width="14" height="4" fill="#8c5938"/>
+                <rect x="29" y="27" width="10" height="2" fill="#a86d46"/>
+                <rect x="25" y="11" width="18" height="15" fill="#1a3447"/>
+                <rect x="27" y="9" width="14" height="2" fill="#84d6e8"/>
+                <rect x="25" y="11" width="1" height="15" fill="#84d6e8"/>
+                <rect x="42" y="11" width="1" height="15" fill="#84d6e8"/>
+                <!-- Pine tree + lights -->
+                <rect x="33" y="12" width="2" height="3" fill="#64c780"/>
+                <rect x="31" y="15" width="6" height="4" fill="#49a868"/>
+                <rect x="29" y="19" width="10" height="5" fill="#378a52"/>
+                <rect x="33" y="24" width="2" height="2" fill="#7a4c2e"/>
+                <rect x="32" y="16" width="1" height="1" fill="#f0b34c"/>
+                <rect x="36" y="20" width="1" height="1" fill="#ea7863"/>
+                <rect x="31" y="21" width="1" height="1" fill="#f0b34c"/>
+                <!-- Snowflakes inside globe -->
+                <rect x="28" y="13" width="1" height="1" fill="#ffffff"/>
+                <rect x="39" y="14" width="1" height="1" fill="#ffffff"/>
+                <rect x="27" y="22" width="1" height="1" fill="#ffffff"/>
+                <rect x="39" y="19" width="1" height="1" fill="#ffffff"/>
+              </g>
+              <g class="bay-empty">
+                <rect x="19" y="26" width="2" height="2" fill="#eef3fa" opacity="0.6"/>
+                <rect x="27" y="24" width="2" height="2" fill="#84d6e8" opacity="0.7"/>
+                <rect x="10" y="10" width="28" height="7" fill="#141c2b"/>
+                <rect x="13" y="12" width="22" height="3" fill="#84d6e8" opacity="0.35"/>
+              </g>
+            </svg>
+          </button>
+          <a class="qmatq-project-link" data-project="qonifer" href="qonifer.html">qonifer</a>
+          <span class="tag">Snow globe</span>
+        </li>
+        <li class="qmatq-bay">
+          <button class="thumb" type="button" data-select-slot="4" aria-controls="qat-cam">
+            <span>B1</span>
+            <svg class="qmatq-bay-svg" viewBox="0 0 48 34" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="0" y="0" width="48" height="34" fill="#0d121d"/>
+              <rect x="19" y="6" width="10" height="1" fill="#2a354d"/>
+              <rect x="18" y="10" width="12" height="1" fill="#2a354d"/>
+              <rect x="19" y="14" width="10" height="1" fill="#2a354d"/>
+              <rect x="0" y="30" width="48" height="4" fill="#1e273a"/>
+              <rect x="0" y="30" width="48" height="1" fill="#3a4866"/>
+              <g class="bay-occupied">
+                <!-- Big Test Fan on left -->
+                <rect x="3" y="8" width="11" height="22" fill="#28334a"/>
+                <rect x="5" y="10" width="7" height="18" fill="#101622"/>
+                <rect x="6" y="12" width="5" height="3" fill="#5e7094"/>
+                <rect x="6" y="17" width="5" height="4" fill="#84d6e8"/>
+                <rect x="6" y="23" width="5" height="3" fill="#5e7094"/>
+                <!-- Wind lines -->
+                <rect x="15" y="12" width="6" height="1" fill="#84d6e8"/>
+                <rect x="16" y="18" width="5" height="1" fill="#84d6e8"/>
+                <rect x="15" y="24" width="7" height="1" fill="#84d6e8"/>
+                <!-- Fluffy Silver-Grey Qat leaning into wind, fur blown right! -->
+                <rect x="23" y="17" width="15" height="13" fill="#8f9eb8"/>
+                <rect x="36" y="18" width="5" height="3" fill="#8f9eb8"/>
+                <rect x="37" y="22" width="6" height="3" fill="#a8b7d1"/>
+                <rect x="36" y="26" width="4" height="2" fill="#6d7b96"/>
+                <!-- Blown-back mane & head -->
+                <rect x="22" y="10" width="13" height="9" fill="#9aa9c4"/>
+                <rect x="34" y="11" width="5" height="3" fill="#cfd9eb"/>
+                <rect x="34" y="15" width="4" height="2" fill="#9aa9c4"/>
+                <!-- Flattened wind-swept ears -->
+                <rect x="25" y="8" width="5" height="3" fill="#7786a3"/>
+                <rect x="31" y="8" width="5" height="3" fill="#7786a3"/>
+                <!-- Squinting golden eyes facing wind -->
+                <rect x="23" y="13" width="3" height="2" fill="#f5c24f"/>
+                <rect x="28" y="13" width="3" height="2" fill="#f5c24f"/>
+                <rect x="25" y="16" width="2" height="1" fill="#e8949f"/>
+                <!-- White chest fluff -->
+                <rect x="23" y="19" width="5" height="7" fill="#dce5f2"/>
+                <!-- Horizontal wind-blown plume tail -->
+                <rect x="40" y="19" width="6" height="5" fill="#dce5f2"/>
+                <rect x="42" y="17" width="4" height="3" fill="#9aa9c4"/>
+              </g>
+              <g class="bay-empty">
+                <rect x="24" y="26" width="4" height="3" fill="#9aa9c4" opacity="0.65"/>
+                <rect x="31" y="27" width="3" height="2" fill="#dce5f2" opacity="0.6"/>
+                <rect x="10" y="10" width="28" height="7" fill="#141c2b"/>
+                <rect x="13" y="12" width="22" height="3" fill="#84d6e8" opacity="0.35"/>
+              </g>
+            </svg>
+          </button>
+          <a class="qmatq-project-link" data-project="omarchy-fans" href="omarchy-fans.html" aria-label="Open omarchy-fans"><span class="longname">omarchy-fans</span><span class="abbrev">fans</span></a>
+          <span class="tag">Fan curves</span>
+        </li>
+        <li class="qmatq-bay">
+          <button class="thumb" type="button" data-select-slot="5" aria-controls="qat-cam">
+            <span>B2</span>
+            <svg class="qmatq-bay-svg" viewBox="0 0 48 34" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="0" y="0" width="48" height="34" fill="#0d121d"/>
+              <rect x="19" y="6" width="10" height="1" fill="#2a354d"/>
+              <rect x="18" y="10" width="12" height="1" fill="#2a354d"/>
+              <rect x="0" y="30" width="48" height="4" fill="#1e273a"/>
+              <rect x="0" y="30" width="48" height="1" fill="#3a4866"/>
+              <g class="bay-occupied">
+                <!-- Warm heat waves -->
+                <rect x="8" y="8" width="2" height="4" fill="#e87a48"/>
+                <rect x="38" y="7" width="2" height="5" fill="#f0b34c"/>
+                <rect x="42" y="11" width="2" height="4" fill="#e87a48"/>
+                <!-- Intel Arc 149.9W Card as heated bed -->
+                <rect x="4" y="23" width="40" height="7" fill="#222b3e"/>
+                <rect x="5" y="22" width="38" height="2" fill="#e87a48"/>
+                <rect x="9" y="25" width="7" height="4" fill="#3d4b69"/>
+                <rect x="11" y="26" width="3" height="2" fill="#84d6e8"/>
+                <rect x="32" y="25" width="7" height="4" fill="#3d4b69"/>
+                <rect x="34" y="26" width="3" height="2" fill="#84d6e8"/>
+                <rect x="20" y="26" width="8" height="2" fill="#f0b34c"/>
+                <!-- Void Qat full contented loaf on GPU -->
+                <rect x="10" y="14" width="28" height="9" fill="#141822"/>
+                <rect x="12" y="13" width="24" height="2" fill="#262f42"/>
+                <!-- Head & pointy ears -->
+                <rect x="14" y="8" width="14" height="8" fill="#141822"/>
+                <rect x="14" y="5" width="4" height="4" fill="#141822"/>
+                <rect x="24" y="5" width="4" height="4" fill="#141822"/>
+                <rect x="15" y="6" width="2" height="2" fill="#3a4359"/>
+                <rect x="25" y="6" width="2" height="2" fill="#3a4359"/>
+                <!-- Huge glowing amber void eyes -->
+                <rect x="16" y="10" width="4" height="4" fill="#f5c24f"/>
+                <rect x="22" y="10" width="4" height="4" fill="#f5c24f"/>
+                <rect x="18" y="10" width="1" height="4" fill="#090b10"/>
+                <rect x="24" y="10" width="1" height="4" fill="#090b10"/>
+                <rect x="17" y="11" width="1" height="1" fill="#fff7e3"/>
+                <rect x="23" y="11" width="1" height="1" fill="#fff7e3"/>
+                <!-- Tucked void tail -->
+                <rect x="37" y="16" width="4" height="6" fill="#141822"/>
+                <rect x="39" y="12" width="3" height="5" fill="#262f42"/>
+              </g>
+              <g class="bay-empty">
+                <rect x="11" y="26" width="26" height="3" fill="#e87a48" opacity="0.4"/>
+                <rect x="10" y="10" width="28" height="7" fill="#141c2b"/>
+                <rect x="13" y="12" width="22" height="3" fill="#e87a48" opacity="0.45"/>
+              </g>
+            </svg>
+          </button>
+          <a class="qmatq-project-link" data-project="qarc" href="qarc.html">qarc</a>
+          <span class="tag">GPU tuning</span>
+        </li>
+        <li class="qmatq-bay">
+          <button class="thumb" type="button" data-select-slot="6" aria-controls="qat-cam">
+            <span>B3</span>
+            <svg class="qmatq-bay-svg" viewBox="0 0 48 34" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="0" y="0" width="48" height="34" fill="#0d121d"/>
+              <rect x="19" y="6" width="10" height="1" fill="#2a354d"/>
+              <rect x="18" y="10" width="12" height="1" fill="#2a354d"/>
+              <rect x="19" y="14" width="10" height="1" fill="#2a354d"/>
+              <rect x="0" y="30" width="48" height="4" fill="#1e273a"/>
+              <rect x="0" y="30" width="48" height="1" fill="#3a4866"/>
+              <g class="bay-occupied">
+                <!-- Siamese Qat on left -->
+                <rect x="6" y="17" width="14" height="13" fill="#ebd8bc"/>
+                <rect x="7" y="10" width="14" height="9" fill="#ebd8bc"/>
+                <!-- Chocolate ears, mask & paws -->
+                <rect x="7" y="6" width="4" height="5" fill="#3a2d28"/>
+                <rect x="17" y="6" width="4" height="5" fill="#3a2d28"/>
+                <rect x="10" y="12" width="9" height="6" fill="#3a2d28"/>
+                <!-- Amber tuning goggles on forehead! -->
+                <rect x="8" y="9" width="12" height="3" fill="#5e6d8a"/>
+                <rect x="9" y="9" width="4" height="3" fill="#f0b34c"/>
+                <rect x="15" y="9" width="4" height="3" fill="#f0b34c"/>
+                <!-- Vivid blue Siamese eyes -->
+                <rect x="11" y="13" width="3" height="2" fill="#78d6f5"/>
+                <rect x="16" y="13" width="3" height="2" fill="#78d6f5"/>
+                <!-- Dark paw nudging redline gauge -->
+                <rect x="20" y="19" width="7" height="4" fill="#3a2d28"/>
+                <!-- Chocolate tail -->
+                <rect x="3" y="21" width="4" height="8" fill="#3a2d28"/>
+                <rect x="2" y="14" width="3" height="8" fill="#3a2d28"/>
+                <!-- Overclocking Boost Gauge on right -->
+                <rect x="27" y="11" width="17" height="19" fill="#232c40"/>
+                <rect x="29" y="13" width="13" height="14" fill="#0d121c"/>
+                <!-- Gauge arc -->
+                <rect x="30" y="19" width="2" height="4" fill="#64c780"/>
+                <rect x="32" y="15" width="5" height="2" fill="#f0b34c"/>
+                <rect x="37" y="16" width="4" height="6" fill="#ea7863"/>
+                <!-- Needle pegged in redline! -->
+                <rect x="34" y="22" width="3" height="3" fill="#f4ebd9"/>
+                <rect x="36" y="20" width="3" height="2" fill="#f4ebd9"/>
+                <rect x="38" y="18" width="3" height="2" fill="#f4ebd9"/>
+              </g>
+              <g class="bay-empty">
+                <rect x="16" y="25" width="10" height="4" fill="#5e6d8a" opacity="0.7"/>
+                <rect x="17" y="26" width="3" height="2" fill="#f0b34c" opacity="0.7"/>
+                <rect x="22" y="26" width="3" height="2" fill="#f0b34c" opacity="0.7"/>
+                <rect x="10" y="10" width="28" height="7" fill="#141c2b"/>
+                <rect x="13" y="12" width="22" height="3" fill="#ea7863" opacity="0.4"/>
+              </g>
+            </svg>
+          </button>
+          <a class="qmatq-project-link" data-project="omarchy-oc" href="omarchy-oc.html" aria-label="Open omarchy-oc"><span class="longname">omarchy-oc</span><span class="abbrev">oc</span></a>
+          <span class="tag">CPU tuning</span>
+        </li>
+        <li class="qmatq-bay">
+          <button class="thumb" type="button" data-select-slot="7" aria-controls="qat-cam">
+            <span>B4</span>
+            <svg class="qmatq-bay-svg" viewBox="0 0 48 34" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="0" y="0" width="48" height="34" fill="#0d121d"/>
+              <rect x="19" y="6" width="10" height="1" fill="#2a354d"/>
+              <rect x="18" y="10" width="12" height="1" fill="#2a354d"/>
+              <rect x="0" y="30" width="48" height="4" fill="#1e273a"/>
+              <rect x="0" y="30" width="48" height="1" fill="#3a4866"/>
+              <g class="bay-occupied">
+                <!-- Open laptop lid on left with sleep moon -->
+                <rect x="4" y="10" width="12" height="16" fill="#2c364d"/>
+                <rect x="6" y="12" width="8" height="12" fill="#111726"/>
+                <rect x="9" y="14" width="3" height="1" fill="#f0b34c"/>
+                <rect x="8" y="15" width="2" height="3" fill="#f0b34c"/>
+                <rect x="9" y="18" width="3" height="1" fill="#f0b34c"/>
+                <!-- Glowing backlit keyboard base -->
+                <rect x="5" y="25" width="39" height="5" fill="#252e42"/>
+                <rect x="8" y="26" width="4" height="2" fill="#84d6e8"/>
+                <rect x="14" y="26" width="4" height="2" fill="#84d6e8"/>
+                <rect x="20" y="26" width="4" height="2" fill="#f0b34c"/>
+                <rect x="26" y="26" width="4" height="2" fill="#f0b34c"/>
+                <rect x="32" y="26" width="4" height="2" fill="#84d6e8"/>
+                <rect x="38" y="26" width="4" height="2" fill="#84d6e8"/>
+                <!-- Tortoiseshell Qat curled cozily across keyboard -->
+                <rect x="15" y="17" width="24" height="9" fill="#2e2420"/>
+                <rect x="18" y="18" width="5" height="4" fill="#e39a3b"/>
+                <rect x="28" y="18" width="6" height="5" fill="#c45d3a"/>
+                <rect x="33" y="21" width="5" height="4" fill="#e39a3b"/>
+                <!-- Head nestled on left -->
+                <rect x="15" y="12" width="13" height="8" fill="#2e2420"/>
+                <rect x="15" y="9" width="4" height="4" fill="#2e2420"/>
+                <rect x="24" y="9" width="4" height="4" fill="#e39a3b"/>
+                <rect x="21" y="13" width="5" height="4" fill="#e39a3b"/>
+                <!-- Sleepy happy green eyes -->
+                <rect x="17" y="15" width="3" height="2" fill="#64c780"/>
+                <rect x="23" y="15" width="3" height="2" fill="#64c780"/>
+                <rect x="20" y="17" width="2" height="1" fill="#e8949f"/>
+                <!-- Curled tortie tail over right edge -->
+                <rect x="38" y="19" width="5" height="5" fill="#2e2420"/>
+                <rect x="40" y="16" width="3" height="4" fill="#e39a3b"/>
+              </g>
+              <g class="bay-empty">
+                <rect x="10" y="26" width="28" height="3" fill="#252e42"/>
+                <rect x="14" y="27" width="4" height="1" fill="#84d6e8"/>
+                <rect x="22" y="27" width="4" height="1" fill="#f0b34c"/>
+                <rect x="30" y="27" width="4" height="1" fill="#84d6e8"/>
+                <rect x="10" y="10" width="28" height="7" fill="#141c2b"/>
+                <rect x="13" y="12" width="22" height="3" fill="#f0b34c" opacity="0.35"/>
+              </g>
+            </svg>
+          </button>
+          <a class="qmatq-project-link" data-project="omarchy-power-plugin" href="omarchy-power-plugin.html" aria-label="Open omarchy-power-plugin"><span class="longname">omarchy-power-plugin</span><span class="abbrev">power</span></a>
+          <span class="tag">Lid controls</span>
+        </li>
+      </ul>
+    </section>
+    <section id="qat-cam">
+      <h2>02 / Qat cam</h2>
+      <button class="camera" type="button"></button>
+      <div class="description" aria-live="polite"></div>
+      <a class="qmatq-led-open" href="torquil.html" data-project="torquil">▶ Run torquil</a>
+      <div class="pair">
+        <button type="button" class="qmatq-btn-vend">Vend qat</button>
+        <button type="button" class="qmatq-btn-psps">PSPSPS</button>
       </div>
+    </section>
+    <section class="sysop">
+      <h2>03 / Sysop</h2>
+      <button type="button" class="manager-call" aria-controls="service" aria-haspopup="dialog">
+        <span>Get the manager</span>
+      </button>
+      <button
+        type="button"
+        class="qmatq-chute-btn"
+        aria-label="Inspect or pet the qats in the pickup chute"
+      >
+        <svg class="qmatq-chute-svg" viewBox="0 0 480 140" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true">
+          <!-- Steel chute recess -->
+          <rect x="0" y="0" width="480" height="140" fill="#070a10"/>
+          <rect x="8" y="6" width="464" height="128" fill="#0c101a"/>
+          <!-- Side rivets -->
+          <rect x="14" y="14" width="4" height="4" fill="#263047"/>
+          <rect x="462" y="14" width="4" height="4" fill="#263047"/>
+          <rect x="14" y="114" width="4" height="4" fill="#263047"/>
+          <rect x="462" y="114" width="4" height="4" fill="#263047"/>
+          <!-- Chute tray floor -->
+          <rect x="8" y="118" width="464" height="16" fill="#182032"/>
+          <rect x="8" y="118" width="464" height="2" fill="#2e3b57"/>
 
-      <!-- Right column: Control fascia -->
-      <div class="qmatq-fascia">
-        <div class="qmatq-led">
-          <div class="qmatq-led-head">
-            <span class="qmatq-led-code">READY · A1</span>
-            <span class="qmatq-led-count">0/8</span>
-          </div>
-          <p class="qmatq-led-msg" aria-live="polite" aria-atomic="true">
-            8 qats moved into the shelves. Pick a project to play, or hit VEND to drop a qat.
-          </p>
-          <div class="qmatq-led-foot">
-            <a class="qmatq-led-open" data-project="torquil" href="torquil.html">torquil →</a>
-          </div>
-        </div>
+          <!-- CLOSED FLAP (0 qats vended) -->
+          <g class="chute-closed-flap">
+            <rect x="26" y="14" width="428" height="98" fill="#1d2536"/>
+            <rect x="26" y="14" width="428" height="4" fill="#2f3b57"/>
+            <rect x="26" y="108" width="428" height="4" fill="#111622"/>
+            <rect x="36" y="28" width="408" height="2" fill="#263045"/>
+            <rect x="36" y="96" width="408" height="2" fill="#263045"/>
+            <!-- Yellow hazard plaque -->
+            <rect x="46" y="44" width="76" height="34" fill="#d99d3b"/>
+            <rect x="50" y="48" width="68" height="5" fill="#17140d"/>
+            <rect x="54" y="58" width="24" height="4" fill="#17140d"/>
+            <rect x="84" y="58" width="28" height="4" fill="#17140d"/>
+            <rect x="54" y="67" width="50" height="4" fill="#17140d"/>
+            <!-- Stamped pixel PUSH lettering -->
+            <rect x="186" y="48" width="5" height="26" fill="#637396"/>
+            <rect x="191" y="48" width="13" height="5" fill="#637396"/>
+            <rect x="201" y="53" width="5" height="8" fill="#637396"/>
+            <rect x="191" y="61" width="13" height="5" fill="#637396"/>
+            <rect x="218" y="48" width="5" height="24" fill="#637396"/>
+            <rect x="234" y="48" width="5" height="24" fill="#637396"/>
+            <rect x="223" y="69" width="11" height="5" fill="#637396"/>
+            <rect x="252" y="48" width="16" height="5" fill="#637396"/>
+            <rect x="250" y="53" width="5" height="6" fill="#637396"/>
+            <rect x="252" y="59" width="14" height="5" fill="#637396"/>
+            <rect x="263" y="64" width="5" height="6" fill="#637396"/>
+            <rect x="250" y="69" width="16" height="5" fill="#637396"/>
+            <rect x="280" y="48" width="5" height="26" fill="#637396"/>
+            <rect x="296" y="48" width="5" height="26" fill="#637396"/>
+            <rect x="285" y="59" width="11" height="5" fill="#637396"/>
+            <!-- Two suspicious tail tips peeking under flap -->
+            <rect x="372" y="112" width="20" height="8" fill="#181f2d"/>
+            <rect x="392" y="110" width="14" height="10" fill="#f4ebd9"/>
+            <rect x="408" y="114" width="18" height="7" fill="#e3843b"/>
+            <rect x="414" y="114" width="4" height="7" fill="#a84e1c"/>
+          </g>
 
-        <div class="qmatq-keypad" role="group" aria-label="Select shelf bay">
-          <button type="button" class="qmatq-key" data-select-slot="0" aria-pressed="true">A1</button>
-          <button type="button" class="qmatq-key" data-select-slot="1" aria-pressed="false">A2</button>
-          <button type="button" class="qmatq-key" data-select-slot="2" aria-pressed="false">A3</button>
-          <button type="button" class="qmatq-key" data-select-slot="3" aria-pressed="false">A4</button>
-          <button type="button" class="qmatq-key" data-select-slot="4" aria-pressed="false">B1</button>
-          <button type="button" class="qmatq-key" data-select-slot="5" aria-pressed="false">B2</button>
-          <button type="button" class="qmatq-key" data-select-slot="6" aria-pressed="false">B3</button>
-          <button type="button" class="qmatq-key" data-select-slot="7" aria-pressed="false">B4</button>
-        </div>
+          <!-- OPEN CHUTE INTERIOR (>= 1 qat vended) -->
+          <g class="chute-open-bay">
+            <!-- Flipped-up metal flap -->
+            <rect x="26" y="6" width="428" height="10" fill="#232c40"/>
+            <rect x="26" y="14" width="428" height="2" fill="#3b4969"/>
+            <!-- Recessed inner parcel shelf so upper-tier qats have a perch -->
+            <rect x="48" y="74" width="308" height="8" fill="#161d2e"/>
+            <rect x="48" y="74" width="308" height="2" fill="#2b3752"/>
+            <!-- Center warm 53C deck -->
+            <rect x="180" y="114" width="116" height="6" fill="#2a3347"/>
+            <rect x="186" y="112" width="104" height="3" fill="#e87a48"/>
 
-        <div class="qmatq-actions">
-          <button type="button" class="qmatq-btn-vend">VEND</button>
-          <button type="button" class="qmatq-btn-psps">PSPSPS</button>
-        </div>
+            <!-- UPPER TIER QATS (4: omarchy-fans, 7: power-plugin, 6: omarchy-oc) -->
 
-        <div class="qmatq-sub-actions">
-          <button type="button" class="qmatq-btn-sub" data-coffee-vend>C0 · COFFEE</button>
-          <button type="button" class="qmatq-btn-sub" data-restock>RESTOCK</button>
-        </div>
+            <!-- Qat 4: Fluffy Grey Persian (omarchy-fans) upper-left perch -->
+            <g class="chute-qat" data-chute-qat="4" data-here="0">
+              <rect x="54" y="46" width="54" height="28" fill="#8f9eb8"/>
+              <rect x="48" y="50" width="10" height="16" fill="#a8b7d1"/>
+              <rect x="104" y="50" width="14" height="12" fill="#dce5f2"/>
+              <rect x="62" y="32" width="34" height="22" fill="#9aa9c4"/>
+              <rect x="64" y="26" width="10" height="8" fill="#7786a3"/>
+              <rect x="84" y="26" width="10" height="8" fill="#7786a3"/>
+              <rect x="68" y="48" width="22" height="18" fill="#dce5f2"/>
+              <g class="q-eyes-open">
+                <rect x="68" y="38" width="7" height="5" fill="#f5c24f"/>
+                <rect x="83" y="38" width="7" height="5" fill="#f5c24f"/>
+                <rect x="71" y="38" width="2" height="5" fill="#0b0d12"/>
+                <rect x="86" y="38" width="2" height="5" fill="#0b0d12"/>
+              </g>
+              <g class="q-eyes-purr">
+                <rect x="68" y="40" width="7" height="2" fill="#f5c24f"/>
+                <rect x="83" y="40" width="7" height="2" fill="#f5c24f"/>
+              </g>
+              <rect x="77" y="44" width="4" height="2" fill="#e8949f"/>
+            </g>
 
-        <button type="button" class="manager-call" aria-haspopup="dialog" aria-controls="service">Get the manager</button>
+            <!-- Qat 7: Tortie Qat (omarchy-power-plugin) upper-center on mini glowing laptop -->
+            <g class="chute-qat" data-chute-qat="7" data-here="0">
+              <rect x="148" y="68" width="68" height="7" fill="#252e42"/>
+              <rect x="154" y="70" width="8" height="2" fill="#84d6e8"/>
+              <rect x="168" y="70" width="8" height="2" fill="#f0b34c"/>
+              <rect x="182" y="70" width="8" height="2" fill="#84d6e8"/>
+              <rect x="196" y="70" width="8" height="2" fill="#f0b34c"/>
+              <rect x="154" y="46" width="54" height="22" fill="#2e2420"/>
+              <rect x="160" y="48" width="14" height="10" fill="#e39a3b"/>
+              <rect x="186" y="50" width="16" height="12" fill="#c45d3a"/>
+              <rect x="158" y="32" width="32" height="20" fill="#2e2420"/>
+              <rect x="158" y="25" width="9" height="8" fill="#2e2420"/>
+              <rect x="181" y="25" width="9" height="8" fill="#e39a3b"/>
+              <rect x="172" y="34" width="12" height="8" fill="#e39a3b"/>
+              <g class="q-eyes-open">
+                <rect x="163" y="38" width="6" height="5" fill="#64c780"/>
+                <rect x="178" y="38" width="6" height="5" fill="#64c780"/>
+                <rect x="165" y="38" width="2" height="5" fill="#0b0d12"/>
+                <rect x="180" y="38" width="2" height="5" fill="#0b0d12"/>
+              </g>
+              <g class="q-eyes-purr">
+                <rect x="163" y="40" width="6" height="2" fill="#64c780"/>
+                <rect x="178" y="40" width="6" height="2" fill="#64c780"/>
+              </g>
+              <rect x="172" y="44" width="4" height="2" fill="#e8949f"/>
+            </g>
+
+            <!-- Qat 6: Seal-Point Siamese (omarchy-oc) upper-right with amber goggles -->
+            <g class="chute-qat" data-chute-qat="6" data-here="0">
+              <rect x="262" y="46" width="52" height="28" fill="#ebd8bc"/>
+              <rect x="312" y="42" width="8" height="24" fill="#3a2d28"/>
+              <rect x="270" y="30" width="34" height="22" fill="#ebd8bc"/>
+              <rect x="270" y="23" width="9" height="9" fill="#3a2d28"/>
+              <rect x="295" y="23" width="9" height="9" fill="#3a2d28"/>
+              <rect x="276" y="36" width="22" height="14" fill="#3a2d28"/>
+              <!-- Goggles -->
+              <rect x="272" y="30" width="30" height="5" fill="#5e6d8a"/>
+              <rect x="275" y="30" width="9" height="5" fill="#f0b34c"/>
+              <rect x="290" y="30" width="9" height="5" fill="#f0b34c"/>
+              <g class="q-eyes-open">
+                <rect x="278" y="39" width="6" height="4" fill="#78d6f5"/>
+                <rect x="290" y="39" width="6" height="4" fill="#78d6f5"/>
+              </g>
+              <g class="q-eyes-purr">
+                <rect x="278" y="41" width="6" height="2" fill="#78d6f5"/>
+                <rect x="290" y="41" width="6" height="2" fill="#78d6f5"/>
+              </g>
+              <rect x="264" y="68" width="12" height="8" fill="#3a2d28"/>
+              <rect x="294" y="68" width="12" height="8" fill="#3a2d28"/>
+            </g>
+
+            <!-- FRONT FLOOR QATS (0: torquil, 1: squelch, 5: qarc, 2: qberrypi, 3: qonifer) -->
+
+            <!-- Qat 0: Tuxedo (torquil) far-left with mini TV -->
+            <g class="chute-qat" data-chute-qat="0" data-here="0">
+              <!-- Mini TV -->
+              <rect x="18" y="96" width="22" height="20" fill="#2b354b"/>
+              <rect x="21" y="99" width="16" height="11" fill="#f0b34c"/>
+              <rect x="26" y="103" width="6" height="3" fill="#14100a"/>
+              <!-- Tuxedo body & head -->
+              <rect x="42" y="88" width="44" height="30" fill="#1a2130"/>
+              <rect x="46" y="70" width="34" height="22" fill="#1a2130"/>
+              <rect x="46" y="62" width="9" height="9" fill="#1a2130"/>
+              <rect x="71" y="62" width="9" height="9" fill="#1a2130"/>
+              <rect x="49" y="65" width="4" height="4" fill="#e8949f"/>
+              <rect x="73" y="65" width="4" height="4" fill="#e8949f"/>
+              <rect x="54" y="86" width="18" height="30" fill="#f4ebd9"/>
+              <rect x="56" y="81" width="14" height="7" fill="#f4ebd9"/>
+              <rect x="61" y="80" width="4" height="3" fill="#e8949f"/>
+              <g class="q-eyes-open">
+                <rect x="51" y="75" width="7" height="5" fill="#f5c24f"/>
+                <rect x="68" y="75" width="7" height="5" fill="#f5c24f"/>
+                <rect x="54" y="75" width="2" height="5" fill="#0b0d12"/>
+                <rect x="71" y="75" width="2" height="5" fill="#0b0d12"/>
+              </g>
+              <g class="q-eyes-purr">
+                <rect x="51" y="77" width="7" height="2" fill="#f5c24f"/>
+                <rect x="68" y="77" width="7" height="2" fill="#f5c24f"/>
+              </g>
+              <!-- Dangling white paws -->
+              <rect x="44" y="114" width="12" height="8" fill="#f4ebd9"/>
+              <rect x="70" y="114" width="12" height="8" fill="#f4ebd9"/>
+            </g>
+
+            <!-- Qat 1: Ginger Tabby (squelch) left-center with conductor cap + tiny train -->
+            <g class="chute-qat" data-chute-qat="1" data-here="0">
+              <rect x="108" y="88" width="50" height="30" fill="#e3843b"/>
+              <rect x="116" y="92" width="5" height="18" fill="#a84e1c"/>
+              <rect x="130" y="92" width="5" height="18" fill="#a84e1c"/>
+              <rect x="144" y="92" width="5" height="18" fill="#a84e1c"/>
+              <rect x="114" y="70" width="34" height="22" fill="#e3843b"/>
+              <rect x="114" y="63" width="9" height="8" fill="#e3843b"/>
+              <rect x="139" y="63" width="9" height="8" fill="#e3843b"/>
+              <!-- Conductor cap -->
+              <rect x="120" y="58" width="22" height="7" fill="#2c5380"/>
+              <rect x="128" y="60" width="6" height="3" fill="#f0b34c"/>
+              <rect x="124" y="83" width="14" height="7" fill="#f7dec0"/>
+              <rect x="129" y="82" width="4" height="2" fill="#ea7863"/>
+              <g class="q-eyes-open">
+                <rect x="119" y="75" width="7" height="5" fill="#64c780"/>
+                <rect x="136" y="75" width="7" height="5" fill="#64c780"/>
+                <rect x="122" y="75" width="2" height="5" fill="#0b0d12"/>
+                <rect x="139" y="75" width="2" height="5" fill="#0b0d12"/>
+              </g>
+              <g class="q-eyes-purr">
+                <rect x="119" y="77" width="7" height="2" fill="#64c780"/>
+                <rect x="136" y="77" width="7" height="2" fill="#64c780"/>
+              </g>
+              <!-- Mini train parked at paws -->
+              <rect x="116" y="110" width="28" height="10" fill="#d45547"/>
+              <rect x="116" y="114" width="28" height="3" fill="#f4ebd9"/>
+              <rect x="120" y="112" width="5" height="3" fill="#84d6e8"/>
+              <rect x="129" y="112" width="5" height="3" fill="#84d6e8"/>
+            </g>
+
+            <!-- Qat 5: Black Void (qarc) center hero loaf on 149.9W Arc GPU! -->
+            <g class="chute-qat" data-chute-qat="5" data-here="0">
+              <rect x="184" y="108" width="108" height="12" fill="#222b3e"/>
+              <rect x="188" y="105" width="100" height="4" fill="#e87a48"/>
+              <rect x="196" y="112" width="14" height="5" fill="#84d6e8"/>
+              <rect x="266" y="112" width="14" height="5" fill="#84d6e8"/>
+              <!-- Big round void loaf -->
+              <rect x="196" y="84" width="84" height="24" fill="#141822"/>
+              <rect x="202" y="79" width="72" height="8" fill="#222a3b"/>
+              <rect x="212" y="66" width="44" height="26" fill="#141822"/>
+              <rect x="212" y="57" width="11" height="10" fill="#141822"/>
+              <rect x="245" y="57" width="11" height="10" fill="#141822"/>
+              <rect x="215" y="60" width="5" height="5" fill="#3a4359"/>
+              <rect x="248" y="60" width="5" height="5" fill="#3a4359"/>
+              <g class="q-eyes-open">
+                <rect x="219" y="74" width="10" height="8" fill="#f5c24f"/>
+                <rect x="239" y="74" width="10" height="8" fill="#f5c24f"/>
+                <rect x="223" y="74" width="3" height="8" fill="#090b10"/>
+                <rect x="243" y="74" width="3" height="8" fill="#090b10"/>
+                <rect x="221" y="76" width="2" height="2" fill="#fff7e3"/>
+                <rect x="241" y="76" width="2" height="2" fill="#fff7e3"/>
+              </g>
+              <g class="q-eyes-purr">
+                <rect x="219" y="78" width="10" height="3" fill="#f5c24f"/>
+                <rect x="239" y="78" width="10" height="3" fill="#f5c24f"/>
+              </g>
+              <rect x="232" y="83" width="4" height="2" fill="#e8949f"/>
+              <!-- Curled void tail -->
+              <rect x="278" y="92" width="10" height="14" fill="#141822"/>
+              <rect x="282" y="82" width="8" height="12" fill="#222a3b"/>
+            </g>
+
+            <!-- Qat 2: Calico (qberrypi) right-center guarding green Pi + squashed AD -->
+            <g class="chute-qat" data-chute-qat="2" data-here="0">
+              <rect x="302" y="88" width="48" height="30" fill="#f4ebd9"/>
+              <rect x="302" y="92" width="16" height="16" fill="#232b3d"/>
+              <rect x="330" y="90" width="20" height="14" fill="#e3843b"/>
+              <rect x="308" y="70" width="34" height="22" fill="#f4ebd9"/>
+              <rect x="308" y="63" width="9" height="8" fill="#232b3d"/>
+              <rect x="333" y="63" width="9" height="8" fill="#e3843b"/>
+              <rect x="308" y="70" width="14" height="10" fill="#232b3d"/>
+              <g class="q-eyes-open">
+                <rect x="313" y="75" width="7" height="5" fill="#f0b34c"/>
+                <rect x="330" y="75" width="7" height="5" fill="#f0b34c"/>
+                <rect x="316" y="75" width="2" height="5" fill="#0b0d12"/>
+                <rect x="333" y="75" width="2" height="5" fill="#0b0d12"/>
+              </g>
+              <g class="q-eyes-purr">
+                <rect x="313" y="77" width="7" height="2" fill="#f0b34c"/>
+                <rect x="330" y="77" width="7" height="2" fill="#f0b34c"/>
+              </g>
+              <rect x="323" y="82" width="4" height="2" fill="#e8949f"/>
+              <!-- Mini Pi board & pinned AD box -->
+              <rect x="306" y="112" width="22" height="8" fill="#2b7a4b"/>
+              <rect x="310" y="114" width="10" height="2" fill="#f0b34c"/>
+              <rect x="332" y="112" width="14" height="8" fill="#d94e4e"/>
+              <rect x="334" y="114" width="10" height="4" fill="#f4ebd9"/>
+            </g>
+
+            <!-- Qat 3: Snow-White (qonifer) far-right with snow globe -->
+            <g class="chute-qat" data-chute-qat="3" data-here="0">
+              <rect x="366" y="88" width="46" height="30" fill="#eef3fa"/>
+              <rect x="366" y="106" width="46" height="12" fill="#cad6e8"/>
+              <rect x="372" y="70" width="34" height="22" fill="#eef3fa"/>
+              <rect x="372" y="62" width="9" height="9" fill="#eef3fa"/>
+              <rect x="397" y="62" width="9" height="9" fill="#eef3fa"/>
+              <rect x="375" y="65" width="4" height="4" fill="#eb94a4"/>
+              <rect x="399" y="65" width="4" height="4" fill="#eb94a4"/>
+              <g class="q-eyes-open">
+                <rect x="377" y="75" width="7" height="5" fill="#6cd4f0"/>
+                <rect x="394" y="75" width="7" height="5" fill="#6cd4f0"/>
+                <rect x="380" y="75" width="2" height="5" fill="#0d1a26"/>
+                <rect x="397" y="75" width="2" height="5" fill="#0d1a26"/>
+              </g>
+              <g class="q-eyes-purr">
+                <rect x="377" y="77" width="7" height="2" fill="#6cd4f0"/>
+                <rect x="394" y="77" width="7" height="2" fill="#6cd4f0"/>
+              </g>
+              <rect x="387" y="82" width="4" height="2" fill="#eb94a4"/>
+              <!-- Mini snow globe at side -->
+              <rect x="414" y="114" width="16" height="6" fill="#8c5938"/>
+              <rect x="413" y="96" width="18" height="18" fill="#1a3447"/>
+              <rect x="415" y="94" width="14" height="2" fill="#84d6e8"/>
+              <rect x="421" y="99" width="2" height="4" fill="#64c780"/>
+              <rect x="418" y="103" width="8" height="7" fill="#378a52"/>
+            </g>
+
+            <!-- Steaming coffee cup pushed to right rim -->
+            <g class="chute-coffee-cup">
+              <rect x="436" y="84" width="26" height="34" fill="#f4ebd9"/>
+              <rect x="433" y="79" width="32" height="6" fill="#d4dde8"/>
+              <rect x="436" y="94" width="26" height="13" fill="#d99442"/>
+              <rect x="444" y="99" width="10" height="4" fill="#17140d"/>
+              <rect x="443" y="68" width="3" height="7" fill="#9daac4"/>
+              <rect x="450" y="64" width="3" height="9" fill="#9daac4"/>
+              <rect x="456" y="69" width="3" height="6" fill="#9daac4"/>
+            </g>
+
+            <!-- 8/8 FULL PILEUP pixel plaque -->
+            <g class="chute-full-plate">
+              <rect x="348" y="22" width="106" height="22" fill="#f0b34c"/>
+              <rect x="350" y="24" width="102" height="18" fill="#14100a"/>
+              <!-- Pixel "8/8 QATS" -->
+              <rect x="358" y="28" width="8" height="10" fill="#f0b34c"/>
+              <rect x="360" y="30" width="4" height="2" fill="#14100a"/>
+              <rect x="360" y="34" width="4" height="2" fill="#14100a"/>
+              <rect x="370" y="34" width="3" height="4" fill="#f0b34c"/>
+              <rect x="372" y="30" width="3" height="4" fill="#f0b34c"/>
+              <rect x="374" y="28" width="3" height="3" fill="#f0b34c"/>
+              <rect x="380" y="28" width="8" height="10" fill="#f0b34c"/>
+              <rect x="382" y="30" width="4" height="2" fill="#14100a"/>
+              <rect x="382" y="34" width="4" height="2" fill="#14100a"/>
+              <!-- Q -->
+              <rect x="396" y="28" width="9" height="10" fill="#84d6e8"/>
+              <rect x="398" y="30" width="5" height="6" fill="#14100a"/>
+              <rect x="403" y="36" width="3" height="3" fill="#84d6e8"/>
+              <!-- A -->
+              <rect x="410" y="28" width="8" height="10" fill="#84d6e8"/>
+              <rect x="412" y="30" width="4" height="3" fill="#14100a"/>
+              <rect x="412" y="35" width="4" height="3" fill="#14100a"/>
+              <!-- T -->
+              <rect x="421" y="28" width="9" height="2" fill="#84d6e8"/>
+              <rect x="424" y="30" width="3" height="8" fill="#84d6e8"/>
+              <!-- S -->
+              <rect x="434" y="28" width="8" height="2" fill="#84d6e8"/>
+              <rect x="434" y="30" width="3" height="3" fill="#84d6e8"/>
+              <rect x="434" y="32" width="8" height="2" fill="#84d6e8"/>
+              <rect x="439" y="34" width="3" height="2" fill="#84d6e8"/>
+              <rect x="434" y="36" width="8" height="2" fill="#84d6e8"/>
+            </g>
+
+            <!-- Purr badge on pet / pspsps -->
+            <g class="chute-mrrp">
+              <rect x="18" y="22" width="58" height="20" fill="#f0b34c"/>
+              <rect x="20" y="24" width="54" height="16" fill="#14100a"/>
+              <rect x="26" y="28" width="2" height="8" fill="#f0b34c"/>
+              <rect x="28" y="28" width="2" height="2" fill="#f0b34c"/>
+              <rect x="30" y="30" width="2" height="6" fill="#f0b34c"/>
+              <rect x="32" y="28" width="2" height="2" fill="#f0b34c"/>
+              <rect x="34" y="28" width="2" height="8" fill="#f0b34c"/>
+              <rect x="39" y="28" width="2" height="8" fill="#f0b34c"/>
+              <rect x="41" y="28" width="4" height="2" fill="#f0b34c"/>
+              <rect x="47" y="28" width="2" height="8" fill="#f0b34c"/>
+              <rect x="49" y="28" width="4" height="2" fill="#f0b34c"/>
+              <rect x="56" y="28" width="2" height="10" fill="#f0b34c"/>
+              <rect x="58" y="28" width="4" height="2" fill="#f0b34c"/>
+              <rect x="62" y="28" width="2" height="6" fill="#f0b34c"/>
+              <rect x="58" y="32" width="4" height="2" fill="#f0b34c"/>
+            </g>
+          </g>
+        </svg>
+      </button>
+      <div class="stock"><span><span class="qmatq-led-count">0/8</span> qats</span>
+        <button type="button" data-coffee-vend>C0 · Coffee</button>
+        <button type="button" data-restock>Restock</button>
       </div>
-    </div>
+    </section>
   </div>
+  <section class="shell" aria-label="Qat shell">
+    <div class="strip"><h2>QAT SHELL</h2><span class="qmatq-led-code">READY · A1</span></div>
+    <div class="console">
+      <div class="qmatq-led-msg" role="status" aria-atomic="true">Pick a file to play. Type help for commands.</div>
+      <form autocomplete="off">
+        <label>q@mat:~$ <input name="cmd" aria-label="Qat command" maxlength="80" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="help"></label>
+        <button type="submit" aria-label="Run command">↵</button>
+      </form>
+    </div>
+  </section>
 </section>
 
   <dialog
@@ -4422,7 +4182,9 @@ body:has(#service[open]) {
   <noscript>
     <div class="plain-intro">
       I’m q. I research intelligent systems.
-      <a href="https://buymeacoffee.com/Q_theagenticidiot">Buy q a coffee ↗</a>
+      <a href="https://buymeacoffee.com/Q_theagenticidiot" target="_blank" rel="noopener noreferrer"
+        >Buy q a coffee ↗</a
+      >
     </div>
   </noscript>
   <section id="night" hidden aria-label="Interactive desk">
@@ -4515,6 +4277,9 @@ body:has(#service[open]) {
     </div>
   </section>
   <div class="directory">
+    <span class="shortcuts"
+      >[↑↓] Select　[Enter] Run　[M] Manager　[/] Shell</span
+    >
     <a href="#desk" class="change-view" hidden>Original desk →</a>
     <details id="projects" open>
       <summary>All projects</summary>
@@ -5839,6 +5604,433 @@ function setupManager(trigger, qats, selectedBay) {
   });
 }
 
+function drawSkyline(c) {
+  // Extra skyline on the sides lets short, wide windows crop the city
+  // without stretching the cat or the letters.
+  const w = 1200,
+    h = 100,
+    margin = (w - 480) / 2;
+  c.width = w;
+  c.height = h;
+  const g = c.getContext("2d");
+  g.translate(margin, 0);
+  let seed = 977;
+  const rand = (n) =>
+    Math.floor(((seed = (seed * 16807) % 2147483647) / 2147483647) * n);
+  function box(x, y, a, b, color) {
+    g.fillStyle = color;
+    g.fillRect(Math.round(x), Math.round(y), a, b);
+  }
+  function line(x, y, u, v, col, t = 1) {
+    let n = Math.max(Math.abs(x - u), Math.abs(y - v), 1);
+    for (let i = 0; i <= n; i++)
+      box(x + (i * (u - x)) / n, y + (i * (v - y)) / n, t, t, col);
+  }
+  function poly(points, col) {
+    for (let y = 0; y < h; y++) {
+      let xs = [];
+      for (let i = 0; i < points.length; i++) {
+        const [x1, y1] = points[i],
+          [x2, y2] = points[(i + 1) % points.length];
+        if ((y1 <= y && y2 > y) || (y2 <= y && y1 > y))
+          xs.push(Math.round(x1 + ((x2 - x1) * (y - y1)) / (y2 - y1)));
+      }
+      xs.sort((a, b) => a - b);
+      for (let k = 0; k < xs.length; k += 2)
+        box(xs[k], y, xs[k + 1] - xs[k], 1, col);
+    }
+  }
+  const night = "#080921",
+    blue = "#48edff",
+    pink = "#ff56bc";
+  box(-margin, 0, w, h, "#100d34");
+  for (let y = 0; y < h; y++)
+    box(
+      -margin,
+      y,
+      w,
+      1,
+      [
+        "#100d32",
+        "#191348",
+        "#241852",
+        "#342060",
+        "#50236e",
+        "#7f307e",
+        "#b53883",
+        "#f75291",
+      ][Math.min(7, Math.floor(y / 10))],
+    );
+  for (let i = 0; i < 480; i++) {
+    let x = rand(w) - margin,
+      y = rand(75);
+    box(x, y, 1, 1, ["#fe92dc", "#bfbaff", "#6e57b5"][rand(3)]);
+    if (i % 21 == 0) {
+      box(x - 2, y, 5, 1, "#8a76fa");
+      box(x, y - 2, 1, 5, "#b392ee");
+      box(x, y, 1, 1, "white");
+    }
+  }
+  for (let y = -34; y <= 34; y++) {
+    let r = Math.floor(Math.sqrt(34 * 34 - y * y));
+    if (y < 3 || y % 5 !== 0)
+      box(
+        386 - r,
+        y + 42,
+        r * 2,
+        1,
+        [
+          "#fff2af",
+          "#ffda89",
+          "#ffae74",
+          "#ff846d",
+          "#ff686a",
+          "#ff4782",
+          "#f13687",
+        ][Math.floor((y + 34) / 10)],
+      );
+  }
+  for (let j = 0; j < 3; j++) {
+    for (let x = -margin; x < w - margin;) {
+      let bw = 5 + rand(20),
+        y = 56 + j * 14 + rand(24) - (x < 42 || x > 446 ? rand(34) : 0),
+        col = ["#582766", "#291d52", night][j];
+      box(x, y, bw, h, col);
+      box(x + 1, y - 2, bw - 4, 3, col);
+      if (rand(3) === 1) {
+        let ant = rand(18) + 4;
+        box(x + 3, y - ant, 1, ant, col);
+        box(x + 3, y - ant, 1, 1, pink);
+      }
+      for (let i = 2; i < bw - 1; i += 3)
+        for (let a = y + 2; a < h; a += 4)
+          if (rand(3) == 0)
+            box(x + i, a, 2, 2, [pink, blue, "#9f6ee6", "#f8ae85"][rand(4)]);
+      x += bw + rand(4);
+    }
+  }
+  for (let x = -margin; x < w - margin; x += 2) {
+    let y = 8 + Math.sin((x - 12) / 75) * 10;
+    box(x, y, 2, 1, night);
+  }
+  for (let x of [18, 451]) {
+    box(x, 5, 3, 95, night);
+    box(x - 9, 12, 22, 2, night);
+    box(x - 6, 9, 2, 3, night);
+    box(x + 7, 9, 2, 3, night);
+    box(x - 6, 20, 15, 2, night);
+  }
+  for (let x = 0; x < 100; x++) {
+    let y = 12 + Math.sin((x / 100) * Math.PI) * 14;
+    box(21 + x, y, 1, 1, night);
+    box(352 + x, y - 1, 1, 1, night);
+  }
+  // Cat curled around a roof antenna, backlit ears and coiled tail.
+  box(328, 82, 103, 18, night);
+  box(328, 82, 103, 2, "#504091");
+  for (let x = 335; x < 425; x += 7)
+    box(x, 89, 4, 3, rand(3) ? "#252352" : "#fc68ad");
+  const silhouette = [
+    [341, 82],
+    [344, 70],
+    [352, 63],
+    [354, 49],
+    [351, 21],
+    [366, 34],
+    [384, 34],
+    [401, 17],
+    [399, 49],
+    [396, 60],
+    [407, 69],
+    [410, 82],
+  ];
+  poly(
+    silhouette.map(([x, y]) => [x + 1, y - 2]),
+    "#ffc281",
+  );
+  poly(silhouette, night);
+  poly(
+    [
+      [354, 27],
+      [365, 38],
+      [355, 42],
+    ],
+    "#ac4384",
+  );
+  poly(
+    [
+      [397, 25],
+      [387, 38],
+      [396, 41],
+    ],
+    "#ac4384",
+  );
+  for (let x of [360, 380]) {
+    box(x, 47, 11, 6, "#ffd36c");
+    box(x + 2, 53, 7, 2, "#ffab51");
+    box(x + 5, 47, 2, 6, night);
+    box(x + 2, 47, 2, 2, "#fff");
+  }
+  box(373, 55, 5, 2, pink);
+  box(375, 57, 1, 3, pink);
+  for (let d of [-1, 1]) {
+    line(375, 60, 375 + 3 * d, 62, "#c7aae0");
+    line(375 + 3 * d, 62, 375 + 6 * d, 60, "#c7aae0");
+    line(375 + 15 * d, 56, 375 + 32 * d, 53, "#c29ce4");
+    line(375 + 14 * d, 59, 375 + 34 * d, 62, "#c29ce4");
+    box(370 + 16 * d, 77, 12, 7, "#b3b3e9");
+    box(372 + 16 * d, 75, 9, 4, "#ededff");
+    for (let i = 0; i < 2; i++) box(373 + 16 * d + i * 4, 81, 1, 3, "#5e5896");
+  }
+  for (let i = 0; i < 60; i++) {
+    let a = i / 15;
+    box(409 + 13 * Math.cos(a - 1.6), 64 - 14 * Math.sin(a - 1.6), 6, 6, night);
+  }
+  const glyphs = [
+    [
+      "0011111100",
+      "0111111110",
+      "1110000111",
+      "1110000111",
+      "1110000111",
+      "1110011111",
+      "1110001110",
+      "0111111111",
+      "0011110011",
+    ],
+    [
+      "000000",
+      "000000",
+      "000000",
+      "111111",
+      "111111",
+      "000000",
+      "000000",
+      "000000",
+      "000000",
+    ],
+    [
+      "11100000111",
+      "11110001111",
+      "11111011111",
+      "11111111111",
+      "11101110111",
+      "11100100111",
+      "11100000111",
+      "11100000111",
+      "11100000111",
+    ],
+    [
+      "0001111000",
+      "0011111100",
+      "0111001110",
+      "1110000111",
+      "1111111111",
+      "1111111111",
+      "1110000111",
+      "1110000111",
+      "1110000111",
+    ],
+    [
+      "1111111111",
+      "1111111111",
+      "0001111000",
+      "0001111000",
+      "0001111000",
+      "0001111000",
+      "0001111000",
+      "0001111000",
+      "0001111000",
+    ],
+  ];
+  const px = [],
+    sx = 5,
+    sy = 6;
+  let ox = 55;
+  for (let rows of glyphs) {
+    for (let y = 0; y < 9 * sy; y++)
+      for (let x = 0; x < rows[0].length * sx; x++)
+        if (rows[Math.floor(y / sy)][Math.floor(x / sx)] === "1")
+          px.push([ox + x + Math.floor((54 - y) * 0.23), 20 + y, y]);
+    ox += (rows[0].length + 1) * sx;
+  }
+  for (let [x, y] of px) box(x - 4, y - 2, 6, 11, night);
+  for (let i = 6; i > 0; i--)
+    for (let [x, y] of px)
+      box(
+        x - Math.floor(i * 0.6),
+        y + i,
+        1,
+        1,
+        ["", "#732c9c", "#a23497", "#c83c99", "#762caa", "#4733a6", "#5b35a2"][
+          i
+        ],
+      );
+  for (let [x, y, t] of px) {
+    let ink = [
+      "#effffd",
+      "#9efbff",
+      "#54f2ff",
+      "#32c6f5",
+      "#277ace",
+      "#dae2ff",
+      "#b2a3fd",
+      "#8d71ff",
+      "#7852e5",
+    ][Math.floor(t / sy)];
+    if (t % 6 == 5 && t < 30) ink = "#2864c8";
+    box(x, y, 1, 1, ink);
+  }
+}
+
+// Commands here only control the local toys. Keep user input out of markup.
+function setupShell(root, qats, selected, selectSlot, vendSlot) {
+  const get = (s) => root.querySelector(s);
+  const form = get("form");
+  const input = form.elements.cmd;
+  const output = get(".qmatq-led-msg");
+  const code = get(".qmatq-led-code");
+  const dial = get(".baud");
+  const directory = document.querySelector("#projects");
+  const desk = document.querySelector(".change-view");
+  const manager = get(".manager-call");
+  const keys = [...root.querySelectorAll("[data-select-slot]")];
+  const history = [];
+  let cursor = 0,
+    draft = "";
+  function reply(text, heading = "Q@MAT") {
+    code.textContent = heading;
+    output.textContent = text;
+  }
+  dial.onclick = () => {
+    const joke = dial.textContent === "9600 baud";
+    dial.textContent = joke ? "960 px · 1996?" : "9600 baud";
+    reply(
+      joke
+        ? "960 px? 1996? Coincidence? I think not."
+        : "Connection restored. Please keep the qat off the phone line.",
+      "DIAL-UP",
+    );
+  };
+  function list() {
+    directory.open = true;
+    directory.querySelector("summary").focus({ preventScroll: true });
+    directory.scrollIntoView({ block: "start" });
+  }
+  function interpret(line) {
+    const [verb, arg, extra] = line.toLowerCase().split(/\s+/);
+    const lookup = (value) =>
+      qats.findIndex((q) => q.name === value || q.code.toLowerCase() === value);
+    const direct = lookup(verb);
+    if (verb === "sudo" || verb === "manager") return manager.click();
+    if (verb === "run" || verb === "vend" || verb === "select" || direct >= 0) {
+      const idx = direct >= 0 ? direct : arg ? lookup(arg) : selected();
+      if (idx < 0 || extra || (direct >= 0 && arg))
+        return reply("No such file. Try run B2 or vend qarc.");
+      if (verb === "vend") return vendSlot(idx);
+      selectSlot(idx, true);
+      if (verb !== "select") get(".qmatq-led-open").click();
+      return;
+    }
+    switch (verb) {
+      case "help":
+        return reply(
+          "run A1 · vend B2 · select qarc · pspsps · pet · restock · coffee · sudo · desk · ls · whoami · groups · cat · clear",
+          "HELP",
+        );
+      case "ls":
+        return list();
+      case "desk":
+        return desk.click();
+      case "pspsps":
+        return get(".qmatq-btn-psps").click();
+      case "pet":
+        return get(".qmatq-chute-btn").click();
+      case "restock":
+        return get("[data-restock]").click();
+      case "coffee":
+        return get("[data-coffee-vend]").click();
+      case "whoami":
+        return reply("q — human, allegedly");
+      case "groups":
+        return reply("wheel  audio  qats");
+      case "cat":
+        return reply("You have eight. Be more specific.");
+      case "exit":
+        return reply(
+          "You may log out any time you like. The qats have your keys.",
+        );
+      case "clear":
+        return reply("", "READY");
+      default:
+        return reply(
+          "Command not found. A qat is sitting on the keyboard. Try help.",
+        );
+    }
+  }
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const cmd = input.value.trim() || "help";
+    if (cmd !== history.at(-1)) history.push(cmd);
+    if (history.length > 32) history.shift();
+    cursor = history.length;
+    draft = input.value = "";
+    input.focus({ preventScroll: true });
+    interpret(cmd);
+  });
+  input.addEventListener("keydown", (e) => {
+    if (e.isComposing) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      keys[selected()].focus();
+    }
+    if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+    e.preventDefault();
+    if (cursor === history.length) draft = input.value;
+    cursor = Math.min(
+      history.length,
+      Math.max(0, cursor + (e.key === "ArrowUp" ? -1 : 1)),
+    );
+    input.value = history[cursor] ?? draft;
+  });
+  document.addEventListener("keydown", (e) => {
+    if (
+      e.defaultPrevented ||
+      !root.getClientRects().length ||
+      document.querySelector("#service").open ||
+      e.ctrlKey ||
+      e.metaKey ||
+      e.altKey ||
+      e.isComposing ||
+      e.target === input
+    )
+      return;
+    const key = e.key.toLowerCase();
+    if (key === "arrowup" || key === "arrowdown") {
+      if (directory.contains(e.target)) return;
+      e.preventDefault();
+      const next =
+        (selected() + (key === "arrowdown" ? 1 : -1) + keys.length) %
+        keys.length;
+      selectSlot(next, true);
+      keys[next].focus({ preventScroll: true });
+      keys[next].scrollIntoView({ block: "nearest" });
+    } else if (
+      key === "enter" &&
+      (keys.includes(e.target) || e.target === document.body)
+    ) {
+      e.preventDefault();
+      get(".qmatq-led-open").click();
+    } else if (key === "/" || key === "m" || key === "d" || key === "l") {
+      e.preventDefault();
+      if (key === "/") input.focus();
+      if (key === "m") manager.click();
+      if (key === "d") desk.click();
+      if (key === "l") list();
+    }
+  });
+}
+
 (() => {
   const root = document.querySelector(".qmatq");
   const QATS = [
@@ -5937,14 +6129,16 @@ function setupManager(trigger, qats, selectedBay) {
     "The whole pileup blinked slowly in unison. Real mug lives at Buy q a coffee ↗.",
   ];
 
-  const cabinet = root.querySelector(".qmatq-cabinet");
+  drawSkyline(root.querySelector(".skyline"));
+  const manager = root.querySelector(".manager-call");
+  manager.prepend(
+    document.querySelector("#service .counter svg").cloneNode(true),
+  );
+  const camera = root.querySelector(".camera");
+  const description = root.querySelector(".description");
   const bays = [...root.querySelectorAll(".qmatq-bay")];
   const keys = [...root.querySelectorAll("[data-select-slot]")];
-  const stageBtns = [...root.querySelectorAll("[data-vend-slot]")];
-  const chuteWrap = root.querySelector(".qmatq-chute-wrap");
   const chuteBtn = root.querySelector(".qmatq-chute-btn");
-  const chuteTag = root.querySelector(".qmatq-chute-tag");
-  const chuteHint = root.querySelector(".qmatq-chute-hint");
   const chuteQats = [...root.querySelectorAll("[data-chute-qat]")];
   const ledCode = root.querySelector(".qmatq-led-code");
   const ledCount = root.querySelector(".qmatq-led-count");
@@ -5959,113 +6153,67 @@ function setupManager(trigger, qats, selectedBay) {
   let selected = 0;
   let hasCoffee = false;
   let purrCount = 0;
-  let shakeTimer = 0;
-  const crankTimers = new Map();
-  let dropTimer = 0;
-
-  function flashClass(el, cls, ms, prevTimer) {
-    if (prevTimer) clearTimeout(prevTimer);
-    el.classList.remove(cls);
-    void el.offsetWidth;
-    el.classList.add(cls);
-    return setTimeout(() => el.classList.remove(cls), ms);
-  }
-
+  let previewIndex = -1;
   function syncChrome() {
     const count = vended.size;
-    const isFull = count === QATS.length;
-    root.dataset.hasChute = count > 0 ? "1" : "0";
-    root.dataset.hasCoffee = hasCoffee || isFull ? "1" : "0";
-    root.dataset.full = isFull ? "1" : "0";
-    if (isFull) root.dataset.coffeeCue = "1";
-
+    root.dataset.hasChute = count ? "1" : "0";
+    root.dataset.hasCoffee = hasCoffee ? "1" : "0";
+    root.dataset.full = count === QATS.length ? "1" : "0";
     ledCount.textContent = count + "/8";
-
-    bays.forEach((bay, i) => {
-      const isDown = vended.has(i);
-      bay.dataset.selected = i === selected ? "true" : "false";
-      bay.dataset.vended = isDown ? "true" : "false";
-    });
-
-    stageBtns.forEach((btn, i) => {
-      const qat = QATS[i];
-      btn.setAttribute(
-        "aria-label",
-        vended.has(i)
-          ? "Return " + qat.cat + " to " + qat.code
-          : "Vend " + qat.cat + " from " + qat.code + " · " + qat.name,
+    const qat = QATS[selected];
+    if (previewIndex !== selected) {
+      previewIndex = selected;
+      camera.replaceChildren(
+        keys[selected].querySelector("svg").cloneNode(true),
       );
-    });
-    keys.forEach((key, i) => {
-      key.setAttribute("aria-label", QATS[i].code + " · " + QATS[i].name);
-      key.setAttribute("aria-pressed", i === selected ? "true" : "false");
-      key.dataset.vended = vended.has(i) ? "true" : "false";
-    });
-
-    chuteQats.forEach((g) => {
-      const idx = Number(g.dataset.chuteQat);
-      g.dataset.here = vended.has(idx) ? "1" : "0";
-    });
-
-    if (count === 0) {
-      chuteTag.textContent = "CHUTE · 0/8 QATS";
-      chuteHint.textContent =
-        "Click a project name to play, or click a qat to vend it";
-      chuteBtn.setAttribute(
-        "aria-label",
-        "Push the closed chute flap to summon a qat",
-      );
-    } else if (!isFull) {
-      chuteTag.textContent = "CHUTE · " + count + "/8 QATS";
-      chuteHint.textContent =
-        count === 7
-          ? "One qat left upstairs. Tap the tray to pet the other seven."
-          : "Tap the tray to pet. " + (8 - count) + " qats still upstairs.";
-      chuteBtn.setAttribute(
-        "aria-label",
-        count === 1
-          ? "Pet the qat in the tray"
-          : "Pet the " + count + " qats in the tray",
-      );
-    } else {
-      chuteTag.textContent = "FULL PILEUP · 8/8";
-      chuteHint.textContent =
-        "All 8 qats claimed the 53°C chute! Click the pile to pet them all";
-      chuteBtn.setAttribute(
-        "aria-label",
-        "Pet all 8 qats piled up in the pickup chute",
-      );
+      description.textContent = qat.desc;
+      ledOpen.dataset.project = qat.name;
+      ledOpen.href = qat.name + ".html";
+      ledOpen.textContent = "▶ Run " + qat.name;
     }
+    vendBtn.textContent = vended.has(selected) ? "Return qat" : "Vend qat";
+    camera.setAttribute(
+      "aria-label",
+      (vended.has(selected) ? "Return " : "Vend ") + qat.cat,
+    );
+    keys.forEach((key, i) => {
+      key.setAttribute("aria-pressed", i === selected ? "true" : "false");
+      key.setAttribute(
+        "aria-label",
+        "Inspect " + QATS[i].code + " · " + QATS[i].name,
+      );
+      bays[i].dataset.selected = String(i === selected);
+      bays[i].dataset.vended = String(vended.has(i));
+    });
+    for (const g of chuteQats)
+      g.dataset.here = vended.has(Number(g.dataset.chuteQat)) ? "1" : "0";
+    chuteBtn.setAttribute(
+      "aria-label",
+      count
+        ? "Pet the " + count + (count === 1 ? " qat" : " qats") + " in the tray"
+        : "Push to summon " + qat.cat,
+    );
   }
 
   function selectSlot(idx, announce) {
     selected = idx;
     const q = QATS[idx];
-    ledOpen.dataset.project = q.name;
-    ledOpen.setAttribute("href", q.name + ".html");
-    ledOpen.textContent = q.name + " →";
     if (announce) {
       ledCode.textContent = "BAY · " + q.code;
       ledMsg.textContent = vended.has(idx)
         ? q.cat +
-          " is downstairs in the chute. Click its bay to coax it back up, or open " +
-          q.name +
-          "."
-        : q.desc;
+          " is downstairs in the chute. Choose Return qat to bring it back."
+        : q.cat + " on duty. Run " + q.name + " or vend the qat.";
     }
     syncChrome();
   }
 
   function vendSlot(idx) {
-    selectSlot(idx, false);
+    selected = idx;
     const q = QATS[idx];
     if (vended.has(idx)) {
       vended.delete(idx);
       root.dataset.purr = "0";
-      crankTimers.set(
-        idx,
-        flashClass(bays[idx], "is-cranking", 300, crankTimers.get(idx)),
-      );
       ledCode.textContent = "BACK · " + q.code;
       ledMsg.textContent = q.cat + " hopped back up to bay " + q.code + ".";
       syncChrome();
@@ -6073,17 +6221,10 @@ function setupManager(trigger, qats, selectedBay) {
     }
 
     vended.add(idx);
-    crankTimers.set(
-      idx,
-      flashClass(bays[idx], "is-cranking", 300, crankTimers.get(idx)),
-    );
-    dropTimer = flashClass(chuteWrap, "is-drop", 260, dropTimer);
 
     if (vended.size === QATS.length) {
       hasCoffee = true;
       root.dataset.purr = "1";
-      root.dataset.coffeeCue = "1";
-      shakeTimer = flashClass(cabinet, "is-shaking", 330, shakeTimer);
       ledCode.textContent = "FULL · 8/8";
       ledMsg.textContent =
         "Full 8-qat pileup! All shelves emptied onto the warm 53 °C tray and pushed out a coffee.";
@@ -6115,7 +6256,6 @@ function setupManager(trigger, qats, selectedBay) {
       const line = PILE_LINES[(purrCount - 1) % PILE_LINES.length];
       ledCode.textContent = "PURR · 8/8";
       ledMsg.textContent = line;
-      root.dataset.coffeeCue = "1";
     } else {
       ledCode.textContent = "PURR · " + vended.size + "/8";
       ledMsg.textContent =
@@ -6137,23 +6277,9 @@ function setupManager(trigger, qats, selectedBay) {
     });
   });
 
-  stageBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      vendSlot(Number(btn.dataset.vendSlot));
-    });
-  });
-
-  vendBtn.addEventListener("click", () => {
-    const target = nextUpstairs(selected);
-    if (target === -1) {
-      petChute();
-    } else {
-      vendSlot(target);
-    }
-  });
+  camera.onclick = vendBtn.onclick = () => vendSlot(selected);
 
   pspsBtn.addEventListener("click", () => {
-    shakeTimer = flashClass(cabinet, "is-shaking", 330, shakeTimer);
     const target = nextUpstairs(selected);
     if (target !== -1) {
       vendSlot(target);
@@ -6173,7 +6299,6 @@ function setupManager(trigger, qats, selectedBay) {
 
   coffeeBtn.addEventListener("click", () => {
     hasCoffee = true;
-    root.dataset.coffeeCue = "1";
     if (vended.size === 0) {
       vendSlot(selected);
       ledCode.textContent = "C0 · COFFEE";
@@ -6183,7 +6308,6 @@ function setupManager(trigger, qats, selectedBay) {
         " down. Real coffee is at Buy q a coffee ↗.";
     } else {
       root.dataset.purr = "1";
-      dropTimer = flashClass(chuteWrap, "is-drop", 260, dropTimer);
       ledCode.textContent = "C0 · SERVED";
       ledMsg.textContent =
         "The qats nudged a hot paper cup to the chute rim. Real coffee lives at Buy q a coffee ↗.";
@@ -6200,11 +6324,10 @@ function setupManager(trigger, qats, selectedBay) {
     hasCoffee = false;
     purrCount = 0;
     root.dataset.purr = "0";
-    root.dataset.coffeeCue = "0";
-    selectSlot(0, false);
+    selected = 0;
     ledCode.textContent = "RESTOCKED";
     ledMsg.textContent =
-      "All 8 qats climbed back into their glass bays. Click a project name to play or hit VEND.";
+      "All 8 qats are back on duty. Pick a file or type help.";
     syncChrome();
   });
 
@@ -6213,14 +6336,15 @@ function setupManager(trigger, qats, selectedBay) {
     const idx = QATS.findIndex((q) => q.name === slug);
     if (idx === -1) return;
     bays[idx].dataset.visited = "true";
-    selectSlot(idx, false);
+    selected = idx;
     ledCode.textContent = "PLAYED · " + QATS[idx].code;
     ledMsg.textContent = QATS[idx].visit;
     syncChrome();
   });
 
   selectSlot(0, false);
-  setupManager(root.querySelector(".manager-call"), QATS, () => selected);
+  setupManager(manager, QATS, () => selected);
+  setupShell(root, QATS, () => selected, selectSlot, vendSlot);
   root.hidden = false;
 })();
 
@@ -10001,7 +10125,11 @@ document.addEventListener("click", (e) => {
     return;
   }
   e.preventDefault();
-  origin = manager.open ? machine.querySelector(".manager-call") : a;
+  origin = manager.open
+    ? machine.querySelector(".manager-call")
+    : document.activeElement === machine.querySelector("input")
+      ? document.activeElement
+      : a;
   scrollPosition = window.scrollY;
   restore();
 });
