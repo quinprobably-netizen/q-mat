@@ -1,23 +1,7 @@
-.qmatq .manager-call {
-  cursor: pointer;
-  min-height: 40px;
-  padding: 7px;
-  color: #ffad8a;
-  background: #301f27;
-  border: 1px solid #985749;
-  border-bottom-width: 3px;
-  font-size: 15px;
-  font-weight: 500;
-}
-.qmatq .manager-call:hover,
-.qmatq .manager-call:focus-visible {
-  background: #ff936e;
-  color: #20131c;
-}
 #service {
-  --iron: #1d1921;
-  --paper: #feefc8;
-  --heat: #ff7755;
+  --iron: #0d1030;
+  --paper: #d5d5ff;
+  --heat: #ff78bb;
   --brass: #ffca63;
   --green: #abebbc;
   width: min(378px, 94%);
@@ -40,7 +24,7 @@ body:has(#service[open]) {
   display: grid;
   gap: 8px;
   padding: 8px;
-  border: 5px solid #b84431;
+  border: 5px solid #695ae4;
 }
 #service button {
   cursor: pointer;
@@ -139,10 +123,5 @@ body:has(#service[open]) {
 @media (max-height: 570px) {
   #service svg {
     max-height: 135px;
-  }
-}
-@container qmatq (max-width:640px) {
-  .qmatq .manager-call {
-    order: -1;
   }
 }

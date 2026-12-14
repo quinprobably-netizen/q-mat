@@ -9,7 +9,7 @@
   const dialog = one("#service");
   function size() {
     for (const el of all(
-      "main,section,.directory,.qmatq-body,.qmatq-bay,.qmatq-bay-foot,.qmatq-led,.qmatq-marquee,.qmatq-fascia,.qmatq-chute-bar,.qmatq-keypad,.qmatq-sub-actions,.qmatq-actions,.qmatq button,#service,.panel,.receipt,.keys",
+      "main,section,.directory,.board,.qmatq-bay,.sysop,.session,.strip,.stock,.qmatq button,.qmatq a,.console,form,#service,.panel,.receipt,.keys",
     )) {
       if (el.clientWidth)
         check(
@@ -38,6 +38,68 @@
     const start = location.href;
     check(links.length === 8, "eight bays");
     size();
+    const input = one(".shell input");
+    const submit = (line) => {
+      input.value = line;
+      input.form.requestSubmit();
+    };
+    const keypress = (key) =>
+      document.activeElement.dispatchEvent(
+        new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }),
+      );
+    const message = () => one(".qmatq-led-msg").textContent;
+    tap(".baud");
+    check(message().includes("1996"), "9600 baud");
+    size();
+    keypress("/");
+    check(document.activeElement === input, "shell shortcut");
+    submit("help");
+    check(message().includes("sudo"), "help");
+    size();
+    submit("SeLeCt b2");
+    check(one(".qmatq-led-open").dataset.project === "qarc", "select by code");
+    submit("sudo");
+    check(
+      dialog.open && one(".reply").textContent.includes("firmware"),
+      "sudo on current file",
+    );
+    tap(".dismiss");
+    input.focus();
+    input.value = "draft";
+    keypress("ArrowUp");
+    check(input.value === "sudo", "shell history");
+    keypress("ArrowDown");
+    check(input.value === "draft", "restore draft");
+    submit("vend qarc");
+    check(one(".qmatq-led-count").textContent === "1/8", "vend by name");
+    submit("pet");
+    check(message().includes("mrrp"), "pet");
+    submit("restock");
+    submit("run b2");
+    check(!one("[data-page=qarc]").hidden, "run by bay");
+    history.replaceState(null, "", start);
+    window.dispatchEvent(new PopStateEvent("popstate"));
+    check(document.activeElement === input, "shell focus after game");
+    submit("<b>not a command</b>");
+    check(
+      message().includes("not found") && !one(".qmatq-led-msg b"),
+      "unknown command",
+    );
+    submit("clear");
+    check(!message(), "clear");
+    keypress("Escape");
+    keypress("ArrowDown");
+    check(
+      document.activeElement === one('[data-select-slot="6"]'),
+      "file keys",
+    );
+    keypress("Enter");
+    check(!one("[data-page=omarchy-oc]").hidden, "Enter runs file");
+    history.replaceState(null, "", start);
+    window.dispatchEvent(new PopStateEvent("popstate"));
+    keypress("m");
+    check(dialog.open, "manager shortcut");
+    tap(".dismiss");
     for (const [i, key] of all("[data-select-slot]").entries()) {
       key.click();
       const slug = links[i].dataset.project;
@@ -47,7 +109,10 @@
         dialog.open && one("#service .try").dataset.project === slug,
         "ticket " + slug,
       );
-      check(one(".ticket-id").textContent === key.textContent, "ticket code");
+      check(
+        one(".ticket-id").textContent === key.textContent.trim(),
+        "ticket code",
+      );
       check(
         getComputedStyle(one("#service .manager")).display !== "none" &&
           one(".reply").textContent.length > 0,
@@ -88,11 +153,13 @@
     );
     tap("[data-restock]");
     tap(".qmatq-btn-psps");
+    tap('[data-select-slot="1"]');
     tap(".qmatq-btn-vend");
     check(one(".qmatq-led-count").textContent === "2/8", "pspsps and vend");
     tap("[data-restock]");
-    for (const [i, btn] of all("[data-vend-slot]").entries()) {
+    for (const [i, btn] of all("[data-select-slot]").entries()) {
       btn.click();
+      tap(".camera");
       size();
       check(all('.chute-qat[data-here="1"]').length === i + 1, "chute " + i);
     }
@@ -126,7 +193,8 @@
     check(!one("#night").hidden, "original desk");
     tap(".change-view");
     check(!root.hidden && root.dataset.full === "1", "return from desk");
-    tap('[data-vend-slot="2"]');
+    tap('[data-select-slot="2"]');
+    tap(".qmatq-btn-vend");
     check(
       root.dataset.full === "0" &&
         one(".qmatq-led-count").textContent === "7/8",
@@ -159,7 +227,7 @@
           report(
             "PASS " +
               innerWidth +
-              "px · Q-MAT, eight tickets, escalation, chute, games, desk and history",
+              "px · BBS, shell, eight tickets, chute, games, desk and history",
           );
         } catch (e) {
           report("FAIL " + e.message);

@@ -79,7 +79,7 @@ const home = load("page.html")
   .replace("<!-- MANAGER -->", () => load("qmat/manager.html"))
   .replaceAll("{{coffee}}", coffee)
   .replace("<!-- CATALOG -->", () => "<ul>" + rows.join("\n") + "</ul>");
-const headTitle = "Q-MAT · q’s projects";
+const headTitle = "Q-MAT BBS · q’s projects";
 const intro =
   "I’m q. I research intelligent systems. Play with eight qats and explore my software for Linux, Android and Raspberry Pi.";
 function build(single = null) {
@@ -141,6 +141,8 @@ function build(single = null) {
       "(() => {",
       '"use strict";',
       load("qmat/manager.js"),
+      load("qmat/skyline.js"),
+      load("qmat/shell.js"),
       load("qmat/machine.js"),
       ...["tiles.js", "scene.js", "desk.js"].map(load),
       "})();",
@@ -165,7 +167,7 @@ const files = [build(), ...games.map((game) => build(game))];
 mkdirSync("dist", { recursive: true });
 for (const [file, contents] of files) writeFileSync("dist/" + file, contents);
 console.log(
-  "Built Q-MAT, original desk and " +
+  "Built Q-MAT BBS, original desk and " +
     games.length +
     " project pages for " +
     names.size +

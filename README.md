@@ -1,18 +1,20 @@
-# Q-MAT 24H · q’s projects
+# Q-MAT BBS · q’s projects
 
 Play [Q-MAT](https://quinprobably-netizen.github.io/q-mat/) or run `node build.mjs` and open `dist/index.html` in a browser. With JavaScript enabled, that one file includes all eight playable project scenes. Nothing is fetched until you follow a link to GitHub or Buy Me a Coffee. No accounts, analytics or stored preferences. The games simulate the projects locally.
 
 To host the site, extract the `night-shift.zip` produced by `./package.sh` into one directory on any static host. Keep all nine files together so direct links, new tabs, refreshes and the no-script directory work. No URL rewriting or backend is needed.
 
-## Q-MAT
+## Alleycat BBS
 
-Tap a project name to play, or tap its qat to send it down to the pickup tray. Tap an empty bay to call the qat back. **PSPSPS** coaxes the next qat into the pile. Fill the tray and pet it. **RESTOCK** brings everyone upstairs.
+Click a project name to play. Click a thumbnail or use ↑ and ↓ to inspect a qat. Hit Enter to play the selected project. Click the large picture in **Qat cam** to send that qat to the tray or bring it back. **PSPSPS** coaxes the next one downstairs. Click the full tray to pet all eight.
 
-Select a bay on the keypad and click **Get the manager** for that project’s support ticket. You can escalate, reopen, pet the technician or jump into the game. **C0 · COFFEE** is a toy. **Buy q a coffee ↗** is the real link.
+Choose **Get the manager** or press M to open the selected project’s support ticket. You can escalate, reopen, pet the technician or jump into the game. **C0 · Coffee** is a toy. **Buy q a coffee ↗** is the real link.
+
+Press / to focus the Qat shell. Run `help` for commands. Try `select B2`, `sudo`, then `run qarc`. Use ↑ and ↓ inside the prompt for command history and Escape to return to the file list. The shell only operates the page. It keeps the last 32 commands in memory until reload.
 
 ## Original desk
 
-Choose **Original desk** below the machine, or open [the desk directly](https://quinprobably-netizen.github.io/q-mat/#desk).
+Choose **Original desk** below the shell, or open [the desk directly](https://quinprobably-netizen.github.io/q-mat/#desk).
 
 | Where to look | What opens |
 | --- | --- |
@@ -32,7 +34,7 @@ GitHub Pages serves the root of the `gh-pages` branch. It contains the nine gene
 
 Run `node build.mjs` with a current Node.js installation. The build uses only built-in modules. Edit files under [src](src) and rebuild. The output under [dist](dist) is generated.
 
-- [qmat](src/qmat) holds the vending machine and support dialog. The bay order in machine.html matches the project and ticket data in machine.js.
+- [qmat](src/qmat) holds the BBS, terminal, pixel skyline and support dialog. The bay order in machine.html matches the project and ticket data in machine.js.
 - [projects.json](src/projects.json) maps each public repository to a desk object or a directory-only status. Each active name has its own folder under [projects](src/projects) containing markup, scoped styles and a `play(root)` function. Use the existing repo and coffee placeholders in new scenes.
 - [build.mjs](build.mjs) sets the GitHub account and support URL, generates the catalog and packages each scene into both a direct page and the homepage. [navigation.js](src/navigation.js) handles in-page navigation. Hosted links use relative HTML filenames. Opening the homepage from disk uses URL fragments.
 - [scene.js](src/scene.js) draws the room. [desk.js](src/desk.js) connects the objects and feed. The house, fan curve and record player share [pixels.js](src/pixels.js) and [pixels.css](src/pixels.css).

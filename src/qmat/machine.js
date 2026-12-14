@@ -96,14 +96,16 @@
     "The whole pileup blinked slowly in unison. Real mug lives at Buy q a coffee ↗.",
   ];
 
-  const cabinet = root.querySelector(".qmatq-cabinet");
+  drawSkyline(root.querySelector(".skyline"));
+  const manager = root.querySelector(".manager-call");
+  manager.prepend(
+    document.querySelector("#service .counter svg").cloneNode(true),
+  );
+  const camera = root.querySelector(".camera");
+  const description = root.querySelector(".description");
   const bays = [...root.querySelectorAll(".qmatq-bay")];
   const keys = [...root.querySelectorAll("[data-select-slot]")];
-  const stageBtns = [...root.querySelectorAll("[data-vend-slot]")];
-  const chuteWrap = root.querySelector(".qmatq-chute-wrap");
   const chuteBtn = root.querySelector(".qmatq-chute-btn");
-  const chuteTag = root.querySelector(".qmatq-chute-tag");
-  const chuteHint = root.querySelector(".qmatq-chute-hint");
   const chuteQats = [...root.querySelectorAll("[data-chute-qat]")];
   const ledCode = root.querySelector(".qmatq-led-code");
   const ledCount = root.querySelector(".qmatq-led-count");
@@ -118,113 +120,67 @@
   let selected = 0;
   let hasCoffee = false;
   let purrCount = 0;
-  let shakeTimer = 0;
-  const crankTimers = new Map();
-  let dropTimer = 0;
-
-  function flashClass(el, cls, ms, prevTimer) {
-    if (prevTimer) clearTimeout(prevTimer);
-    el.classList.remove(cls);
-    void el.offsetWidth;
-    el.classList.add(cls);
-    return setTimeout(() => el.classList.remove(cls), ms);
-  }
-
+  let previewIndex = -1;
   function syncChrome() {
     const count = vended.size;
-    const isFull = count === QATS.length;
-    root.dataset.hasChute = count > 0 ? "1" : "0";
-    root.dataset.hasCoffee = hasCoffee || isFull ? "1" : "0";
-    root.dataset.full = isFull ? "1" : "0";
-    if (isFull) root.dataset.coffeeCue = "1";
-
+    root.dataset.hasChute = count ? "1" : "0";
+    root.dataset.hasCoffee = hasCoffee ? "1" : "0";
+    root.dataset.full = count === QATS.length ? "1" : "0";
     ledCount.textContent = count + "/8";
-
-    bays.forEach((bay, i) => {
-      const isDown = vended.has(i);
-      bay.dataset.selected = i === selected ? "true" : "false";
-      bay.dataset.vended = isDown ? "true" : "false";
-    });
-
-    stageBtns.forEach((btn, i) => {
-      const qat = QATS[i];
-      btn.setAttribute(
-        "aria-label",
-        vended.has(i)
-          ? "Return " + qat.cat + " to " + qat.code
-          : "Vend " + qat.cat + " from " + qat.code + " · " + qat.name,
+    const qat = QATS[selected];
+    if (previewIndex !== selected) {
+      previewIndex = selected;
+      camera.replaceChildren(
+        keys[selected].querySelector("svg").cloneNode(true),
       );
-    });
-    keys.forEach((key, i) => {
-      key.setAttribute("aria-label", QATS[i].code + " · " + QATS[i].name);
-      key.setAttribute("aria-pressed", i === selected ? "true" : "false");
-      key.dataset.vended = vended.has(i) ? "true" : "false";
-    });
-
-    chuteQats.forEach((g) => {
-      const idx = Number(g.dataset.chuteQat);
-      g.dataset.here = vended.has(idx) ? "1" : "0";
-    });
-
-    if (count === 0) {
-      chuteTag.textContent = "CHUTE · 0/8 QATS";
-      chuteHint.textContent =
-        "Click a project name to play, or click a qat to vend it";
-      chuteBtn.setAttribute(
-        "aria-label",
-        "Push the closed chute flap to summon a qat",
-      );
-    } else if (!isFull) {
-      chuteTag.textContent = "CHUTE · " + count + "/8 QATS";
-      chuteHint.textContent =
-        count === 7
-          ? "One qat left upstairs. Tap the tray to pet the other seven."
-          : "Tap the tray to pet. " + (8 - count) + " qats still upstairs.";
-      chuteBtn.setAttribute(
-        "aria-label",
-        count === 1
-          ? "Pet the qat in the tray"
-          : "Pet the " + count + " qats in the tray",
-      );
-    } else {
-      chuteTag.textContent = "FULL PILEUP · 8/8";
-      chuteHint.textContent =
-        "All 8 qats claimed the 53°C chute! Click the pile to pet them all";
-      chuteBtn.setAttribute(
-        "aria-label",
-        "Pet all 8 qats piled up in the pickup chute",
-      );
+      description.textContent = qat.desc;
+      ledOpen.dataset.project = qat.name;
+      ledOpen.href = qat.name + ".html";
+      ledOpen.textContent = "▶ Run " + qat.name;
     }
+    vendBtn.textContent = vended.has(selected) ? "Return qat" : "Vend qat";
+    camera.setAttribute(
+      "aria-label",
+      (vended.has(selected) ? "Return " : "Vend ") + qat.cat,
+    );
+    keys.forEach((key, i) => {
+      key.setAttribute("aria-pressed", i === selected ? "true" : "false");
+      key.setAttribute(
+        "aria-label",
+        "Inspect " + QATS[i].code + " · " + QATS[i].name,
+      );
+      bays[i].dataset.selected = String(i === selected);
+      bays[i].dataset.vended = String(vended.has(i));
+    });
+    for (const g of chuteQats)
+      g.dataset.here = vended.has(Number(g.dataset.chuteQat)) ? "1" : "0";
+    chuteBtn.setAttribute(
+      "aria-label",
+      count
+        ? "Pet the " + count + (count === 1 ? " qat" : " qats") + " in the tray"
+        : "Push to summon " + qat.cat,
+    );
   }
 
   function selectSlot(idx, announce) {
     selected = idx;
     const q = QATS[idx];
-    ledOpen.dataset.project = q.name;
-    ledOpen.setAttribute("href", q.name + ".html");
-    ledOpen.textContent = q.name + " →";
     if (announce) {
       ledCode.textContent = "BAY · " + q.code;
       ledMsg.textContent = vended.has(idx)
         ? q.cat +
-          " is downstairs in the chute. Click its bay to coax it back up, or open " +
-          q.name +
-          "."
-        : q.desc;
+          " is downstairs in the chute. Choose Return qat to bring it back."
+        : q.cat + " on duty. Run " + q.name + " or vend the qat.";
     }
     syncChrome();
   }
 
   function vendSlot(idx) {
-    selectSlot(idx, false);
+    selected = idx;
     const q = QATS[idx];
     if (vended.has(idx)) {
       vended.delete(idx);
       root.dataset.purr = "0";
-      crankTimers.set(
-        idx,
-        flashClass(bays[idx], "is-cranking", 300, crankTimers.get(idx)),
-      );
       ledCode.textContent = "BACK · " + q.code;
       ledMsg.textContent = q.cat + " hopped back up to bay " + q.code + ".";
       syncChrome();
@@ -232,17 +188,10 @@
     }
 
     vended.add(idx);
-    crankTimers.set(
-      idx,
-      flashClass(bays[idx], "is-cranking", 300, crankTimers.get(idx)),
-    );
-    dropTimer = flashClass(chuteWrap, "is-drop", 260, dropTimer);
 
     if (vended.size === QATS.length) {
       hasCoffee = true;
       root.dataset.purr = "1";
-      root.dataset.coffeeCue = "1";
-      shakeTimer = flashClass(cabinet, "is-shaking", 330, shakeTimer);
       ledCode.textContent = "FULL · 8/8";
       ledMsg.textContent =
         "Full 8-qat pileup! All shelves emptied onto the warm 53 °C tray and pushed out a coffee.";
@@ -274,7 +223,6 @@
       const line = PILE_LINES[(purrCount - 1) % PILE_LINES.length];
       ledCode.textContent = "PURR · 8/8";
       ledMsg.textContent = line;
-      root.dataset.coffeeCue = "1";
     } else {
       ledCode.textContent = "PURR · " + vended.size + "/8";
       ledMsg.textContent =
@@ -296,23 +244,9 @@
     });
   });
 
-  stageBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      vendSlot(Number(btn.dataset.vendSlot));
-    });
-  });
-
-  vendBtn.addEventListener("click", () => {
-    const target = nextUpstairs(selected);
-    if (target === -1) {
-      petChute();
-    } else {
-      vendSlot(target);
-    }
-  });
+  camera.onclick = vendBtn.onclick = () => vendSlot(selected);
 
   pspsBtn.addEventListener("click", () => {
-    shakeTimer = flashClass(cabinet, "is-shaking", 330, shakeTimer);
     const target = nextUpstairs(selected);
     if (target !== -1) {
       vendSlot(target);
@@ -332,7 +266,6 @@
 
   coffeeBtn.addEventListener("click", () => {
     hasCoffee = true;
-    root.dataset.coffeeCue = "1";
     if (vended.size === 0) {
       vendSlot(selected);
       ledCode.textContent = "C0 · COFFEE";
@@ -342,7 +275,6 @@
         " down. Real coffee is at Buy q a coffee ↗.";
     } else {
       root.dataset.purr = "1";
-      dropTimer = flashClass(chuteWrap, "is-drop", 260, dropTimer);
       ledCode.textContent = "C0 · SERVED";
       ledMsg.textContent =
         "The qats nudged a hot paper cup to the chute rim. Real coffee lives at Buy q a coffee ↗.";
@@ -359,11 +291,10 @@
     hasCoffee = false;
     purrCount = 0;
     root.dataset.purr = "0";
-    root.dataset.coffeeCue = "0";
-    selectSlot(0, false);
+    selected = 0;
     ledCode.textContent = "RESTOCKED";
     ledMsg.textContent =
-      "All 8 qats climbed back into their glass bays. Click a project name to play or hit VEND.";
+      "All 8 qats are back on duty. Pick a file or type help.";
     syncChrome();
   });
 
@@ -372,13 +303,14 @@
     const idx = QATS.findIndex((q) => q.name === slug);
     if (idx === -1) return;
     bays[idx].dataset.visited = "true";
-    selectSlot(idx, false);
+    selected = idx;
     ledCode.textContent = "PLAYED · " + QATS[idx].code;
     ledMsg.textContent = QATS[idx].visit;
     syncChrome();
   });
 
   selectSlot(0, false);
-  setupManager(root.querySelector(".manager-call"), QATS, () => selected);
+  setupManager(manager, QATS, () => selected);
+  setupShell(root, QATS, () => selected, selectSlot, vendSlot);
   root.hidden = false;
 })();
