@@ -1,0 +1,86 @@
+<section id="night" hidden aria-label="Interactive desk">
+  <header class="runbar">
+    <a data-home href="index.html">← Q-MAT</a>
+    <h2>Original desk</h2>
+  </header>
+  <div class="stage" hidden>
+    <div class="pan">
+      <canvas
+        width="360"
+        height="196"
+        role="img"
+        aria-label="A pixel art desk overlooking the city at sunset."
+      ></canvas>
+      <button
+        class="spot"
+        data-device="router"
+        type="button"
+        aria-controls="message"
+      >
+        <span>Router</span>
+      </button>
+      <button
+        class="spot"
+        data-device="screen"
+        type="button"
+        aria-expanded="false"
+        aria-controls="monitor"
+      >
+        <span>Screen</span>
+      </button>
+      <button
+        class="spot"
+        data-device="fans"
+        type="button"
+        aria-controls="message"
+      >
+        <span>Fans</span>
+      </button>
+      <button
+        class="spot"
+        data-device="mug"
+        type="button"
+        aria-controls="message"
+      >
+        <span>Mug</span>
+      </button>
+      <button
+        class="spot secret"
+        data-device="plant"
+        type="button"
+        aria-controls="message"
+      >
+        <span>Plant</span>
+      </button>
+      <button
+        class="spot secret"
+        data-device="lights"
+        type="button"
+        aria-controls="message"
+      >
+        <span>Lights</span>
+      </button>
+      <button
+        class="pat"
+        type="button"
+        hidden
+        aria-label="Pet the cat"
+      ></button>
+    </div>
+    <div id="monitor" inert>
+      <div class="bezel">
+        <div class="controls">
+          <button class="back" type="button">← Desk</button>
+          <h2 id="prompt" aria-live="polite"></h2>
+          <button class="reset" type="button">Reset</button>
+        </div>
+        <div class="film" role="group" aria-labelledby="prompt"></div>
+      </div>
+    </div>
+  </div>
+  <div class="read">
+    <p aria-live="polite" aria-atomic="true" id="message">
+      I’m q. I research intelligent systems. Here’s what I’ve made.
+    </p>
+  </div>
+</section>

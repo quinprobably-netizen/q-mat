@@ -8,7 +8,6 @@
         "I clicked one bird video. It’s been eleven days. Everything is birds.",
       answer: "The manager would like the link.",
       cat: "Tuxedo Qat",
-      desc: "Tuxedo Qat watches bird TV without a Google login or algorithm.",
       vend: "Tuxedo Qat slid down with the mini CRT. Still refuses to log in.",
       visit:
         "Back from torquil. Tuxedo Qat subscribed you to zero cat algorithms.",
@@ -19,7 +18,6 @@
       issue: "My Wi-Fi says connected. The technician is chewing the cable.",
       answer: "Management confirms the cable is delicious.",
       cat: "Ginger Tabby",
-      desc: "Conductor Tabby traces your Wi-Fi packets from AP to Pi-hole.",
       vend: "Ginger Tabby derailed into the chute with the red packet locomotive.",
       visit: "Back from squelch. Conductor Tabby reports all hops green.",
     },
@@ -29,7 +27,6 @@
       issue: "Every screen in my house is advertising the same local sardine.",
       answer: "The manager has a financial interest in the sardine.",
       cat: "Calico Bouncer",
-      desc: "Calico Qat guards the Raspberry Pi 3 B+ and swats house ads.",
       vend: "Calico Qat dropped in and pinned a stray AD box to the tray.",
       visit: "Back from qberrypi. Calico Qat blocked 412 ads while you played.",
     },
@@ -39,7 +36,6 @@
       issue: "The kitten in my snow globe won’t come down from the tree.",
       answer: "We sent a second kitten. We now need a ladder.",
       cat: "Snow-White Qat",
-      desc: "Snow-White Qat pokes the live Android pine-tree snow globe.",
       vend: "Snow-White Qat tumbled into the chute holding its lit snow globe.",
       visit:
         "Back from qonifer. Snow-White Qat still has snowflakes on its ears.",
@@ -50,7 +46,6 @@
       issue: "The fan curve works. My orange qat is over international waters.",
       answer: "We’ve notified air traffic control.",
       cat: "Fluffy Persian",
-      desc: "Fluffy Persian tests motherboard and Arc fan curves the hard way.",
       vend: "Fluffy Persian escaped the wind tunnel and claimed the upper ledge.",
       visit:
         "Back from omarchy-fans. Fluffy Persian appreciates the quieter curve.",
@@ -61,7 +56,6 @@
       issue: "My GPU keeps hitting a 150 W wall. Is this a political issue?",
       answer: "Management has opened negotiations with the firmware.",
       cat: "Void Qat",
-      desc: "Void Qat loafs on the Intel Arc card. Ask for 190 W and get 149.9 W.",
       vend: "Void Qat hauled the warm 149.9 W GPU into the center of the chute.",
       visit: "Back from qarc. Void Qat confirms PL2 is still 149.9 W forever.",
     },
@@ -71,7 +65,6 @@
       issue: "I asked my CPU for two plus two and it sent back five.",
       answer: "Our accounting department wants to hire it.",
       cat: "Goggled Siamese",
-      desc: "Siamese Qat wears safety goggles to tune Ryzen and Arc from the bar.",
       vend: "Goggled Siamese hopped onto the chute shelf to audit the voltage.",
       visit: "Back from omarchy-oc. Siamese Qat kept the safety net intact.",
     },
@@ -82,7 +75,6 @@
       answer:
         "Your laptop is in a committed relationship. Please give it space.",
       cat: "Tortie Qat",
-      desc: "Tortie Qat naps on backlit laptop keys and tests lid-close rules.",
       vend: "Tortie Qat brought the glowing keyboard downstairs for a warm nap.",
       visit:
         "Back from omarchy-power-plugin. Tortie Qat typed jjjjjjjj while you left.",
@@ -105,6 +97,8 @@
   const description = root.querySelector(".description");
   const bays = [...root.querySelectorAll(".qmatq-bay")];
   const keys = [...root.querySelectorAll("[data-select-slot]")];
+  const links = bays.map((bay) => bay.querySelector(".qmatq-project-link"));
+  const slot = root.querySelector(".slot");
   const chuteBtn = root.querySelector(".qmatq-chute-btn");
   const chuteQats = [...root.querySelectorAll("[data-chute-qat]")];
   const ledCode = root.querySelector(".qmatq-led-code");
@@ -133,7 +127,9 @@
       camera.replaceChildren(
         keys[selected].querySelector("svg").cloneNode(true),
       );
-      description.textContent = qat.desc;
+      description.textContent = slot.querySelector(
+        `[data-page="${qat.name}"]`,
+      ).dataset.description;
       ledOpen.dataset.project = qat.name;
       ledOpen.href = qat.name + ".html";
       ledOpen.textContent = "▶ Run " + qat.name;
@@ -144,12 +140,22 @@
       (vended.has(selected) ? "Return " : "Vend ") + qat.cat,
     );
     keys.forEach((key, i) => {
-      key.setAttribute("aria-pressed", i === selected ? "true" : "false");
+      const active = slot.hidden
+        ? selected === i
+        : links[i].hasAttribute("aria-current");
+      key.setAttribute("aria-pressed", String(active));
+      key.setAttribute(
+        "aria-controls",
+        slot.hidden ? "qat-cam" : "project-slot",
+      );
       key.setAttribute(
         "aria-label",
-        "Inspect " + QATS[i].code + " · " + QATS[i].name,
+        (slot.hidden ? "Inspect " : "Run ") +
+          QATS[i].code +
+          " · " +
+          QATS[i].name,
       );
-      bays[i].dataset.selected = String(i === selected);
+      bays[i].dataset.selected = String(active);
       bays[i].dataset.vended = String(vended.has(i));
     });
     for (const g of chuteQats)
@@ -240,7 +246,8 @@
   keys.forEach((btn) => {
     btn.addEventListener("click", () => {
       const idx = Number(btn.dataset.selectSlot);
-      selectSlot(idx, true);
+      if (!slot.hidden) links[idx].click();
+      else selectSlot(idx, true);
     });
   });
 
@@ -309,6 +316,26 @@
     syncChrome();
   });
 
+  root.addEventListener("view", ({ detail }) => {
+    const idx = QATS.findIndex((q) => q.name === detail);
+    links.forEach((link, i) => {
+      if (idx === i) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+    if (idx < 0) syncChrome();
+    if (idx >= 0) {
+      selectSlot(idx, false);
+      ledCode.textContent = "RUN · " + QATS[idx].code;
+      ledMsg.textContent = QATS[idx].cat + " on duty. Type help for commands.";
+    } else if (detail === "desk") {
+      ledCode.textContent = "DESK";
+      ledMsg.textContent = "Pick an object on the desk or type a command.";
+    } else if (ledCode.textContent === "DESK") {
+      ledCode.textContent = "READY";
+      ledMsg.textContent = "Pick a file to play. Type help for commands.";
+    }
+  });
+  root.querySelector(".hotline").onclick = () => manager.click();
   selectSlot(0, false);
   setupManager(manager, QATS, () => selected);
   setupShell(root, QATS, () => selected, selectSlot, vendSlot);

@@ -49,37 +49,6 @@
   background: var(--oc-bar);
   border-bottom: 1px solid var(--oc-edge);
 }
-#omoc-study .oc-bar-left {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  min-width: 0;
-}
-#omoc-study [data-desk] {
-  appearance: none;
-  border: 0;
-  background: none;
-  color: var(--oc-mint);
-  font-size: 14px;
-  font-weight: 500;
-  padding: 4px 0;
-  cursor: pointer;
-  white-space: nowrap;
-}
-#omoc-study [data-desk]:hover,
-#omoc-study .oc-coffee:hover,
-#omoc-study .oc-repo:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-#omoc-study h2 {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--oc-ink);
-  white-space: nowrap;
-}
 #omoc-study .oc-bar-right {
   display: flex;
   align-items: center;
@@ -114,13 +83,6 @@
 #omoc-study .oc-widget[data-state="failed"] {
   color: #ff9c8a;
   border-color: var(--oc-red);
-}
-#omoc-study .oc-coffee {
-  color: var(--oc-brass);
-  font-size: 14px;
-  font-weight: 500;
-  padding: 4px 0;
-  white-space: nowrap;
 }
 #omoc-study .oc-stage {
   position: relative;
@@ -231,13 +193,6 @@
   text-wrap: pretty;
   min-width: 0;
 }
-#omoc-study .oc-repo {
-  color: var(--oc-mint);
-  font-weight: 500;
-  white-space: nowrap;
-  flex-shrink: 0;
-  padding: 3px 0;
-}
 
 @media (prefers-reduced-motion: reduce) {
   #omoc-study .oc-beam-group {
@@ -288,9 +243,7 @@
     white-space: normal;
     overflow-wrap: anywhere;
   }
-  #omoc-study .oc-btn,
-  #omoc-study [data-desk],
-  #omoc-study .oc-coffee {
+  #omoc-study .oc-btn {
     min-height: 40px;
     align-content: center;
   }

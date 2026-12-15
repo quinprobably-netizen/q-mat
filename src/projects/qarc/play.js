@@ -1,6 +1,7 @@
 function play(root) {
   const canvas = root.querySelector(".qa-canvas");
   const ctx = canvas.getContext("2d");
+  const meter = root.querySelector(".qa-meter");
   const statusEl = root.querySelector(".qa-status");
   const fanBtns = [...root.querySelectorAll("[data-fan]")];
   const pl2Btns = [...root.querySelectorAll("[data-pl2]")];
@@ -505,6 +506,7 @@ function play(root) {
   }
 
   function syncButtons() {
+    meter.textContent = `Fan ${FANS[fanIdx].pct}% · PL2 ${PL2S[pl2Idx].w} W → 149.9 W`;
     fanBtns.forEach((b, i) =>
       b.setAttribute("aria-pressed", String(i === fanIdx)),
     );

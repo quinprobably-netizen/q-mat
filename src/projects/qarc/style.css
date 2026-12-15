@@ -38,58 +38,6 @@
   outline: 2px solid var(--qa-amber);
   outline-offset: 2px;
 }
-#qarc-study .qa-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 8px 16px;
-  background: var(--qa-bar);
-  border-bottom: 1px solid var(--qa-line);
-}
-#qarc-study [data-desk] {
-  appearance: none;
-  border: 0;
-  background: none;
-  color: var(--qa-ice);
-  font-size: 14px;
-  font-weight: 500;
-  padding: 5px 0;
-  cursor: pointer;
-  white-space: nowrap;
-}
-#qarc-study [data-desk]:hover,
-#qarc-study .qa-coffee:hover,
-#qarc-study .qa-repo:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-#qarc-study .qa-title {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  min-width: 0;
-}
-#qarc-study h2 {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  color: var(--qa-ink);
-  line-height: 1.1;
-}
-#qarc-study .qa-tag {
-  font-size: 12px;
-  color: var(--qa-muted);
-  white-space: nowrap;
-}
-#qarc-study .qa-coffee {
-  color: var(--qa-amber);
-  font-size: 14px;
-  font-weight: 500;
-  padding: 5px 0;
-  white-space: nowrap;
-}
 #qarc-study .qa-stage {
   position: relative;
   background: #0b1320;
@@ -189,18 +137,8 @@
   text-wrap: pretty;
   min-width: 0;
 }
-#qarc-study .qa-repo {
-  color: var(--qa-ice);
-  font-weight: 500;
-  white-space: nowrap;
-  flex-shrink: 0;
-  padding: 3px 0;
-}
 
 @container (max-width: 560px) {
-  #qarc-study .qa-tag {
-    display: none;
-  }
   #qarc-study .qa-deck {
     flex-direction: column;
     align-items: stretch;
@@ -225,10 +163,6 @@
     gap: 6px;
     padding: 8px 12px 12px;
   }
-  #qarc-study .qa-top {
-    padding: 8px 12px;
-    gap: 8px;
-  }
   #qarc-study .qa-status {
     padding: 9px 12px 8px;
     min-height: 4.1em;
@@ -236,12 +170,6 @@
 }
 
 @container (max-width: 360px) {
-  #qarc-study .qa-top {
-    font-size: 13.5px;
-  }
-  #qarc-study h2 {
-    font-size: 18px;
-  }
   #qarc-study .qa-group {
     flex-direction: column;
     align-items: stretch;
@@ -252,9 +180,7 @@
   }
 }
 @container (max-width: 580px) {
-  #qarc-study .qa-btn,
-  #qarc-study [data-desk],
-  #qarc-study .qa-coffee {
+  #qarc-study .qa-btn {
     min-height: 40px;
     align-content: center;
   }

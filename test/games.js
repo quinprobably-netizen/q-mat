@@ -24,7 +24,7 @@
     const open = (name) => {
       const link = one('#projects a[data-project="' + name + '"]');
       link.click();
-      const view = one("main:not([hidden])");
+      const view = one(".game:not([hidden])");
       check(
         view.dataset.page === name && document.activeElement === view,
         name + " navigation",
@@ -40,10 +40,20 @@
         name + " repo",
       );
       check(
-        view.querySelector(
-          'a[href="https://buymeacoffee.com/Q_theagenticidiot"]',
-        ),
+        one('.session a[href="https://buymeacoffee.com/Q_theagenticidiot"]'),
         name + " coffee",
+      );
+      const selectedLink = one('.files a[aria-current="page"]');
+      check(selectedLink?.dataset.project === name, name + " selected file");
+      check(
+        !!one(".shell").offsetWidth &&
+          !!one(".session").offsetWidth &&
+          !!selectedLink?.offsetWidth,
+        name + " persistent board",
+      );
+      check(
+        one(".slot").offsetWidth && !one("#qat-cam").offsetWidth,
+        name + " game in place of camera",
       );
       size();
     };
@@ -152,6 +162,7 @@
         );
       }
       check(status(".qa-status").includes("149.9"), "power cap");
+      check(status(".qa-meter") === "Fan 100% · PL2 190 W → 149.9 W", "meter");
     }
     back();
     open("omarchy-oc");

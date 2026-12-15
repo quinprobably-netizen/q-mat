@@ -1,5 +1,4 @@
-// Each public project gets a shareable static page. The index also bundles
-// their scenes so Q-MAT can switch between them from a single offline file.
+// Each entry page bundles all scenes for offline play.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
@@ -35,15 +34,7 @@ const rows = projects.map(({ name, object, status, description }) => {
   const repo = github + name;
   if (object) {
     const source = (file) => load("projects/" + name + "/" + file);
-    const body = source("page.html")
-      .replace('href="{{repo}}"', 'href="' + repo + '" ' + external)
-      .replace('href="{{coffee}}"', 'href="' + coffee + '" ' + external);
-    assert(
-      body.includes("data-desk") &&
-        body.includes(repo) &&
-        body.includes(coffee),
-      "Missing links for " + name,
-    );
+    const body = source("page.html");
     games.push({
       name,
       repo,
@@ -74,84 +65,77 @@ const rows = projects.map(({ name, object, status, description }) => {
     "</span></a></li>"
   );
 });
+// A shared board keeps direct links and in-session games identical. Each
+// HTML file can still open every project on its own, including from disk.
+const machine = load("qmat/machine.html");
+const bays = [
+  ...machine.matchAll(/class="qmatq-project-link" data-project="([^"]+)"/g),
+].map((m) => m[1]);
+assert.deepEqual([...bays].sort(), games.map((g) => g.name).sort());
+const parts = games.map(({ name, repo, body, description }) => {
+  const i = bays.indexOf(name);
+  const code = (i < 4 ? "A" : "B") + ((i % 4) + 1);
+  return `<div class="game" tabindex="-1" data-page="${name}" data-description="${escape(description)}" role="region" aria-label="${name}" hidden>
+    <header class="runbar">
+      <a data-desk href="index.html">← Q-MAT</a>
+      <h2>${code} / ${name}</h2>
+      <a href="${repo}" ${external}>GitHub ↗</a>
+    </header>
+    ${body}
+  </div>`;
+});
 const home = load("page.html")
-  .replace("<!-- MACHINE -->", () => load("qmat/machine.html"))
+  .replace("<!-- MACHINE -->", () => machine)
+  .replace("<!-- DESK -->", () => load("desk.html"))
+  .replace("<!-- GAMES -->", () => parts.join("\n"))
   .replace("<!-- MANAGER -->", () => load("qmat/manager.html"))
   .replaceAll("{{coffee}}", coffee)
   .replace("<!-- CATALOG -->", () => "<ul>" + rows.join("\n") + "</ul>");
 const headTitle = "Q-MAT BBS · q’s projects";
 const intro =
   "I’m q. I research intelligent systems. Play with eight qats and explore my software for Linux, Android and Raspberry Pi.";
+const styles = [
+  load("base.css"),
+  load("room.css"),
+  load("qmat/style.css"),
+  load("qmat/manager.css"),
+  load("pixels.css"),
+  ...games.map((g) => g.css),
+  load("qmat/session.css"),
+].join("\n");
+const players = games
+  .map((p) => JSON.stringify(p.name) + ": " + p.js.trim())
+  .join(",\n");
+const script = [
+  "(() => {",
+  '"use strict";',
+  ...[
+    "qmat/manager.js",
+    "qmat/skyline.js",
+    "qmat/shell.js",
+    "qmat/machine.js",
+    "tiles.js",
+    "scene.js",
+    "desk.js",
+  ].map(load),
+  "})();",
+  "(() => {",
+  '"use strict";',
+  load("pixels.js"),
+  "const players = {" + players + "};",
+  load("navigation.js"),
+  "})();",
+].join("\n");
+new Script(script);
+assert(!/<\/script/i.test(script));
 function build(single = null) {
-  const pages = single ? [single] : games;
-  const needsPixels = pages.some((p) => p.body.includes("pixel-scene"));
-  const styles = [
-    load("base.css"),
-    !single && load("room.css"),
-    !single && load("qmat/style.css"),
-    !single && load("qmat/manager.css"),
-    needsPixels && load("pixels.css"),
-    ...pages.map((p) => p.css),
-  ]
-    .filter(Boolean)
-    .join("\n");
-  const parts = pages.map(({ name, body, description, repo }) => {
-    const fallback = single
-      ? '<noscript><div class="plain"><a href="index.html">← Q-MAT</a><h1>' +
-        name +
-        "</h1><p>" +
-        escape(description) +
-        '</p><a href="' +
-        repo +
-        '" ' +
-        external +
-        '>GitHub ↗</a> <a href="' +
-        coffee +
-        '" ' +
-        external +
-        ">Buy q a coffee ↗</a></div></noscript>"
-      : "";
-    return (
-      '<main class="study game" tabindex="-1" data-page="' +
-      name +
-      '" ' +
-      (single ? "" : "hidden") +
-      '><h1 class="sr-only">' +
-      name +
-      " · q’s projects</h1>" +
-      fallback +
-      body +
-      "</main>"
-    );
-  });
-  const body = (single ? "" : home) + parts.join("\n");
-  const players = pages
-    .map((p) => JSON.stringify(p.name) + ": " + p.js.trim())
-    .join(",\n");
-  const scripts = [
-    "(() => {",
-    '"use strict";',
-    needsPixels ? load("pixels.js") : "",
-    "const players = {" + players + "};",
-    load("navigation.js"),
-    "})();",
-  ];
-  if (!single)
-    scripts.unshift(
-      "(() => {",
-      '"use strict";',
-      load("qmat/manager.js"),
-      load("qmat/skyline.js"),
-      load("qmat/shell.js"),
-      load("qmat/machine.js"),
-      ...["tiles.js", "scene.js", "desk.js"].map(load),
-      "})();",
-    );
-  const script = scripts.join("\n");
+  const fallback = single
+    ? `<a href="index.html">← Q-MAT</a><h2>${single.name}</h2><p>${escape(single.description)}</p><a href="${single.repo}" ${external}>GitHub ↗</a>`
+    : "I’m q. I research intelligent systems.";
+  const body = home.replace("<!-- FALLBACK -->", () => fallback);
   const filename = (single?.name ?? "index") + ".html";
-  new Script(script, { filename });
-  assert(!/<\/script/i.test(script));
   const html = documentTemplate
+    .replace("{{entry}}", single?.name ?? "index")
     .replace("{{title}}", single ? single.name + " · q’s projects" : headTitle)
     .replace("{{description}}", escape(single?.description ?? intro))
     .replace("/* STYLES */", () => styles)

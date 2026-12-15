@@ -71,47 +71,6 @@
   min-height: 30px;
   margin-bottom: 7px;
 }
-#torquil-page .tq-head-left {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  min-width: 0;
-}
-#torquil-page [data-desk] {
-  appearance: none;
-  border: 0;
-  background: none;
-  color: var(--tq-amber);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.2;
-  padding: 5px 0;
-  cursor: pointer;
-  white-space: nowrap;
-}
-#torquil-page [data-desk]:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-#torquil-page .tq-brand {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  min-width: 0;
-}
-#torquil-page .tq-brand h2 {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--tq-cream);
-  line-height: 1.1;
-}
-#torquil-page .tq-brand span {
-  font-size: 12px;
-  color: var(--tq-muted);
-  white-space: nowrap;
-}
 #torquil-page .tq-meter {
   font-size: 11px;
   font-weight: 600;
@@ -414,35 +373,8 @@
   text-wrap: pretty;
   min-width: 0;
 }
-#torquil-page .tq-links {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex-shrink: 0;
-}
-#torquil-page .tq-links a {
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;
-  white-space: nowrap;
-  padding: 4px 0;
-}
-#torquil-page .tq-links a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-#torquil-page .tq-repo {
-  color: var(--tq-ice);
-}
-#torquil-page .tq-coffee {
-  color: var(--tq-amber);
-  border-bottom: 1px solid #90664f;
-}
 
 @container (max-width: 560px) {
-  #torquil-page .tq-brand span {
-    display: none;
-  }
   #torquil-page .tq-frames {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -451,10 +383,6 @@
     align-items: flex-start;
     gap: 8px;
     padding: 12px 14px;
-  }
-  #torquil-page .tq-links {
-    flex-wrap: wrap;
-    gap: 6px 16px;
   }
 }
 
@@ -469,9 +397,6 @@
   #torquil-page .tq-head {
     flex-wrap: wrap;
     gap: 4px 8px;
-  }
-  #torquil-page .tq-head-left {
-    gap: 8px;
   }
   #torquil-page .tq-prompt-tag {
     padding: 0 6px;
@@ -530,8 +455,5 @@
   #torquil-page .tq-strip-bar {
     flex-direction: column;
     gap: 2px;
-  }
-  #torquil-page .tq-links a {
-    padding: 7px 0;
   }
 }

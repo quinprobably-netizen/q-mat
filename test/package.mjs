@@ -23,6 +23,9 @@ assert(
 assert(home.includes('href="#desk"'));
 for (const file of files) {
   const html = read("dist/" + file);
+  assert(html.includes('data-entry="' + file.slice(0, -5) + '"'));
+  assert.equal((html.match(/class="qmatq-project-link"/g) ?? []).length, 8);
+  assert.equal((html.match(/class="game" tabindex/g) ?? []).length, 8);
   assert(
     !/<(?:script|img|iframe|video|audio|link)[^>]+(?:src|href)="https?:/i.test(
       html,

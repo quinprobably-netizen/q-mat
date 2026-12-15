@@ -83,9 +83,9 @@
   color: #edebff;
 }
 .qmatq {
-  font: clamp(14px, 1.33cqi, 22px)/1.35 var(--mono);
+  font: clamp(14px, 1.24cqi, 19px)/1.35 var(--mono);
 }
-.qmatq :is(button, input) {
+.qmatq :is(button, input):not(:where(.slot *)) {
   display: inline-block;
   cursor: pointer;
   border: 0;
@@ -94,7 +94,7 @@
   padding: 0;
   font: inherit;
 }
-.qmatq button:hover {
+.qmatq button:hover:not(:where(.slot *)) {
   text-decoration: underline;
 }
 .qmatq :focus-visible {
@@ -108,7 +108,8 @@
 }
 .qmatq .session {
   background: #29206d;
-  padding: 0 2.5%;
+  padding: 0 2%;
+  min-height: 38px;
   color: var(--cy);
 }
 .qmatq .baud {
@@ -122,7 +123,7 @@
 .qmatq .skyline {
   display: block;
   width: 100%;
-  height: clamp(68px, 17.5cqi, 340px);
+  height: clamp(70px, 15cqi, 210px);
   object-fit: cover;
   image-rendering: pixelated;
 }
@@ -136,11 +137,11 @@
 }
 .qmatq .board {
   display: grid;
-  grid-template-columns: 1.46fr 1fr 1.04fr;
-  gap: 1.4cqi;
-  margin: 1.7em 2% 1em;
+  grid-template-columns: 34% 1fr 1fr;
+  gap: 1.5cqi;
+  margin: 1.5em 1.6% 1em;
 }
-.qmatq .board section {
+.qmatq .board > section {
   position: relative;
   border: 3px double var(--line);
   padding: 1em 0.8em 0.7em;
@@ -150,7 +151,7 @@
   font: inherit;
   margin: 0;
 }
-.qmatq .board h2 {
+.qmatq .board > section > h2 {
   position: absolute;
   top: -0.8em;
   left: 12px;
@@ -169,7 +170,7 @@
 }
 .qmatq-bay {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto 1fr;
   align-items: center;
   gap: 0.65em;
   padding: 0 0.4em;
@@ -193,7 +194,7 @@
 }
 .qmatq .thumb svg {
   display: block;
-  width: clamp(42px, 4.45cqi, 80px);
+  width: clamp(36px, 4.6cqi, 64px);
   height: auto;
 }
 .qmatq .bay-empty,
@@ -212,19 +213,14 @@
   display: none;
 }
 .qmatq .tag {
-  font-size: 0.8em;
-  color: #b5a9f8;
-  text-align: right;
-}
-.qmatq [data-selected="true"] .tag {
-  color: #29205d;
+  display: none;
 }
 .qmatq [data-visited="true"] .thumb span {
   font-size: 0;
 }
 .qmatq [data-visited="true"] .thumb span::after {
   content: "✓";
-  font: clamp(14px, 1.33cqi, 22px) var(--mono);
+  font: clamp(14px, 1.24cqi, 19px) var(--mono);
   display: inline-block;
   width: 2ch;
   text-align: center;
@@ -260,8 +256,8 @@
 }
 .qmatq-led-open {
   text-align: center;
-  background: #4537a2;
-  color: #fff;
+  background: var(--cy);
+  color: var(--night);
   padding: 7px 0;
   overflow-wrap: anywhere;
 }
@@ -308,10 +304,10 @@
   min-height: 32px;
 }
 .qmatq .shell {
-  --lime: #baff39;
+  --lime: #99fa89;
   background: #050c08;
   color: var(--lime);
-  margin: 0 2% 1em;
+  margin: 0 1.6% 1em;
   border: 1px solid #356b43;
 }
 .qmatq .strip {
@@ -340,7 +336,7 @@
   grid-template-columns: 1.42fr 1fr;
   align-items: center;
   gap: 1.5em;
-  padding: 8px 12px;
+  padding: 6px 10px;
 }
 .qmatq .qmatq-led-msg {
   color: #b7efb2;
@@ -357,14 +353,14 @@
 .qmatq form:focus-within {
   border-color: var(--lime);
 }
-.qmatq label {
+.qmatq .shell label {
   display: flex;
   align-items: center;
   gap: 1ch;
   white-space: nowrap;
   flex: 1;
 }
-.qmatq input {
+.qmatq .shell input {
   flex: 1;
   width: 0;
   min-width: 0;
@@ -373,7 +369,7 @@
   cursor: text;
   color: #ddffcc;
 }
-.qmatq input::placeholder {
+.qmatq .shell input::placeholder {
   color: #9ab99a;
 }
 .qmatq form button {
@@ -385,7 +381,7 @@
   display: none;
 }
 .qmatq:not([hidden]) ~ .directory {
-  font: clamp(14px, 1.33cqi, 22px)/1.35 var(--mono);
+  font: clamp(14px, 1.24cqi, 19px)/1.35 var(--mono);
   background: #29206d;
 }
 .qmatq:not([hidden]) ~ .directory :is(.change-view, #projects) {
@@ -414,18 +410,10 @@
   min-height: 40px;
   color: var(--sun);
 }
-@container (max-width:1160px) {
-  .qmatq .tag {
-    display: none;
-  }
-  .qmatq-bay {
-    grid-template-columns: auto 1fr;
-  }
-}
 @container (max-width:920px) {
   .qmatq .board {
-    grid-template-columns: 1.35fr 1fr;
-    gap: 20px 1.5cqi;
+    grid-template-columns: 1.22fr 1fr;
+    row-gap: 1.5em;
   }
   .qmatq .sysop {
     grid-column: 1/-1;
@@ -450,9 +438,6 @@
   .qmatq .camera svg {
     max-height: clamp(135px, 20cqi, 195px);
   }
-  .qmatq .skyline {
-    height: 20.8cqi;
-  }
   .qmatq .console {
     gap: 12px;
   }
@@ -470,202 +455,5 @@
   }
   .qmatq .qmatq-led-msg {
     min-height: 0;
-  }
-}
-@container (max-width:650px) {
-  .qmatq .board {
-    grid-template-columns: 1.05fr 1fr;
-  }
-  .qmatq .board section {
-    padding: 12px 5px 4px;
-  }
-  .qmatq .board h2 {
-    font-size: 12px;
-    left: 5px;
-    padding: 0 4px;
-  }
-  .qmatq .abbrev {
-    display: inline;
-  }
-  .qmatq .longname,
-  .qmatq .thumb span {
-    display: none;
-  }
-  .qmatq .thumb svg {
-    width: clamp(35px, 11cqi, 58px);
-  }
-  .qmatq-bay {
-    gap: 4px;
-    padding-inline: 3px;
-  }
-  .qmatq .thumb {
-    min-height: 39px;
-  }
-  .qmatq-project-link {
-    font-size: clamp(13px, 3.2cqi, 16px);
-  }
-  .qmatq [data-visited="true"] .thumb {
-    border-bottom: 2px solid var(--pink);
-  }
-  .qmatq .greet {
-    flex-wrap: wrap;
-    gap: 2px 8px;
-    text-align: center;
-  }
-  .qmatq .pair {
-    flex-wrap: wrap;
-  }
-  .qmatq .pair button {
-    flex: auto;
-  }
-  .qmatq .sysop {
-    gap: 4px;
-  }
-  .qmatq .manager-call {
-    font-size: 13px;
-  }
-  .qmatq .manager-call svg {
-    max-height: 20cqi;
-  }
-  .qmatq .stock {
-    flex-wrap: wrap;
-    font-size: 13px;
-    line-height: 1.1;
-  }
-  .qmatq .session {
-    font-size: 13px;
-    gap: 8px;
-  }
-  .qmatq .console {
-    padding: 8px;
-  }
-  .qmatq input {
-    font-size: 16px;
-  }
-  .qmatq form button,
-  .qmatq input {
-    min-height: 42px;
-  }
-}
-@container (max-width:450px) {
-  .qmatq .session {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    row-gap: 0;
-    padding-top: 5px;
-  }
-  .qmatq .baud {
-    grid-row: 2;
-    text-align: left;
-  }
-  .qmatq-coffee {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    align-self: center;
-  }
-  .qmatq .description,
-  .qmatq .qmatq-led-open,
-  .qmatq .pair {
-    font-size: 13px;
-  }
-  .qmatq .thumb,
-  .qmatq .pair button {
-    min-height: 40px;
-  }
-  .qmatq .baud {
-    min-height: 26px;
-    text-align: left;
-  }
-  .qmatq .sysop {
-    grid-template-columns: 1fr 1.4fr;
-  }
-  .qmatq .stock > span {
-    width: 100%;
-    text-align: center;
-  }
-  .qmatq .board {
-    margin-top: 1.45em;
-  }
-  .qmatq .strip {
-    font-size: 12px;
-  }
-}
-@media (min-width: 921px) and (max-height: 950px) {
-  .qmatq {
-    font-size: clamp(14px, 1.3cqi, 17px);
-  }
-  .qmatq .board {
-    margin-block: 1.35em 0.68em;
-  }
-  .qmatq .skyline {
-    height: min(18cqi, 220px);
-  }
-  .qmatq .camera svg {
-    max-height: min(16cqi, 178px);
-  }
-  .qmatq .thumb svg {
-    width: min(4.45cqi, 54px);
-  }
-  .qmatq .manager-call svg {
-    max-height: min(155px, 13cqi);
-  }
-  .qmatq-chute-svg {
-    max-height: 108px;
-  }
-  .qmatq .shell {
-    margin-bottom: 0.6em;
-  }
-  .qmatq .console {
-    padding-block: 5px;
-  }
-}
-@media (min-width: 921px) and (max-height: 800px) {
-  .qmatq {
-    font-size: clamp(14px, 1.25cqi, 16px);
-  }
-  .qmatq .skyline {
-    height: clamp(155px, 18.5cqi, 184px);
-  }
-  .qmatq .camera svg {
-    max-height: 150px;
-  }
-  .qmatq .manager-call svg {
-    max-height: 132px;
-  }
-  .qmatq .thumb svg {
-    width: 46px;
-  }
-  .qmatq .board {
-    margin-block: 21px 10px;
-  }
-  .qmatq .board section {
-    padding-block: 12px 6px;
-  }
-  .qmatq-chute-svg {
-    max-height: 90px;
-  }
-  .qmatq .console {
-    padding-block: 4px;
-  }
-}
-
-@media (min-width: 1600px) and (min-height: 951px) and (max-height: 1140px) {
-  .qmatq {
-    font-size: 19px;
-  }
-  .qmatq .skyline {
-    height: 272px;
-  }
-  .qmatq .camera svg {
-    max-height: 246px;
-  }
-  .qmatq .manager-call svg {
-    max-height: 195px;
-  }
-  .qmatq .thumb svg {
-    width: 71px;
-  }
-  .qmatq-chute-svg {
-    max-height: 124px;
   }
 }

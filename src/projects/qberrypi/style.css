@@ -53,11 +53,6 @@
   min-height: 2.8em;
   align-content: center;
 }
-.house h2 small {
-  font-size: 0.62em;
-  color: var(--ice);
-  letter-spacing: 0;
-}
 @container (max-width:525px) {
   .house .switch {
     display: block;
@@ -71,8 +66,5 @@
   }
   .house .rooms {
     inset: 28% 2% 4%;
-  }
-  .house h2 small {
-    display: none;
   }
 }

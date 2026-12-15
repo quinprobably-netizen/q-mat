@@ -106,21 +106,12 @@
     flex-basis: 100%;
     order: 3;
   }
-  .wind h2 {
-    order: 3;
-    width: 100%;
-    font-size: 19px;
-    padding-bottom: 5px;
-  }
   .wind .controls {
     padding: 10px 5cqi;
   }
   .wind .curve small {
     right: calc(100% + 3px);
     font-size: 11px;
-  }
-  .wind .head {
-    gap: 3px;
   }
   .wind .ax {
     font-size: 13px;

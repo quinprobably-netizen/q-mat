@@ -77,6 +77,23 @@
     submit("restock");
     submit("run b2");
     check(!one("[data-page=qarc]").hidden, "run by bay");
+    check(links[5].getAttribute("aria-current") === "page", "active game");
+    const boxes = all(".qmatq-bay").map((b) => b.getBoundingClientRect());
+    const slot = one(".slot").getBoundingClientRect();
+    if (one("#workbench").clientWidth <= 700) {
+      check(boxes[0].top >= slot.bottom, "selector below game");
+      check(
+        boxes[0].top === boxes[3].top &&
+          boxes[4].top > boxes[3].top &&
+          boxes[4].top === boxes[7].top,
+        "two rows of four qats",
+      );
+    } else {
+      check(
+        boxes.every((b) => b.right <= slot.left),
+        "file list beside game",
+      );
+    }
     history.replaceState(null, "", start);
     window.dispatchEvent(new PopStateEvent("popstate"));
     check(document.activeElement === input, "shell focus after game");
@@ -172,7 +189,7 @@
     for (const a of links) {
       a.click();
       const slug = a.dataset.project;
-      const game = one("main:not([hidden])");
+      const game = one(".game:not([hidden])");
       check(
         game.dataset.page === slug &&
           game.querySelector("[data-desk]").textContent.includes("Q-MAT"),

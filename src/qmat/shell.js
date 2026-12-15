@@ -1,7 +1,7 @@
 // Commands here only control the local toys. Keep user input out of markup.
 function setupShell(root, qats, selected, selectSlot, vendSlot) {
   const get = (s) => root.querySelector(s);
-  const form = get("form");
+  const form = get(".shell form");
   const input = form.elements.cmd;
   const output = get(".qmatq-led-msg");
   const code = get(".qmatq-led-code");
@@ -117,12 +117,19 @@ function setupShell(root, qats, selected, selectSlot, vendSlot) {
       e.metaKey ||
       e.altKey ||
       e.isComposing ||
+      e.target?.closest?.(
+        ".slot input, .slot textarea, .slot [contenteditable]",
+      ) ||
       e.target === input
     )
       return;
     const key = e.key.toLowerCase();
     if (key === "arrowup" || key === "arrowdown") {
-      if (directory.contains(e.target)) return;
+      if (
+        directory.contains(e.target) ||
+        e.target?.closest?.(".slot button,.slot [role=slider]")
+      )
+        return;
       e.preventDefault();
       const next =
         (selected() + (key === "arrowdown" ? 1 : -1) + keys.length) %

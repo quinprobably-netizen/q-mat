@@ -1,85 +1,94 @@
-// Hosted project routes have standalone HTML pages. A local copy of the
-// index can open the same games using fragments without reading other files.
-const home = document.querySelector("#workbench");
+// Keep the board, shell and game instances alive between local and hosted routes.
+const machine = document.querySelector(".qmatq");
+const desk = machine.querySelector("#night");
+const slot = machine.querySelector(".slot");
+const manager = document.querySelector("#service");
+const hotline = machine.querySelector(".hotline");
+const switcher = document.querySelector(".change-view");
 const pages = new Map(
-  [...document.querySelectorAll("[data-page]")].map((page) => [
-    page.dataset.page,
-    page,
-  ]),
+  [...slot.querySelectorAll("[data-page]")].map((p) => [p.dataset.page, p]),
 );
 const initialized = new Set();
-function activate(page) {
-  if (initialized.has(page)) return;
-  players[page.dataset.page](page.querySelector("section"));
-  initialized.add(page);
-}
-if (!home) {
-  const page = pages.values().next().value;
-  activate(page);
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") page.querySelector("[data-desk]").click();
-  });
-  return;
-}
-
-const machine = home.querySelector(".qmatq");
-const desk = home.querySelector("#night");
-const switcher = home.querySelector(".change-view");
-const manager = home.querySelector("#service");
-const title = document.title;
-let current = null;
-let origin = null;
+const local = location.protocol === "file:";
+let current;
+let origin;
 let scrollPosition = 0;
 switcher.hidden = false;
 
-function showHome(onDesk) {
-  machine.hidden = onDesk;
-  desk.hidden = !onDesk;
-  switcher.textContent = onDesk ? "← Q-MAT" : "Original desk →";
-  switcher.href = onDesk ? "#machine" : "#desk";
-  document.title = onDesk ? "q’s desk · Night shift" : title;
-}
-
 function restore() {
-  const url = new URL(location.href);
+  const path = location.pathname
+    .split("/")
+    .pop()
+    .replace(/\.html$/, "");
   const name =
-    url.hash.slice(1) ||
-    url.pathname
-      .split("/")
-      .pop()
-      .replace(/\.html$/, "");
-  const page = pages.get(name) ?? null;
+    location.hash.slice(1) ||
+    (pages.has(path) || path === "index" ? path : document.body.dataset.entry);
+  const page = pages.get(name);
+  const view = page || (name === "desk" ? desk : null);
+  if (view === current) return;
   if (manager.open) manager.close();
-  if (!page) showHome(name === "desk");
-  if (current === page) return;
-  if (current) current.hidden = true;
+  if (current) {
+    current.hidden = true;
+    if (current !== desk)
+      machine.dispatchEvent(
+        new CustomEvent("visit", { detail: current.dataset.page }),
+      );
+  }
+  const firstLoad = current === undefined;
+  current = view;
+  slot.hidden = !view;
+  hotline.hidden = !view;
+  machine.querySelector("#qat-cam").hidden = !!view;
+  machine.querySelector(".sysop").hidden = !!view;
+  switcher.textContent = view === desk ? "← Q-MAT" : "Original desk →";
+  switcher.href = view === desk ? "#machine" : "#desk";
+  if (view) view.hidden = false;
+  const slug = page?.dataset.page;
+  machine.dispatchEvent(
+    new CustomEvent("view", { detail: slug || (view ? "desk" : "home") }),
+  );
   if (page) {
-    home.hidden = true;
-    page.hidden = false;
     const fromDesk = history.state?.fromDesk;
     const back = page.querySelector("[data-desk]");
     back.textContent = fromDesk ? "← Desk" : "← Q-MAT";
     back.href = fromDesk ? "index.html#desk" : "index.html";
-    activate(page);
-    document.title = page.dataset.page + " · q’s projects";
-    page.focus({ preventScroll: true });
+    if (!initialized.has(page)) {
+      players[slug](page.querySelector("section"));
+      initialized.add(page);
+    }
+    document.title = slug + " · q’s projects";
+    if (!firstLoad) page.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   } else {
-    home.hidden = false;
-    machine.dispatchEvent(
-      new CustomEvent("visit", { detail: current.dataset.page }),
-    );
-    window.scrollTo(0, scrollPosition);
-    if (origin?.isConnected) origin.focus({ preventScroll: true });
+    document.title = view
+      ? "q’s desk · Night shift"
+      : "Q-MAT BBS · q’s projects";
+    if (firstLoad) return;
+    const returning = origin?.getClientRects().length;
+    const focus = returning
+      ? origin
+      : view
+        ? desk.querySelector(".spot")
+        : machine.querySelector("[data-home]");
+    focus.focus({ preventScroll: true });
+    window.scrollTo(0, returning ? scrollPosition : 0);
   }
-  current = page;
+}
+
+function switchView(onDesk) {
+  const route = local
+    ? onDesk
+      ? "#desk"
+      : "#machine"
+    : "index.html" + (onDesk ? "#desk" : "");
+  origin = null;
+  history.replaceState(null, "", route);
+  restore();
+  window.scrollTo(0, 0);
 }
 function back() {
   if (history.state?.nightShift) history.back();
-  else {
-    history.replaceState(null, "", location.href.split("#")[0]);
-    restore();
-  }
+  else switchView(false);
 }
 document.addEventListener("click", (e) => {
   if (
@@ -93,46 +102,53 @@ document.addEventListener("click", (e) => {
     return;
   const a = e.target.closest("a");
   if (!a || a.target) return;
-  if (current && a.hasAttribute("data-desk")) {
+  if (a.hasAttribute("data-desk")) {
     e.preventDefault();
     back();
     return;
   }
-  if (a === switcher) {
+  if (a === switcher || a.hasAttribute("data-home")) {
     e.preventDefault();
-    history.replaceState(null, "", a.getAttribute("href"));
-    restore();
-    window.scrollTo(0, 0);
-    const first = desk.hidden
-      ? machine.querySelector("a")
-      : desk.querySelector(".spot");
-    first.focus({ preventScroll: true });
+    switchView(a === switcher && current !== desk);
     return;
   }
   const page = pages.get(a.dataset.project);
   if (!page) return;
-  const route =
-    location.protocol === "file:"
-      ? "#" + a.dataset.project
-      : a.getAttribute("href");
+  const route = local ? "#" + a.dataset.project : a.getAttribute("href");
+  // A change of game stays in the same history entry. Back always restores
+  // the desk or the BBS, including the focus and scroll position we left.
+  const switching = current && current !== desk;
   try {
-    history.pushState({ nightShift: true, fromDesk: !desk.hidden }, "", route);
+    if (switching) history.replaceState(history.state, "", route);
+    else
+      history.pushState(
+        { nightShift: true, fromDesk: current === desk },
+        "",
+        route,
+      );
   } catch {
     return;
   }
   e.preventDefault();
-  origin = manager.open
-    ? machine.querySelector(".manager-call")
-    : document.activeElement === machine.querySelector("input")
-      ? document.activeElement
-      : a;
-  scrollPosition = window.scrollY;
-  restore();
+  if (!switching) {
+    origin = manager.open
+      ? current
+        ? hotline
+        : machine.querySelector(".manager-call")
+      : document.activeElement === machine.querySelector(".shell input")
+        ? document.activeElement
+        : a;
+    scrollPosition = window.scrollY;
+  }
+  if (manager.open) manager.close();
+  if (current === page) page.focus();
+  else restore();
 });
 document.addEventListener("keydown", (e) => {
-  if (current && e.key === "Escape" && !e.defaultPrevented) {
+  if (current && e.key === "Escape" && !manager.open && !e.defaultPrevented) {
     e.preventDefault();
-    back();
+    if (current === desk) switchView(false);
+    else back();
   }
 });
 window.addEventListener("popstate", restore);

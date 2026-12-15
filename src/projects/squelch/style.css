@@ -14,26 +14,12 @@
   color: inherit;
   padding: 10px 0;
 }
-.railway .timetable,
 .railway .switch {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
   padding: 8px 4cqi;
-}
-.railway .timetable [data-desk],
-.railway .source {
-  color: #91dbec;
-}
-.railway .timetable a {
-  color: #ffd185;
-}
-.railway h2 {
-  margin: 0;
-  font-size: clamp(23px, 4.2cqi, 34px);
-  font-weight: 500;
-  letter-spacing: -0.035em;
 }
 .railway .view {
   position: relative;
@@ -88,12 +74,6 @@
 .railway .switch button:active {
   transform: translateY(2px);
 }
-.railway .switch .source {
-  margin-left: auto;
-}
-.railway .timetable [data-desk]:hover {
-  text-decoration: underline;
-}
 .railway .narrate {
   margin: 0;
   padding: 16px 4cqi;
@@ -107,15 +87,6 @@
   }
   .railway .switch button {
     padding: 9px 10px;
-  }
-  .railway .switch .source {
-    margin: 0;
-    width: 100%;
-    padding: 5px 0;
-  }
-  .railway .timetable {
-    gap: 6px;
-    font-size: 14px;
   }
   .railway .stations b {
     padding: 1px 3px;
@@ -131,8 +102,5 @@
   }
   .railway canvas {
     height: 51cqi;
-  }
-  .railway h2 {
-    font-size: 21px;
   }
 }

@@ -1,12 +1,14 @@
 # Q-MAT BBS · q’s projects
 
-Play [Q-MAT](https://quinprobably-netizen.github.io/q-mat/) or run `node build.mjs` and open `dist/index.html` in a browser. With JavaScript enabled, that one file includes all eight playable project scenes. Nothing is fetched until you follow a link to GitHub or Buy Me a Coffee. No accounts, analytics or stored preferences. The games simulate the projects locally.
+Play [Q-MAT](https://quinprobably-netizen.github.io/q-mat/) or run `node build.mjs` and open `dist/index.html` in a browser. With JavaScript enabled, each of the nine pages includes the whole BBS and all eight playable scenes. Nothing is fetched until you follow a link to GitHub or Buy Me a Coffee. No accounts, analytics or stored preferences. The games simulate the projects locally.
 
 To host the site, extract the `night-shift.zip` produced by `./package.sh` into one directory on any static host. Keep all nine files together so direct links, new tabs, refreshes and the no-script directory work. No URL rewriting or backend is needed.
 
 ## Alleycat BBS
 
 Click a project name to play. Click a thumbnail or use ↑ and ↓ to inspect a qat. Hit Enter to play the selected project. Click the large picture in **Qat cam** to send that qat to the tray or bring it back. **PSPSPS** coaxes the next one downstairs. Click the full tray to pet all eight.
+
+On a narrow screen the file list becomes two rows of four qats below the preview. While playing or at the desk, tap the picture or the name to switch projects. Switching games keeps your place in each one. Back takes you to the original BBS or desk view.
 
 Choose **Get the manager** or press M to open the selected project’s support ticket. You can escalate, reopen, pet the technician or jump into the game. **C0 · Coffee** is a toy. **Buy q a coffee ↗** is the real link.
 
@@ -34,9 +36,9 @@ GitHub Pages serves the root of the `gh-pages` branch. It contains the nine gene
 
 Run `node build.mjs` with a current Node.js installation. The build uses only built-in modules. Edit files under [src](src) and rebuild. The output under [dist](dist) is generated.
 
-- [qmat](src/qmat) holds the BBS, terminal, pixel skyline and support dialog. The bay order in machine.html matches the project and ticket data in machine.js.
-- [projects.json](src/projects.json) maps each public repository to a desk object or a directory-only status. Each active name has its own folder under [projects](src/projects) containing markup, scoped styles and a `play(root)` function. Use the existing repo and coffee placeholders in new scenes.
-- [build.mjs](build.mjs) sets the GitHub account and support URL, generates the catalog and packages each scene into both a direct page and the homepage. [navigation.js](src/navigation.js) handles in-page navigation. Hosted links use relative HTML filenames. Opening the homepage from disk uses URL fragments.
+- [qmat](src/qmat) holds the BBS, terminal, pixel skyline and support dialog. The bay order in machine.html matches the project and ticket data in machine.js. The shared layout and mobile selector live in session.css.
+- [projects.json](src/projects.json) maps each public repository to a desk object or a directory-only status. Each active name has its own folder under [projects](src/projects) containing markup, scoped styles and a `play(root)` function. The BBS uses each description for the Qat cam preview and the directory. The shared header supplies the repository and coffee links.
+- [build.mjs](build.mjs) sets the GitHub account and support URL, generates the catalog and packages all scenes into each entry page. [navigation.js](src/navigation.js) handles in-page navigation. Hosted links use relative HTML filenames. Opening the homepage from disk uses URL fragments.
 - [scene.js](src/scene.js) draws the room. [desk.js](src/desk.js) connects the objects and feed. The house, fan curve and record player share [pixels.js](src/pixels.js) and [pixels.css](src/pixels.css).
 
 ## Verify and package

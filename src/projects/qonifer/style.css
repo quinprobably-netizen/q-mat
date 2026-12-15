@@ -17,18 +17,6 @@
   border: none;
   padding: 9px 0;
 }
-.glo .globe-row {
-  display: flex;
-  justify-content: space-between;
-  padding: 8px 5cqi;
-  position: relative;
-  z-index: 1;
-  align-items: center;
-  color: #bcd9e4;
-}
-.glo .globe-row:not(.globe-footer) a:last-child {
-  color: #ffdf9e;
-}
 .glo .winter {
   position: absolute;
   inset: 0;
@@ -89,14 +77,6 @@
   font-size: 0.92em;
   min-height: 3em;
 }
-.glo .globe-row [data-desk]:hover,
-.glo .repo:hover {
-  text-decoration: underline;
-}
-.glo .globe-footer {
-  color: #9ce4ef;
-  padding: 0 5cqi 10px;
-}
 .glo .glass:focus-visible {
   outline-offset: -10px;
 }
@@ -132,8 +112,5 @@
     text-align: center;
     min-height: 2.8em;
     margin: 8px 0 0;
-  }
-  .glo .globe-footer {
-    padding-top: 0;
   }
 }

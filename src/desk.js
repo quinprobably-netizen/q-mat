@@ -213,6 +213,7 @@ back.onclick = () => select(null);
 reset.onclick = startOver;
 root.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && active !== null) {
+    e.stopPropagation();
     e.preventDefault();
     select(null);
   }

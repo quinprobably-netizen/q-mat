@@ -46,7 +46,7 @@ const links = () =>
     .join(",");
 try {
   one(".change-view").click();
-  const coffee = one(".coffee");
+  const coffee = one(".qmatq-coffee");
   check(coffee.href === "https://buymeacoffee.com/Q_theagenticidiot", "coffee");
   check(!one("#projects").open, "starts collapsed");
   size();

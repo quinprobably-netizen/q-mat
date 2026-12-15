@@ -66,15 +66,7 @@
 .music .tail {
   padding-top: 4px;
 }
-.music .head h2 {
-  font-size: clamp(18px, 3cqi, 26px);
-}
 @container (max-width:540px) {
-  .music .head h2 {
-    order: 3;
-    width: 100%;
-    padding-bottom: 6px;
-  }
   .music .lid {
     inset: 10% 24% 0;
     padding-bottom: 6px;

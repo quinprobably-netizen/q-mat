@@ -1,0 +1,568 @@
+#workbench {
+  --panel: #14113c;
+  --paper: #edebff;
+  --muted: #bcb9e9;
+  --keybg: #342981;
+}
+#workbench .slot {
+  border: 3px double var(--line);
+  align-self: start;
+  background: var(--night);
+  min-width: 0;
+}
+#workbench .runbar {
+  display: grid;
+  align-items: center;
+  padding: 0 0.8em;
+  gap: 6px;
+  grid-template-columns: auto 1fr auto;
+  min-height: 40px;
+  color: var(--cy);
+  background: #221b59;
+}
+#workbench .runbar a {
+  padding: 0.65em 0;
+  white-space: nowrap;
+}
+#workbench .runbar h2 {
+  color: var(--pink);
+  text-align: center;
+  font-weight: normal;
+  overflow-wrap: anywhere;
+}
+#workbench .game,
+#workbench #night {
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  container-type: inline-size;
+  --desk: var(--night);
+  --cream: var(--paper);
+  --ice: var(--cy);
+  --amber: var(--sun);
+  --edge: var(--line);
+  font: inherit;
+}
+#workbench .game > section {
+  color: var(--paper);
+  border: 0;
+  --night: #080921;
+  background: var(--night);
+  font: clamp(14px, 2cqi, 17px)/1.43 var(--mono);
+  --tq-bezel: var(--night);
+  --tq-key-bg: var(--keybg);
+  --tq-cream: var(--paper);
+  --tq-line: var(--line);
+  --tq-ice: var(--cy);
+  --tq-amber: var(--sun);
+  --tq-edge: var(--line);
+  --tq-strip: #03031a;
+  --tq-card: var(--panel);
+  --oc-deck: var(--panel);
+  --oc-bar: var(--panel);
+  --oc-ink: var(--paper);
+  --oc-mint: var(--cy);
+  --oc-brass: var(--sun);
+  --oc-edge: var(--line);
+  --qa-bench: var(--panel);
+  --qa-ice: var(--cy);
+  --qa-amber: var(--sun);
+  --qa-line: var(--line);
+  --qa-ink: var(--paper);
+}
+#workbench .game :is(.tq-stage, .tq-bezel) {
+  background: var(--night);
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+#workbench .game .tq-bezel {
+  padding: 8px 12px;
+}
+#workbench .game :is(.tq-head, .oc-bar) {
+  justify-content: flex-end;
+  min-height: 0;
+  padding: 3px 10px;
+  border: 0;
+  background: var(--night);
+}
+#workbench .game :is(.qa-deck, .oc-deck, .switch, .modes, .wind .controls) {
+  background: var(--panel);
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 12px;
+  align-items: center;
+}
+#workbench .game :is(.qa-deck, .oc-deck) {
+  justify-content: space-between;
+}
+#workbench .game :is(.qa-group, .oc-profiles, .oc-actions) {
+  flex-wrap: wrap;
+}
+#workbench .game :is(.qa-label, .modes > span) {
+  color: var(--pink);
+  font: inherit;
+}
+#workbench
+  .game
+  :is(
+    .qa-btn,
+    .oc-btn,
+    .tug,
+    .action,
+    .send-cat,
+    .send-ad,
+    .controls .reset,
+    .modes button,
+    .tq-key,
+    .tq-reset,
+    .lid span,
+    .rooms span
+  ),
+#workbench #night :is(.spot span, .back, .reset),
+#workbench #service .keys button {
+  border: 0;
+  background: var(--keybg);
+  color: var(--paper);
+  font: inherit;
+  font-size: 0.94em;
+  padding: 0.46em 0.64em;
+  box-shadow: none;
+  min-height: 32px;
+  cursor: pointer;
+}
+#workbench .game :is(.tq-key, .tq-reset) {
+  font-size: 0.92em;
+}
+#workbench .game .modes button:before {
+  display: none;
+}
+#workbench
+  .game
+  button:is(.qa-btn, .oc-btn, .modes button, .tq-key)[aria-pressed="true"],
+#workbench #night .spot[aria-pressed="true"] span,
+#workbench #service .keys .raise {
+  background: var(--cy);
+  color: var(--night);
+}
+#workbench
+  .game
+  :is(
+    .qa-btn,
+    .oc-btn,
+    .tug,
+    .action,
+    .send-cat,
+    .send-ad,
+    .controls .reset,
+    .modes button,
+    .tq-key,
+    .tq-reset,
+    .rooms span
+  ):hover,
+#workbench #service .keys button:hover {
+  background: var(--sun);
+  color: var(--night);
+  text-decoration: none;
+}
+#workbench
+  .game
+  :is(.qa-status, .oc-status, .narrate, .headline, .tq-note, .house .switch p),
+#workbench #night .read {
+  font: inherit;
+  background: var(--night);
+  color: var(--sun);
+  padding: 10px 12px;
+  border: 0;
+  margin: 0;
+}
+#workbench .game :is(.qa-foot, .oc-foot, .tail, .tq-read) {
+  display: block;
+  background: var(--night);
+  border-top: 1px solid var(--line);
+  padding: 10px 12px;
+  color: var(--muted);
+  font: inherit;
+}
+#workbench .game :is(.qa-foot, .oc-foot, .tail, .tq-read) p {
+  color: inherit;
+  max-width: none;
+  font: inherit;
+}
+#workbench .game .tq-input,
+#workbench #tq-input,
+#workbench #night .spot {
+  font-family: var(--mono);
+}
+#workbench .game .qa-meter {
+  display: block;
+  padding: 7px 10px;
+  color: var(--cy);
+  text-align: center;
+  font-size: clamp(13px, 2.5cqi, 16px);
+}
+#workbench .game .wind .controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+#workbench #service {
+  background: var(--night);
+  color: var(--paper);
+  font: 15px/1.4 var(--mono);
+}
+#workbench #service .panel {
+  border: 3px double var(--line);
+}
+#workbench #service header {
+  background: #29206d;
+  color: var(--pink);
+}
+#workbench #service .receipt {
+  color: var(--paper);
+  background: var(--panel);
+  box-shadow: none;
+}
+#workbench #service .reply {
+  color: var(--sun);
+  border-color: var(--line);
+}
+#workbench #service .try {
+  color: var(--cy);
+}
+#workbench .qmatq .pair button,
+#workbench .qmatq .stock button {
+  background: var(--keybg);
+  color: var(--paper);
+  padding: 0.33em 0.55em;
+  line-height: 1.25;
+}
+#workbench .qmatq .pair button:hover,
+#workbench .qmatq .stock button:hover {
+  color: var(--night);
+  background: var(--sun);
+}
+#workbench .qmatq .stock {
+  width: 100%;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: clamp(13px, 1.12cqi, 17px);
+}
+#workbench .game .house .rooms button[aria-pressed="true"] span {
+  color: var(--night);
+  background: var(--cy);
+}
+#workbench .game .house .rooms button[aria-pressed="false"] span {
+  background: #742248;
+}
+#workbench .game .house .switch p {
+  background: transparent;
+  padding: 0;
+  flex: 1 1 270px;
+}
+#workbench .game .wind .readout,
+#workbench .game .wind .ax {
+  color: var(--sun);
+}
+#workbench .game .wind .point[aria-pressed="true"]::after {
+  background: var(--cy);
+}
+#workbench .game .wind .curve {
+  margin-right: max(5cqi, 23px);
+}
+#workbench .game .wind .ax {
+  margin-right: max(5cqi, 23px);
+}
+#workbench #night .spot span {
+  min-height: 0;
+  padding: 4px 6px;
+}
+#workbench #night .spot span:before {
+  display: none;
+}
+#workbench #night .read {
+  display: block;
+}
+#workbench #night .project-links a {
+  color: var(--cy);
+}
+#workbench #projects a span:first-child {
+  color: var(--cy);
+}
+#workbench #projects a span:nth-child(2),
+#workbench #projects small {
+  color: var(--muted);
+}
+#workbench #projects a span:last-child {
+  color: var(--sun);
+}
+#workbench #projects a:hover {
+  background: var(--panel);
+}
+#workbench #projects {
+  border-color: var(--line);
+}
+#workbench .game > section :is(.tq-frames, .tq-footer) {
+  font-family: var(--mono);
+}
+#workbench .game .tq-prompt input {
+  font-size: 16px;
+}
+#workbench .qmatq-bay:hover:not([data-selected="true"]) {
+  background: var(--panel);
+}
+#workbench .qa-group .qa-btns {
+  flex-wrap: wrap;
+}
+@container (max-width:850px) {
+  #workbench .qmatq .stock {
+    justify-content: center;
+    font-size: 13px;
+  }
+  #workbench .qmatq .stock > span {
+    text-align: center;
+    width: 100%;
+  }
+}
+@container (max-width:540px) {
+  #workbench .slot .runbar {
+    font-size: 13px;
+  }
+  #workbench .game .qa-group {
+    justify-content: space-between;
+    width: 100%;
+    flex-wrap: nowrap;
+    flex-direction: row;
+    align-items: center;
+  }
+  #workbench .game .qa-group .qa-btns {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    flex: auto;
+    max-width: calc(100% - 36px);
+  }
+  #workbench .game .qa-btn {
+    min-height: 40px;
+  }
+  #workbench .game .qa-label {
+    font-size: 12px;
+  }
+  #workbench .game .oc-deck .oc-btn {
+    min-height: 40px;
+  }
+  #workbench .game .wind .controls {
+    padding: 10px;
+  }
+
+  #workbench .game .qa-group .qa-btn {
+    font-size: 12px;
+    padding-inline: 2px;
+  }
+  #workbench .game .tq-key {
+    min-height: 36px;
+  }
+  #workbench .game .tq-keys {
+    gap: 6px;
+  }
+}
+/* The file list never leaves the board. An open game uses the two bays on the right. */
+.qmatq .board:has(.slot:not([hidden])) {
+  grid-template-columns: 34% minmax(0, 1fr);
+}
+.qmatq .hotline {
+  margin-left: auto;
+  color: var(--cy);
+  min-height: 36px;
+}
+.qmatq .hotline:not([hidden]) + .qmatq-coffee {
+  margin-left: 0;
+}
+#workbench #night .runbar {
+  grid-template-columns: auto 1fr;
+}
+.qmatq .runbar h2 {
+  font: inherit;
+}
+.qmatq .files {
+  padding-inline: 0.65em;
+}
+.qmatq .thumb {
+  min-width: 0;
+}
+.qmatq .qmatq-bay {
+  min-width: 0;
+}
+.qmatq .pair button {
+  min-height: 36px;
+}
+.qmatq .stock > span {
+  white-space: nowrap;
+}
+@container (max-width:1120px) {
+  .qmatq .files .longname {
+    display: none;
+  }
+  .qmatq .files .abbrev {
+    display: inline;
+  }
+  .qmatq .board:has(.slot:not([hidden])) {
+    grid-template-columns: 26% minmax(0, 1fr);
+  }
+}
+@container (max-width:920px) {
+  .qmatq .board > section > h2 {
+    font-size: 13px;
+  }
+  .qmatq .pair button {
+    padding-inline: 4px;
+  }
+}
+/* Two rows of four cartridges, using the same buttons and art as the file list. */
+@container (max-width:700px) {
+  .qmatq .board,
+  .qmatq .board:has(.slot:not([hidden])) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 6px;
+  }
+  .qmatq .board:has(.slot:not([hidden])) {
+    margin-top: 0;
+  }
+  .qmatq .slot {
+    grid-column: 1/-1;
+  }
+  .qmatq .board > .files {
+    grid-column: 1/-1;
+    order: 1;
+    padding: 0;
+    border: 0;
+  }
+  .qmatq .board > .files > h2,
+  .qmatq .thumb span {
+    display: none;
+  }
+  .qmatq .listing {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(2, 1fr);
+    gap: 4px;
+  }
+  .qmatq .qmatq-bay {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+    background: var(--panel);
+  }
+  .qmatq .qmatq-bay[data-selected="true"] {
+    background: var(--cy);
+  }
+  .qmatq .thumb {
+    width: 100%;
+    justify-content: center;
+    min-height: 42px;
+  }
+  .qmatq .thumb svg {
+    width: 44px;
+  }
+  .qmatq .qmatq-project-link {
+    text-align: center;
+    width: 100%;
+    padding: 1px 0 7px;
+    font-size: clamp(12px, 4cqi, 13px);
+  }
+  .qmatq .board > .sysop {
+    display: flex;
+    grid-column: auto;
+    gap: 6px;
+  }
+  .qmatq .camera svg {
+    max-height: 28cqi;
+  }
+  .qmatq .manager-call svg {
+    max-height: 25cqi;
+  }
+  .qmatq-chute-svg {
+    max-height: 18cqi;
+  }
+  .qmatq .board > section:not(.files) {
+    padding: 13px 5px 6px;
+  }
+  .qmatq .board > section > h2 {
+    left: 4px;
+    padding-inline: 4px;
+  }
+  .qmatq .greet {
+    flex-wrap: wrap;
+    gap: 2px 8px;
+    text-align: center;
+  }
+  .qmatq .greet:has(+ .board .slot:not([hidden])) {
+    display: none;
+  }
+  #workbench .runbar {
+    grid-template-columns: 1fr auto;
+    gap: 0;
+  }
+  #workbench .runbar h2 {
+    order: 3;
+    grid-column: 1/-1;
+    text-align: left;
+    padding-bottom: 7px;
+  }
+  #workbench .runbar a {
+    padding: 12px 0;
+  }
+  .qmatq .session {
+    gap: 8px;
+    min-height: 42px;
+  }
+  .qmatq .shell input {
+    font-size: 16px;
+  }
+  .qmatq .shell input,
+  .qmatq form button {
+    min-height: 42px;
+  }
+  .qmatq .stock,
+  .qmatq .pair {
+    flex-wrap: wrap;
+  }
+  .qmatq .stock button,
+  .qmatq .pair button {
+    flex: auto;
+  }
+}
+@container (max-width:540px) {
+  .qmatq .session {
+    gap: 4px;
+    justify-content: space-between;
+    font-size: 13px;
+  }
+  .qmatq .hotline,
+  .qmatq .session .qmatq-coffee {
+    font-size: 12px;
+    margin-left: 0;
+  }
+  .qmatq .session [data-home] span,
+  .qmatq .session:has(.hotline:not([hidden])) .baud {
+    display: none;
+  }
+  .qmatq .baud {
+    font-size: 12px;
+  }
+  .qmatq .description,
+  .qmatq .qmatq-led-open,
+  .qmatq .pair,
+  .qmatq .manager-call {
+    font-size: 13px;
+  }
+  .qmatq .stock button,
+  .qmatq .pair button {
+    min-height: 38px;
+  }
+  .qmatq .strip {
+    font-size: 12px;
+  }
+}

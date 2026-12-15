@@ -2,15 +2,6 @@
   id="qarc-study"
   aria-label="qarc — Intel Arc A-series fan and PL2 workbench toy"
 >
-  <div class="qa-top">
-    <a data-desk href="index.html">← Q-MAT</a>
-    <div class="qa-title">
-      <h2>qarc</h2>
-      <span class="qa-tag">Intel Arc A-series · Linux</span>
-    </div>
-    <a class="qa-coffee" href="{{coffee}}">Buy q a coffee ↗</a>
-  </div>
-
   <div class="qa-stage">
     <canvas
       class="qa-canvas"
@@ -22,6 +13,7 @@
     ></canvas>
   </div>
 
+  <output class="qa-meter" aria-live="off"></output>
   <div class="qa-deck">
     <div class="qa-group" role="group" aria-label="Fan mailbox speed">
       <span class="qa-label">Fan</span>
@@ -68,6 +60,5 @@
       qarc controls fan speeds and power limits on Intel Arc A-series cards in
       Linux. This simulation replays an A580 test.
     </p>
-    <a class="qa-repo" href="{{repo}}">qarc on GitHub ↗</a>
   </div>
 </section>
