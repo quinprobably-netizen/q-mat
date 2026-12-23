@@ -25,8 +25,7 @@ function play(root) {
   const ink = "#16132c",
     rose = "#ee7c68",
     gold = "#ffdc93",
-    cyan = "#68e8d6",
-    violet = "#573655";
+    cyan = "#68e8d6";
   const stops = [45, 135, 225, 315];
   [
     "#282353",

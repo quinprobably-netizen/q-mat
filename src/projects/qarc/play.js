@@ -61,7 +61,7 @@ function play(root) {
   let bladeAngle = 0.25;
   let animFrame = 0;
 
-  // Tiny 3x5 pixel font for crisp canvas labels (0-9, W, ., P, L, N, O, E, R, D)
+  // Tiny 3x5 pixel font for crisp canvas labels (0-9, W, ., P, L, N, O, %)
   const GLYPHS = {
     0: [7, 5, 5, 5, 7],
     1: [2, 6, 2, 2, 7],
@@ -79,9 +79,7 @@ function play(root) {
     L: [4, 4, 4, 4, 7],
     N: [5, 7, 7, 5, 5],
     O: [7, 5, 5, 5, 7],
-    E: [7, 4, 6, 4, 7],
     "%": [5, 1, 2, 4, 5],
-    ":": [0, 2, 0, 2, 0],
   };
 
   function px(g, x, y, w, h, c) {

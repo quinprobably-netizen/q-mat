@@ -59,14 +59,8 @@ function play(root) {
   let catClicks = 0;
 
   function clearTimers() {
-    if (pendingTimer) {
-      clearTimeout(pendingTimer);
-      pendingTimer = 0;
-    }
-    if (testTimer) {
-      clearTimeout(testTimer);
-      testTimer = 0;
-    }
+    clearTimeout(pendingTimer);
+    clearTimeout(testTimer);
   }
 
   function setNetSag(deep) {

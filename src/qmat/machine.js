@@ -226,9 +226,8 @@
     root.dataset.purr =
       root.dataset.purr === "1" && vended.size < QATS.length ? "0" : "1";
     if (vended.size === QATS.length) {
-      const line = PILE_LINES[(purrCount - 1) % PILE_LINES.length];
       ledCode.textContent = "PURR · 8/8";
-      ledMsg.textContent = line;
+      ledMsg.textContent = PILE_LINES[(purrCount - 1) % PILE_LINES.length];
     } else {
       ledCode.textContent = "PURR · " + vended.size + "/8";
       ledMsg.textContent =
@@ -289,9 +288,7 @@
     syncChrome();
   });
 
-  chuteBtn.addEventListener("click", () => {
-    petChute();
-  });
+  chuteBtn.addEventListener("click", petChute);
 
   restockBtn.addEventListener("click", () => {
     vended.clear();
@@ -306,8 +303,7 @@
   });
 
   root.addEventListener("visit", (e) => {
-    const slug = e && e.detail;
-    const idx = QATS.findIndex((q) => q.name === slug);
+    const idx = QATS.findIndex((q) => q.name === e.detail);
     if (idx === -1) return;
     bays[idx].dataset.visited = "true";
     selected = idx;

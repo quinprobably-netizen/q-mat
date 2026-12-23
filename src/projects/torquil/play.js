@@ -477,7 +477,6 @@ function play(root) {
   function customPool(subject) {
     const label = Array.from(subject).slice(0, 22).join("").trim();
     const cap = label.charAt(0).toUpperCase() + label.slice(1);
-    const arts = ["film", "ridge", "mug", "crt", "knobs", "shock"];
     return [
       {
         t: "Quiet " + label + " from scratch",
@@ -486,7 +485,7 @@ function play(root) {
         d: "09:20",
         m: 9,
         loud: false,
-        a: arts[0],
+        a: "film",
       },
       {
         t: "How " + label + " actually works",
@@ -495,7 +494,7 @@ function play(root) {
         d: "11:45",
         m: 11,
         loud: false,
-        a: arts[1],
+        a: "ridge",
       },
       {
         t: cap + ", no background music",
@@ -504,7 +503,7 @@ function play(root) {
         d: "06:50",
         m: 6,
         loud: false,
-        a: arts[2],
+        a: "mug",
       },
       {
         t: "Bench notes on " + label,
@@ -513,7 +512,7 @@ function play(root) {
         d: "13:10",
         m: 13,
         loud: false,
-        a: arts[3],
+        a: "crt",
       },
       {
         t: "Uncut " + label + " archive",
@@ -522,7 +521,7 @@ function play(root) {
         d: "46:15",
         m: 46,
         loud: false,
-        a: arts[4],
+        a: "knobs",
       },
       {
         t: "YOU'RE DOING " + label.toUpperCase() + " WRONG!!",
@@ -531,7 +530,7 @@ function play(root) {
         d: "10:30",
         m: 10,
         loud: "YELLING",
-        a: arts[5],
+        a: "shock",
       },
     ];
   }
@@ -686,8 +685,6 @@ function play(root) {
       else kept++;
       return { item, reason };
     });
-
-    if (selectedIdx >= currentCards.length) selectedIdx = -1;
 
     currentCards.forEach(({ item, reason }, i) => {
       const btn = framesEl.children[i] || document.createElement("button");

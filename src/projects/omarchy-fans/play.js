@@ -1,5 +1,5 @@
 function play(root) {
-  const { $, all, canvas, g, r, line, disk, frame, stamp, sky } = pixels(root);
+  const { $, all, g, r, line, disk } = pixels(root);
   const ink = "#19182a",
     steel = "#737692",
     edge = "#a7ced1",
