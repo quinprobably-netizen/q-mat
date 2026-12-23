@@ -253,6 +253,25 @@
       "typed topic",
     );
     size();
+    const type = (text) => {
+      input.value = text;
+      input.dispatchEvent(new Event("input"));
+    };
+    const lit = () =>
+      all('.tq-key[aria-pressed="true"]')
+        .map((b) => b.dataset.phrase)
+        .join();
+    type("under 15mins, workbench repairs");
+    check(!lit(), "word keys match whole phrases");
+    type("no yelling. under 15m");
+    check(lit() === "under 15m,no yelling", "phrase before punctuation");
+    key("no yelling");
+    check(lit() === "under 15m", "word key turns its phrase off");
+    type("under 2 hours");
+    check(status(".tq-meter") === "4 KEPT · 2 CUT", "hour limit");
+    type("abcdefghijklmnopqrstu😀");
+    check(status(".tq-title").isWellFormed(), "topic keeps whole characters");
+    type("sourdough");
     input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
     check(document.activeElement === one(".tq-frame"), "enter");
     tap(".tq-reset");

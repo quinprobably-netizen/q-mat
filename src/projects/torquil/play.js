@@ -475,7 +475,7 @@ function play(root) {
   }
 
   function customPool(subject) {
-    const label = subject.slice(0, 22).trim();
+    const label = Array.from(subject).slice(0, 22).join("").trim();
     const cap = label.charAt(0).toUpperCase() + label.slice(1);
     const arts = ["film", "ridge", "mug", "crt", "knobs", "shock"];
     return [
@@ -536,6 +536,9 @@ function play(root) {
     ];
   }
 
+  const LIMIT =
+    /(?:\b(?:under|max)|<=?)\s*(\d{1,3})\s*(?:m|min|mins|minutes?|(h|hrs?|hours?))?\b/g;
+
   function parsePrompt(raw) {
     const text = raw.trim();
     const low = text.toLowerCase();
@@ -549,10 +552,8 @@ function play(root) {
       };
 
     let maxMin = null;
-    const underMatch = low.match(
-      /(?:\b(?:under|max)|<=?)\s*(\d{1,3})\s*(?:m|min|mins|minutes?)?\b/,
-    );
-    if (underMatch) maxMin = Math.max(1, parseInt(underMatch[1], 10));
+    const [limit] = low.matchAll(LIMIT);
+    if (limit) maxMin = Math.max(1, Number(limit[1])) * (limit[2] ? 60 : 1);
     else if (/\b(short|quick|brief)\b/.test(low)) maxMin = 15;
 
     const noLoud =
@@ -566,10 +567,7 @@ function play(root) {
     }
 
     const stripped = low
-      .replace(
-        /(?:\b(?:under|max)|<=?)\s*\d{1,3}\s*(?:m|min|mins|minutes?)?\b/g,
-        "",
-      )
+      .replace(LIMIT, "")
       .replace(
         /\b(no\s+yelling|no\s+clickbait|no\s+drama|no\s+hype|no\s+caps|quiet|calm|chill|silent|no\s+talking|short|quick|brief|videos?|feed|show|me|just|with|and)\b/g,
         "",
@@ -662,12 +660,18 @@ function play(root) {
     return "6 frames matched your words. Try “under 15m” or “no yelling” to cut more.";
   }
 
+  // The phrases are plain words, so they need no escaping. Match them whole so
+  // a lit key is always one that a press can turn off.
+  const phraseIn = (btn) =>
+    new RegExp("(?:^|[\\s,])+" + btn.dataset.phrase + "(?![\\w-])", "gi");
+
   function syncKeys() {
-    const low = input.value.toLowerCase();
-    keys.forEach((btn) => {
-      const phrase = btn.dataset.phrase;
-      btn.setAttribute("aria-pressed", low.includes(phrase) ? "true" : "false");
-    });
+    keys.forEach((btn) =>
+      btn.setAttribute(
+        "aria-pressed",
+        String(phraseIn(btn).test(input.value)),
+      ),
+    );
   }
 
   function render(customNote) {
@@ -785,19 +789,11 @@ function play(root) {
   keys.forEach((btn) => {
     btn.onclick = () => {
       const phrase = btn.dataset.phrase;
-      const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      const has = new RegExp(
-        "(?:^|[\\s,])" + escaped + "(?=$|[\\s,])",
-        "i",
-      ).test(input.value);
-      if (has) {
+      if (phraseIn(btn).test(input.value)) {
         input.value = input.value
-          .replace(
-            new RegExp("(?:^|,\\s*|\\s+)" + escaped + "(?=$|\\s|,)", "gi"),
-            "",
-          )
+          .replace(phraseIn(btn), "")
           .replace(/\s*,\s*,+/g, ", ")
-          .replace(/^[\s,]+|[\s,]+$/g, "");
+          .replace(/^[\s,.;]+|[\s,.;]+$/g, "");
       } else {
         const cur = input.value.trim().replace(/,+$/, "");
         input.value = cur ? cur + ", " + phrase : phrase;
