@@ -16,10 +16,12 @@ let scrollPosition = 0;
 switcher.hidden = false;
 
 function restore() {
-  const path = location.pathname
-    .split("/")
-    .pop()
-    .replace(/\.html$/, "");
+  // The site root is the BBS even after a reload inside a game.
+  const path =
+    location.pathname
+      .split("/")
+      .pop()
+      .replace(/\.html$/, "") || "index";
   const name =
     location.hash.slice(1) ||
     (pages.has(path) || path === "index" ? path : document.body.dataset.entry);

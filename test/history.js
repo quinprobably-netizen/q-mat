@@ -1,6 +1,23 @@
 // Exercise the browser's history stack, including a second visit via Forward.
 (() => {
   const one = (selector) => document.querySelector(selector);
+  // A reload inside a game keeps that game as the entry page, so Back to the
+  // site root must not reopen it. File URLs cannot change path.
+  if (location.protocol !== "file:") {
+    const entry = document.body.dataset.entry;
+    const visit = (route) => {
+      history.replaceState(null, "", route);
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    };
+    document.body.dataset.entry = "qarc";
+    visit("qarc.html");
+    visit("./");
+    if (one(".game:not([hidden])")) {
+      document.body.innerText = "FAIL · site root reopened the entry game";
+      return;
+    }
+    document.body.dataset.entry = entry;
+  }
   one(".change-view").click();
   const start = location.href;
   const report = (message) => {
