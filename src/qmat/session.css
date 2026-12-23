@@ -38,9 +38,7 @@
   container-type: inline-size;
   --desk: var(--night);
   --cream: var(--paper);
-  --ice: var(--cy);
   --amber: var(--sun);
-  --edge: var(--line);
   font: inherit;
 }
 #workbench .game > section {
@@ -49,8 +47,6 @@
   --night: #080921;
   background: var(--night);
   font: clamp(14px, 2cqi, 17px)/1.43 var(--mono);
-  --tq-bezel: var(--night);
-  --tq-key-bg: var(--keybg);
   --tq-cream: var(--paper);
   --tq-line: var(--line);
   --tq-ice: var(--cy);
@@ -58,17 +54,11 @@
   --tq-edge: var(--line);
   --tq-strip: #03031a;
   --tq-card: var(--panel);
-  --oc-deck: var(--panel);
-  --oc-bar: var(--panel);
-  --oc-ink: var(--paper);
   --oc-mint: var(--cy);
   --oc-brass: var(--sun);
   --oc-edge: var(--line);
-  --qa-bench: var(--panel);
-  --qa-ice: var(--cy);
   --qa-amber: var(--sun);
   --qa-line: var(--line);
-  --qa-ink: var(--paper);
 }
 #workbench .game :is(.tq-stage, .tq-bezel) {
   background: var(--night);
@@ -135,9 +125,6 @@
 }
 #workbench .game :is(.tq-key, .tq-reset) {
   font-size: 0.92em;
-}
-#workbench .game .modes button:before {
-  display: none;
 }
 #workbench
   .game
@@ -279,9 +266,6 @@
   min-height: 0;
   padding: 4px 6px;
 }
-#workbench #night .spot span:before {
-  display: none;
-}
 #workbench #night .read {
   display: block;
 }
@@ -304,7 +288,7 @@
 #workbench #projects {
   border-color: var(--line);
 }
-#workbench .game > section :is(.tq-frames, .tq-footer) {
+#workbench .game > section .tq-frames {
   font-family: var(--mono);
 }
 #workbench .game .tq-prompt input {

@@ -1,26 +1,3 @@
-.railway {
-  background: #19132b;
-  color: #fff2cf;
-  font:
-    clamp(15px, 2.25cqi, 18px)/1.4 "Adwaita Sans",
-    sans-serif;
-}
-.railway button,
-.railway a {
-  font: inherit;
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: inherit;
-  padding: 10px 0;
-}
-.railway .switch {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 8px 4cqi;
-}
 .railway .view {
   position: relative;
 }
@@ -54,40 +31,15 @@
 }
 .railway .switch {
   justify-content: start;
-  flex-wrap: wrap;
-  padding-block: 12px;
-  background: #251b36;
-  border-top: 2px solid #6a4150;
-  gap: 12px;
-}
-.railway .switch button {
-  background: #fbd38a;
-  color: #20152b;
-  box-shadow: 0 3px #b35b4f;
-  padding: 8px 16px;
-  font-weight: 500;
-}
-.railway .switch button + button {
-  background: #f49b85;
-  box-shadow: 0 3px #984e68;
 }
 .railway .switch button:active {
   transform: translateY(2px);
 }
 .railway .narrate {
-  margin: 0;
-  padding: 16px 4cqi;
   min-height: 5em;
   text-wrap: pretty;
 }
 @container (max-width:510px) {
-  .railway .switch {
-    gap: 10px;
-    padding-block: 12px 4px;
-  }
-  .railway .switch button {
-    padding: 9px 10px;
-  }
   .railway .stations b {
     padding: 1px 3px;
   }

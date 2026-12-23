@@ -1,6 +1,4 @@
 .wind {
-  --night: #161523;
-  --ice: #8bddd9;
   --key: #ffd482;
 }
 .wind .curve {
@@ -73,10 +71,6 @@
 .wind .curve small:last-of-type {
   bottom: -5px;
 }
-.wind .controls {
-  padding: 14px 4cqi 10px;
-  background: #241e34;
-}
 .wind .readout {
   display: flex;
   align-items: center;
@@ -87,10 +81,6 @@
 .wind output {
   color: #97f7e1;
   font-variant-numeric: tabular-nums;
-}
-.wind .controls button.reset {
-  color: #ffcb87;
-  padding: 0;
 }
 .wind .readout > span {
   flex: 1;
@@ -105,9 +95,6 @@
   .wind .readout > span {
     flex-basis: 100%;
     order: 3;
-  }
-  .wind .controls {
-    padding: 10px 5cqi;
   }
   .wind .curve small {
     right: calc(100% + 3px);

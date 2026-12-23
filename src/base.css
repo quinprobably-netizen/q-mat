@@ -98,19 +98,13 @@ a:hover {
 }
 #projects span:first-child {
   font-weight: 500;
-  color: var(--ice);
 }
 #projects span:nth-child(2) {
-  color: #e0d8cf;
   font-size: 0.94em;
 }
 #projects small {
-  color: #c9bbc7;
   font-weight: 400;
   margin-left: 10px;
-}
-#projects span:last-child {
-  color: var(--amber);
 }
 #projects :focus-visible {
   outline-offset: -3px;

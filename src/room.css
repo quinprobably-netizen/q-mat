@@ -1,10 +1,6 @@
 #night {
   color: var(--cream);
   background: var(--desk);
-  font:
-    clamp(15px, 1.94cqi, 19px)/1.4 "Adwaita Sans",
-    system-ui,
-    sans-serif;
 }
 #night .pan {
   position: relative;
@@ -28,29 +24,6 @@
     500 clamp(13px, 2.1cqi, 19px)/1.1 "Adwaita Sans",
     sans-serif;
   padding: 0;
-  bottom: 0;
-}
-#night .spot span {
-  padding: 4px 7px;
-  background: #110f24;
-  box-shadow: inset 0 -2px #726591;
-}
-#night .spot span:before {
-  content: "";
-  display: block;
-  position: absolute;
-  bottom: calc(1.1em + 8px);
-  left: 50%;
-  border: 5px solid transparent;
-  border-bottom-color: #110f24;
-}
-#night .spot:is(:hover, [aria-pressed="true"], :focus-visible) span {
-  background: #ffd78b;
-  color: #1b112a;
-  box-shadow: inset 0 -2px #c77b47;
-}
-#night .spot:is(:hover, [aria-pressed="true"], :focus-visible) span:before {
-  border-bottom-color: #ffd78b;
 }
 #night .spot[data-device="router"] {
   left: 2%;
@@ -77,30 +50,18 @@
   bottom: 3%;
 }
 #night .read {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 16px 4cqi;
-  border-top: 2px solid var(--edge);
   min-height: 96px;
 }
 #night .read p {
   margin: 0;
-  flex: 1;
   text-wrap: pretty;
 }
 #night .read a {
-  color: var(--amber);
+  display: inline-block;
   font-weight: 500;
   white-space: nowrap;
 }
-#night .project-links a {
-  color: var(--ice);
-}
 @container (max-width:500px) {
-  #night .spot span {
-    padding: 4px;
-  }
   #night .spot[data-device="screen"] {
     bottom: 24%;
   }
@@ -120,13 +81,6 @@
 #night button {
   cursor: pointer;
   font-family: inherit;
-}
-#night .read a {
-  display: inline-block;
-}
-
-#night .coffee {
-  border-bottom: 1px solid #90664f;
 }
 #night #monitor {
   position: absolute;
@@ -227,20 +181,10 @@
   line-height: 1.1;
 }
 #night .controls button {
-  font-size: clamp(14px, 2.2cqi, 17px);
-  font-weight: 500;
-  color: #ffcb87;
-  padding: 6px 0;
-  min-height: 42px;
   white-space: nowrap;
-  border: 0;
-  background: none;
 }
 #night .controls button:hover {
   text-decoration: underline;
-}
-#night .controls .reset {
-  color: #c6bbd0;
 }
 #night #message {
   line-height: 1.45;
@@ -273,13 +217,6 @@
     text-align: left;
     font-size: clamp(20px, 6cqi, 28px);
   }
-  #night .read {
-    display: block;
-    padding: 14px 16px 16px;
-  }
-  #night .read > a {
-    margin-top: 6px;
-  }
 }
 #night .stage.open .spot {
   visibility: hidden;
@@ -293,12 +230,6 @@
   height: 55%;
   bottom: auto;
 }
-#night .spot[data-device="plant"] span:before,
-#night .stage.cats:not(.open) .spot[data-device="screen"] span:before {
-  top: calc(1.1em + 8px);
-  bottom: auto;
-  transform: rotate(180deg);
-}
 #night .pat {
   position: absolute;
   bottom: 7%;
@@ -308,9 +239,6 @@
   background: none;
   border: 0;
   appearance: none;
-}
-#night .pat[hidden] {
-  display: none;
 }
 #night .pat:is(:hover, :focus-visible)::after {
   content: "♥";
@@ -366,9 +294,6 @@
   place-items: end start;
   padding-left: 5%;
 }
-#night .stage.cats .spot[data-device="lights"] span::before {
-  left: 10%;
-}
 #night .project-links {
   display: flex;
   flex-wrap: wrap;
@@ -378,20 +303,11 @@
 #night .project-links a {
   padding: 5px 0;
 }
-#night .project-links a:hover {
-  color: var(--cream);
-}
-#night .read .coffee {
-  padding-block: 10px;
-}
 #night .pat {
   min-height: 38px;
 }
 @container (max-width:540px) {
   #night .project-links a {
     padding: 10px 0;
-  }
-  #night .spot span {
-    font-size: 13px;
   }
 }

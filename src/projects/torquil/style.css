@@ -1,38 +1,8 @@
 #torquil-page {
-  --tq-desk: #100f22;
-  --tq-stage: #231932;
-  --tq-bezel: #111127;
-  --tq-bezel-edge: #764c60;
-  --tq-bezel-hi: #db8b7e;
-  --tq-strip: #0a0917;
-  --tq-card: #16132b;
-  --tq-edge: #403148;
-  --tq-line: #2f2542;
-  --tq-cream: #fff3ce;
   --tq-muted: #c6bbd0;
-  --tq-amber: #ffcf80;
-  --tq-key-bg: #1c1734;
-  --tq-key-shadow: #574973;
-  --tq-key-on: #ffd78b;
-  --tq-key-on-ink: #1b112a;
-  --tq-key-on-shadow: #c77b47;
-  --tq-ice: #9fd6eb;
   --tq-coral: #f5683f;
   --tq-cut-bg: #29121e;
   --tq-cut-ink: #ffa086;
-  color: var(--tq-cream);
-  background: var(--tq-desk);
-  border: 1px solid var(--tq-edge);
-  font:
-    15px/1.4 "Adwaita Sans",
-    system-ui,
-    sans-serif;
-  box-sizing: border-box;
-}
-#torquil-page *,
-#torquil-page *::before,
-#torquil-page *::after {
-  box-sizing: border-box;
 }
 #torquil-page button,
 #torquil-page input {
@@ -42,33 +12,10 @@
   outline: 2px solid var(--tq-amber);
   outline-offset: 2px;
 }
-#torquil-page .tq-sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-#torquil-page .tq-stage {
-  background: var(--tq-stage);
-  padding: 9px 12px 10px;
-}
-#torquil-page .tq-bezel {
-  background: var(--tq-bezel);
-  border: 4px solid var(--tq-bezel-edge);
-  box-shadow:
-    inset 0 2px var(--tq-bezel-hi),
-    0 4px 0 #1b1227;
-  padding: 8px 11px 9px;
-}
 #torquil-page .tq-head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 10px;
-  min-height: 30px;
   margin-bottom: 7px;
 }
 #torquil-page .tq-meter {
@@ -122,7 +69,6 @@
   border: 0;
   background: transparent;
   color: var(--tq-cream);
-  font-size: 14px;
   padding: 0 10px;
 }
 #torquil-page .tq-prompt input::placeholder {
@@ -133,20 +79,8 @@
 }
 #torquil-page .tq-reset {
   appearance: none;
-  border: 0;
-  border-left: 1px solid var(--tq-line);
-  background: #141126;
-  color: var(--tq-muted);
-  font-size: 12px;
-  font-weight: 500;
-  padding: 0 10px;
-  cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
-}
-#torquil-page .tq-reset:hover {
-  color: var(--tq-cream);
-  background: #201a35;
 }
 #torquil-page .tq-keys {
   display: flex;
@@ -157,25 +91,8 @@
 }
 #torquil-page .tq-key {
   appearance: none;
-  border: 0;
-  background: var(--tq-key-bg);
-  color: var(--tq-cream);
-  box-shadow: inset 0 -2px var(--tq-key-shadow);
-  font-size: 12.5px;
-  font-weight: 500;
-  line-height: 1;
   height: 27px;
-  padding: 0 9px;
-  cursor: pointer;
   white-space: nowrap;
-}
-#torquil-page .tq-key:hover {
-  background: #292246;
-}
-#torquil-page .tq-key[aria-pressed="true"] {
-  background: var(--tq-key-on);
-  color: var(--tq-key-on-ink);
-  box-shadow: inset 0 -2px var(--tq-key-on-shadow);
 }
 #torquil-page .tq-sep {
   width: 1px;
@@ -345,8 +262,6 @@
   line-height: 1.3;
 }
 #torquil-page .tq-note {
-  margin: 0;
-  color: var(--tq-amber);
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -356,20 +271,8 @@
   white-space: nowrap;
   flex-shrink: 0;
 }
-#torquil-page .tq-read {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 11px 16px 12px;
-  border-top: 2px solid var(--tq-edge);
-  background: var(--tq-desk);
-}
 #torquil-page .tq-read p {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.4;
-  color: var(--tq-cream);
   text-wrap: pretty;
   min-width: 0;
 }
@@ -378,22 +281,9 @@
   #torquil-page .tq-frames {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  #torquil-page .tq-read {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    padding: 12px 14px;
-  }
 }
 
 @container (max-width: 400px) {
-  #torquil-page .tq-stage {
-    padding: 6px;
-  }
-  #torquil-page .tq-bezel {
-    border-width: 3px;
-    padding: 7px 8px 8px;
-  }
   #torquil-page .tq-head {
     flex-wrap: wrap;
     gap: 4px 8px;
@@ -403,18 +293,12 @@
     font-size: 10px;
   }
   #torquil-page .tq-prompt input {
-    font-size: 16px;
     padding: 0 7px;
-  }
-  #torquil-page .tq-reset {
-    padding: 0 8px;
   }
   #torquil-page .tq-sep {
     display: none;
   }
   #torquil-page .tq-key {
-    font-size: 12px;
-    padding: 0 8px;
     height: 36px;
   }
   #torquil-page .tq-frames {

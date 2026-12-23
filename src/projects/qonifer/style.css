@@ -1,21 +1,13 @@
 .glo {
   position: relative;
-  background: #0c1b30;
-  color: #e8f2ff;
-  font:
-    clamp(15px, 2.2cqi, 18px)/1.44 "Adwaita Sans",
-    sans-serif;
   isolation: isolate;
   overflow: hidden;
 }
-.glo button,
-.glo a {
+.glo button {
   font: inherit;
   color: inherit;
   background: none;
-  cursor: pointer;
   border: none;
-  padding: 9px 0;
 }
 .glo .winter {
   position: absolute;
@@ -60,13 +52,6 @@
   display: block;
   width: 100%;
   image-rendering: pixelated;
-}
-.glo .tug {
-  font-weight: 500;
-  background: #ffcf88;
-  color: #271c2d;
-  border-bottom: 4px solid #b76552;
-  padding: 9px 17px;
 }
 .glo .tug:active {
   transform: translateY(2px);

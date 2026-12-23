@@ -212,9 +212,6 @@
 .qmatq .abbrev {
   display: none;
 }
-.qmatq .tag {
-  display: none;
-}
 .qmatq [data-visited="true"] .thumb span {
   font-size: 0;
 }
@@ -267,11 +264,7 @@
   color: var(--sun);
 }
 .qmatq .pair button {
-  min-height: 34px;
   flex: 1;
-}
-.qmatq .pair .qmatq-btn-psps {
-  color: var(--cy);
 }
 .qmatq .manager-call {
   color: var(--sun);
@@ -295,12 +288,8 @@
 }
 .qmatq .stock {
   color: var(--sun);
-  justify-content: space-between;
-  font-size: 0.85em;
-  gap: 4px;
 }
 .qmatq .stock button {
-  color: var(--cy);
   min-height: 32px;
 }
 .qmatq .shell {
@@ -430,10 +419,6 @@
   }
   .qmatq-chute-svg {
     max-height: 14cqi;
-  }
-  .qmatq .stock {
-    font-size: 1em;
-    justify-content: space-around;
   }
   .qmatq .camera svg {
     max-height: clamp(135px, 20cqi, 195px);
