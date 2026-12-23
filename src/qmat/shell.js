@@ -138,8 +138,9 @@ function setupShell(root, qats, selected, selectSlot, vendSlot) {
       keys[next].focus({ preventScroll: true });
       keys[next].scrollIntoView({ block: "nearest" });
     } else if (
+      // Any other focused thumbnail keeps its own click.
       key === "enter" &&
-      (keys.includes(e.target) || e.target === document.body)
+      (e.target === keys[selected()] || e.target === document.body)
     ) {
       e.preventDefault();
       get(".qmatq-led-open").click();

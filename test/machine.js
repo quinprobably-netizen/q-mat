@@ -112,6 +112,14 @@
     );
     keypress("Enter");
     check(!one("[data-page=omarchy-oc]").hidden, "Enter runs file");
+    one('[data-select-slot="5"]').focus();
+    const enter = new KeyboardEvent("keydown", {
+      key: "Enter",
+      bubbles: true,
+      cancelable: true,
+    });
+    document.activeElement.dispatchEvent(enter);
+    check(!enter.defaultPrevented, "Enter activates the focused thumbnail");
     history.replaceState(null, "", start);
     window.dispatchEvent(new PopStateEvent("popstate"));
     keypress("m");
