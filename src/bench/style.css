@@ -1,0 +1,90 @@
+.bench {
+  color: var(--paper);
+  background: var(--night);
+  font: clamp(14px, 2cqi, 16px)/1.5 var(--mono);
+}
+.bench canvas {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+  border-bottom: 1px solid var(--line);
+}
+.bench .notes {
+  padding: 16px 18px 18px;
+  max-width: 88ch;
+}
+.bench p {
+  margin: 0;
+  text-wrap: pretty;
+}
+.bench .lede {
+  font-size: 1.18em;
+  line-height: 1.4;
+  color: var(--cy);
+}
+.bench ul {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+.bench li {
+  position: relative;
+  padding: 7px 0 7px 26px;
+  border-top: 1px solid var(--panel);
+  text-wrap: pretty;
+}
+.bench li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1.05em;
+  width: 8px;
+  height: 8px;
+  background: var(--pink);
+}
+.bench .credit {
+  margin-top: 12px;
+  color: var(--muted);
+}
+.bench .credit a {
+  color: var(--cy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.bench .two {
+  display: flex;
+  gap: 6px;
+  margin-top: 16px;
+}
+.bench button {
+  font: inherit;
+  color: var(--paper);
+  background: var(--keybg);
+  border: 0;
+  border-bottom: 3px solid var(--line);
+  min-height: 42px;
+  padding: 8px 16px 6px;
+  cursor: pointer;
+}
+.bench .ask {
+  background: var(--cy);
+  color: #0b0a18;
+}
+.bench button:hover {
+  background: var(--sun);
+  color: #0b0a18;
+}
+.bench button:active {
+  transform: translateY(2px);
+  border-bottom-width: 1px;
+}
+@container (max-width: 560px) {
+  .bench .notes {
+    padding: 14px 12px;
+  }
+  .bench .two button {
+    flex: 1;
+    padding-inline: 6px;
+  }
+}
