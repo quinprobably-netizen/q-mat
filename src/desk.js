@@ -159,6 +159,10 @@ const messages = {
     "Wi-Fi says it’s connected. Nothing loads. Squelch shows me where things broke. Loquat (qberrypi) watches the whole network.",
   fans: "I wanted a quieter PC. I ended up writing a fan controller, a GPU tool and a tuning panel.",
   mug: "You found the only thing on this desk that doesn’t run Linux.",
+  notes:
+    "Three agents, one memory. When one of them writes something down in reqall, the others can read it.",
+  boxes:
+    "Two closed boxes, a qat in each. They agree better than any plan allows, and i3322 is about how much better.",
   plant:
     "I made a snow globe for your Android home screen. Shake your phone to start a blizzard.",
   lights:

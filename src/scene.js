@@ -237,6 +237,48 @@ function draw(active, topic) {
     for (let x = 12; x < 360; x += 26)
       disk(x, 10 + Math.sin(x / 40) * 6 + x / 25, 3, w);
   }
+  // Three agents share one stack of notes, and it glows when you look at it.
+  b(33, 163, 42, 22, n);
+  b(35, 163, 38, 19, "#ead1b6");
+  b(35, 163, 38, 2, w);
+  b(53, 163, 2, 19, "#9e8393");
+  for (let i = 0; i < 4; i++) {
+    b(38, 168 + i * 3, 12 - ((i * 5) % 7), 1, "#9e8393");
+    b(57, 168 + i * 3, 13 - ((i * 3) % 6), 1, "#9e8393");
+  }
+  for (const [x, y, c] of [
+    [37, 159, lit],
+    [48, 161, blue],
+    [61, 158, pink],
+  ]) {
+    const up = active === "notes" ? 3 : 0;
+    b(x - 1, y - 1 - up, 11, 11, n);
+    b(x, y - up, 9, 9, c);
+    b(x + 2, y + 3 - up, 5, 1, dark);
+    b(x + 2, y + 5 - up, 3, 1, dark);
+  }
+  // Two boxes that can't hear each other.
+  for (const [x, c, top, ear] of [
+    [278, "#6a5cc0", "#a48bff", "#8c5a3a"],
+    [303, "#2f7f92", blue, "#5a5f78"],
+  ]) {
+    if (active === "boxes") {
+      b(x + 3, 157, 14, 11, n);
+      b(x + 4, 155, 3, 3, n);
+      b(x + 13, 155, 3, 3, n);
+      b(x + 4, 158, 12, 10, ear);
+      b(x + 6, 161, 2, 2, w);
+      b(x + 12, 161, 2, 2, w);
+      b(x + 9, 164, 2, 1, pink);
+    }
+    b(x - 1, 166, 22, 19, n);
+    b(x, 167, 20, 16, c);
+    b(x, 167, 20, 3, top);
+    b(x + 9, 170, 2, 13, dark);
+  }
+  if (active === "boxes")
+    for (let x = 0; x < 34; x += 2)
+      b(283 + x, 150 + Math.sin(x * 0.5) * 3, 2, 1, x % 4 ? "#a48bff" : blue);
   b(214, 155, 46, 7, n);
   disk(255, 145, 8, n);
   disk(255, 145, 5, pink);

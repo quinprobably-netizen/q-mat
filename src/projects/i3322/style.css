@@ -1,0 +1,229 @@
+.gq {
+  --violet: #a48bff;
+  --cyan: #6fd6e8;
+  --gold: #ffd36c;
+  --key: #1b1b3c;
+  background: #07070f;
+  color: #ecebff;
+  font:
+    14px/1.5 JB,
+    var(--mono);
+}
+.gq button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.gq :focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+.gq p {
+  margin: 0 0 10px;
+  text-wrap: pretty;
+}
+.gq .rule {
+  font-size: 13px;
+  color: #a9a7d0;
+}
+.gq canvas {
+  display: block;
+  width: 100%;
+}
+.gq .tb {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #12122a;
+}
+.gq .tb button {
+  text-align: left;
+  padding: 11px 14px 8px;
+  border-bottom: 3px solid transparent;
+  color: #a9a7d0;
+}
+.gq .tb button:hover {
+  color: #fff;
+}
+.gq .tb [aria-selected="true"] {
+  color: #fff;
+  background: var(--key);
+  border-color: var(--gold);
+}
+.gq .tb :focus-visible {
+  outline-offset: -3px;
+}
+.gq .gg {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+}
+.gq .side {
+  align-self: start;
+  min-width: 0;
+  padding: 14px 16px;
+}
+.gq .box {
+  height: 116px;
+  image-rendering: pixelated;
+  margin-bottom: 12px;
+}
+.gq .sc {
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+.gq .sc i {
+  font-style: normal;
+  color: var(--gold);
+}
+.gq .sc small {
+  display: block;
+  min-height: 3em;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #a9a7d0;
+}
+.gq .an {
+  display: grid;
+  grid-template-columns: auto repeat(3, 1fr);
+  gap: 5px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.gq .an b {
+  padding-right: 10px;
+  color: var(--violet);
+}
+.gq .an b.b {
+  color: var(--cyan);
+}
+.gq :is(.an button, .ds button, .marks button) {
+  background: var(--key);
+  border-bottom: 3px solid #0a0a18;
+  padding: 8px 6px 6px;
+}
+.gq :is(.an button, .ds button, .marks button):hover {
+  background: #2a2a58;
+}
+.gq :is(.an button, .ds button, .marks button):active {
+  transform: translateY(2px);
+  border-bottom-width: 1px;
+  margin-bottom: 2px;
+}
+.gq .an .a[aria-pressed="true"] {
+  background: var(--violet);
+  color: #0b0818;
+  font-weight: 700;
+}
+.gq .an .b[aria-pressed="true"] {
+  background: var(--cyan);
+  color: #0b0818;
+  font-weight: 700;
+}
+.gq .do {
+  background: var(--gold);
+  color: #14100a;
+  font-weight: 700;
+  padding: 10px 14px 8px;
+  border-bottom: 4px solid #8a6a24;
+}
+.gq .do + .do {
+  margin-left: 6px;
+  background: var(--key);
+  color: #fff;
+  border-color: #0a0a18;
+}
+.gq .do:hover {
+  filter: brightness(1.12);
+}
+.gq .do:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+  margin-bottom: 2px;
+}
+.gq .do:disabled {
+  background: #2a2a44;
+  color: #a9a7d0;
+  border-color: #14142a;
+  cursor: default;
+  filter: none;
+}
+.gq input[type="range"] {
+  appearance: none;
+  width: 100%;
+  height: 34px;
+  margin: 2px 0 6px;
+  background: linear-gradient(#3a3a70, #3a3a70) center/100% 4px no-repeat;
+  cursor: pointer;
+}
+.gq input::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 30px;
+  background: var(--gold);
+  border-radius: 0;
+  border-bottom: 4px solid #8a6a24;
+}
+.gq input::-moz-range-thumb {
+  width: 18px;
+  height: 26px;
+  background: var(--gold);
+  border: 0;
+  border-radius: 0;
+  border-bottom: 4px solid #8a6a24;
+}
+.gq :is(.ds, .marks) {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  margin-bottom: 12px;
+}
+.gq .marks {
+  grid-template-columns: repeat(2, 1fr);
+}
+.gq .ds [aria-pressed="true"] {
+  background: var(--gold);
+  color: #14100a;
+  font-weight: 700;
+}
+.gq footer {
+  border-top: 1px solid var(--key);
+  padding: 11px 16px 13px;
+  font-size: 13px;
+  color: #a9a7d0;
+  text-wrap: pretty;
+}
+@container (max-width: 560px) {
+  .gq .gg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gq .tb button {
+    text-align: center;
+    padding: 12px 2px 9px;
+    font-size: 13px;
+  }
+  .gq .side {
+    padding: 12px;
+  }
+  .gq .sc {
+    font-size: 20px;
+  }
+  .gq :is(.an button, .ds button, .marks button) {
+    padding: 11px 4px 9px;
+  }
+  .gq .an b {
+    padding-right: 4px;
+  }
+  .gq .do {
+    padding-inline: 11px;
+  }
+  .gq footer {
+    padding-inline: 12px;
+  }
+}

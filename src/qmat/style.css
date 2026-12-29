@@ -1,444 +1,871 @@
-.qmatq .chute-open-bay {
-  display: none;
-}
-.qmatq[data-has-chute="1"] .chute-closed-flap {
-  display: none;
-}
-.qmatq[data-has-chute="1"] .chute-open-bay {
-  display: block;
-}
-
-.qmatq .chute-qat {
-  display: none;
-}
-.qmatq .chute-qat[data-here="1"] {
-  display: block;
-}
-
-.qmatq .chute-coffee-cup {
-  display: none;
-}
-.qmatq[data-has-coffee="1"] .chute-coffee-cup {
-  display: block;
-}
-
-.qmatq .chute-full-plate {
-  display: none;
-}
-.qmatq[data-full="1"] .chute-full-plate {
-  display: block;
-}
-
-.qmatq .q-eyes-purr {
-  display: none;
-}
-.qmatq .chute-mrrp {
-  display: none;
-}
-.qmatq[data-purr="1"] .q-eyes-open {
-  display: none;
-}
-.qmatq[data-purr="1"] .q-eyes-purr {
-  display: block;
-}
-.qmatq[data-purr="1"] .chute-mrrp {
-  display: block;
-}
-
-.directory {
-  position: relative;
-  background: var(--desk);
-}
-.directory summary {
-  width: fit-content;
-}
-.change-view {
-  position: absolute;
-  right: 4%;
-  top: 0;
-  display: flex;
-  align-items: center;
-  min-height: 50px;
-  font-size: clamp(15px, 1.8cqi, 18px);
-  color: var(--amber);
-}
-.plain-intro {
-  padding: 18px;
-}
-.plain-intro a {
-  color: var(--ice);
-}
-/* Alleycat BBS */
-#workbench:has(.qmatq:not([hidden])) {
+/* Alleycat BBS II. Every file area has its own paint box. An open view keeps
+   the colors of the area it came from while you look around in another. */
+#workbench,
+#workbench :is(.slot, #service)[data-wing="public"] {
   --cy: #70efff;
   --pink: #ff7cc8;
   --sun: #ffe58a;
   --line: #565bb8;
   --night: #080921;
+  --bar: #29206d;
+  --runbar: #221b59;
+  --panel: #14113c;
+  --keybg: #342981;
+  --paper: #edebff;
+  --muted: #bcb9e9;
+}
+#workbench[data-wing="blood"],
+#workbench :is(.slot, #service)[data-wing="blood"] {
+  --cy: #ff5f72;
+  --pink: #ff7584;
+  --sun: #e3ab55;
+  --line: #7d1226;
+  --night: #0a0a0a;
+  --bar: #4a141f;
+  --runbar: #2c0d15;
+  --panel: #1b0c10;
+  --keybg: #4a141f;
+  --paper: #edece7;
+  --muted: #c9b4b2;
+}
+#workbench[data-wing="lab"],
+#workbench :is(.slot, #service)[data-wing="lab"] {
+  --cy: #6ff0c8;
+  --pink: #8fc7ff;
+  --sun: #f4e6a0;
+  --line: #2a6b70;
+  --night: #04100f;
+  --bar: #0d3d40;
+  --runbar: #0b2e31;
+  --panel: #0a2224;
+  --keybg: #124a4d;
+  --paper: #e4f5f0;
+  --muted: #a9cfc8;
+}
+#workbench[data-wing="games"],
+#workbench :is(.slot, #service)[data-wing="games"] {
+  --cy: #ffc466;
+  --pink: #ff8ad0;
+  --sun: #ffe58a;
+  --line: #8d3a94;
+  --night: #140720;
+  --bar: #4d1668;
+  --runbar: #361049;
+  --panel: #241036;
+  --keybg: #58207a;
+  --paper: #fbeeff;
+  --muted: #d3b4dc;
+}
+#workbench {
   --mono: "DejaVu Sans Mono", "Liberation Mono", monospace;
-  margin: 0;
-  width: 100%;
-  max-width: none;
   background: var(--night);
-  color: #edebff;
+  color: var(--paper);
+  font: clamp(14px, 1.24cqi, 18px)/1.35 var(--mono);
+  min-height: 100vh;
 }
 .qmatq {
-  font: clamp(14px, 1.24cqi, 19px)/1.35 var(--mono);
+  font-size: clamp(14px, 1.24cqi, 18px);
 }
 .qmatq :is(button, input):not(:where(.slot *)) {
-  display: inline-block;
   cursor: pointer;
   border: 0;
+  border-radius: 0;
   background: none;
   color: inherit;
   padding: 0;
   font: inherit;
 }
-.qmatq button:hover:not(:where(.slot *)) {
-  text-decoration: underline;
-}
 .qmatq :focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid var(--sun);
   outline-offset: -2px;
 }
-.qmatq :is(.session, .greet, .stock, .pair, .strip) {
+.qmatq h2 {
+  font: inherit;
+  margin: 0;
+}
+.qmatq :is(.session, .stock, .pair, .strip) {
   display: flex;
   align-items: center;
   gap: 1em;
 }
 .qmatq .session {
-  background: #29206d;
-  padding: 0 2%;
+  background: var(--bar);
+  padding: 0 1.6%;
   min-height: 38px;
   color: var(--cy);
 }
+.qmatq .session button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .qmatq .baud {
   color: #d4c9ff;
+}
+/* The board has its own manager. Up here is for when that one is gone. */
+.qmatq .hotline {
+  display: none;
+  margin-left: auto;
+  min-height: 36px;
+}
+.qmatq:has(.slot:not([hidden])) .hotline {
+  display: block;
 }
 .qmatq-coffee {
   margin-left: auto;
   padding: 8px 0;
   color: var(--sun);
 }
+.qmatq:has(.slot:not([hidden])) .qmatq-coffee {
+  margin-left: 0;
+}
 .qmatq .skyline {
   display: block;
   width: 100%;
-  height: clamp(70px, 15cqi, 210px);
+  height: clamp(78px, 7.4cqi, 150px);
   object-fit: cover;
   image-rendering: pixelated;
 }
 .qmatq .greet {
-  justify-content: center;
-  background: #111037;
-  padding: 6px 2%;
+  text-align: center;
+  padding: 6px 1.6%;
+  background: #0004;
+  border-bottom: 1px solid var(--line);
 }
-.qmatq .greet span {
+.qmatq .greet b {
   color: var(--pink);
+  font-weight: 400;
 }
+
+/* The board */
 .qmatq .board {
   display: grid;
-  grid-template-columns: 34% 1fr 1fr;
-  gap: 1.5cqi;
-  margin: 1.5em 1.6% 1em;
+  grid-template:
+    "areas areas" auto "files cam" auto "sysop sysop" auto /
+    minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 14px;
+  margin: 12px 1.6% 14px;
+}
+.qmatq .areas {
+  grid-area: areas;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.qmatq .areas button {
+  text-align: left;
+  padding: 7px 10px 5px;
+  line-height: 1.25;
+  border: 1px solid var(--line);
+  border-bottom-width: 3px;
+}
+.qmatq .areas small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+.qmatq .areas button:hover {
+  background: var(--panel);
+}
+.qmatq .areas [aria-selected="true"] {
+  color: var(--cy);
+  border-bottom-color: var(--cy);
 }
 .qmatq .board > section {
   position: relative;
   border: 3px double var(--line);
-  padding: 1em 0.8em 0.7em;
+  padding: 15px 9px 9px;
   min-width: 0;
-}
-.qmatq h2 {
-  font: inherit;
-  margin: 0;
 }
 .qmatq .board > section > h2 {
   position: absolute;
   top: -0.8em;
-  left: 12px;
+  left: 10px;
   color: var(--pink);
   background: var(--night);
-  padding: 0 8px;
+  padding: 0 7px;
   text-transform: uppercase;
 }
+.qmatq .files {
+  grid-area: files;
+}
+.qmatq #qat-cam {
+  grid-area: cam;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+/* A short list gets bigger pictures and taller rows, so the board keeps its
+   height from one area to the next. */
 .qmatq .listing {
+  --art: 2;
+  display: grid;
+  grid-auto-rows: 1fr;
   height: 100%;
   margin: 0;
   padding: 0;
   list-style: none;
-  display: grid;
-  grid-template-rows: repeat(8, 1fr);
+}
+.qmatq .listing:not([data-wing="public"]) {
+  --art: 3;
+}
+.qmatq .listing[data-wing="games"] {
+  --art: 4;
 }
 .qmatq-bay {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.65em;
-  padding: 0 0.4em;
+  gap: 10px;
+  min-width: 0;
+  padding: 0 7px;
   color: var(--cy);
-}
-.qmatq-bay[data-selected="true"] {
-  background: var(--cy);
-  color: #13112c;
+  cursor: pointer;
 }
 .qmatq .thumb {
-  display: flex;
+  display: grid;
+  grid-template-columns: calc(3ch + 9px) auto;
   align-items: center;
-  gap: 0.5em;
-  min-height: 36px;
+  text-align: left;
+  gap: 1px;
+  min-height: 30px;
 }
 .qmatq .thumb span {
   color: var(--sun);
 }
-.qmatq [data-selected="true"] .thumb span {
-  color: inherit;
-}
-.qmatq .thumb svg {
+.qmatq .pic {
   display: block;
-  width: clamp(36px, 4.6cqi, 64px);
-  height: auto;
-}
-.qmatq .bay-empty,
-.qmatq-bay[data-vended="true"] .bay-occupied {
-  display: none;
-}
-.qmatq-bay[data-vended="true"] .bay-empty {
-  display: block;
+  width: calc(16px * var(--art));
+  height: calc(12px * var(--art));
+  image-rendering: pixelated;
 }
 .qmatq-project-link {
-  overflow-wrap: anywhere;
+  justify-self: start;
   line-height: 1.15;
   padding: 6px 0;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
-.qmatq .abbrev {
-  display: none;
+.qmatq-bay > small {
+  font-size: 12px;
+  color: var(--muted);
 }
-.qmatq [data-visited="true"] .thumb span {
-  font-size: 0;
+.qmatq-bay:hover {
+  background: var(--panel);
+}
+.qmatq-bay[data-selected="true"] {
+  background: var(--cy);
+}
+.qmatq-bay[data-selected="true"],
+.qmatq-bay[data-selected="true"] :is(.thumb span, small) {
+  color: #0b0a18;
+}
+.qmatq-bay[data-selected="true"] :focus-visible {
+  outline-color: #0b0a18;
 }
 .qmatq [data-visited="true"] .thumb span::after {
   content: "✓";
-  font: clamp(14px, 1.24cqi, 19px) var(--mono);
-  display: inline-block;
-  width: 2ch;
-  text-align: center;
+  padding-left: 1px;
+  font-size: 12px;
+  line-height: 0;
+  vertical-align: 5px;
+  color: var(--cy);
 }
-.qmatq #qat-cam,
-.qmatq .sysop {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 6px;
+.qmatq [data-visited="true"][data-selected="true"] .thumb span::after {
+  color: inherit;
 }
+/* The open file, while another one is selected */
+.qmatq-bay[data-selected="false"]:has([aria-current="page"]) {
+  background: var(--panel);
+  box-shadow: inset 3px 0 var(--cy);
+}
+
+/* Qat cam */
 .qmatq .camera {
-  background: #0d121d;
-  width: 100%;
-  position: relative;
-}
-.qmatq .camera svg {
-  width: 100%;
-  height: auto;
-  max-height: 16cqi;
   display: block;
+  width: 100%;
+  background: var(--night);
 }
-.qmatq .camera:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(transparent 0 3px, #0a002326 3px 4px);
-  pointer-events: none;
+.qmatq .camera canvas {
+  display: block;
+  width: 100%;
+  height: clamp(140px, 15.4cqi, 270px);
+  object-fit: contain;
+  image-rendering: pixelated;
 }
 .qmatq .description {
-  line-height: 1.3;
-  min-height: 3.9em;
+  flex: 1;
+  margin: 0;
+  min-height: 4.05em;
+  text-wrap: pretty;
+}
+/* Only a phone needs it. The tray is in sight everywhere else. */
+.qmatq .vended {
+  display: none;
+  margin: 0;
+  font-size: 13px;
+  text-align: center;
+  color: var(--sun);
 }
 .qmatq-led-open {
   text-align: center;
   background: var(--cy);
-  color: var(--night);
-  padding: 7px 0;
+  color: #0b0a18;
+  padding: 9px 4px 8px;
   overflow-wrap: anywhere;
 }
+.qmatq-led-open:hover {
+  background: var(--sun);
+  text-decoration: none;
+}
 .qmatq .pair {
-  gap: 4px;
-  justify-content: space-around;
-  color: var(--sun);
+  gap: 6px;
 }
 .qmatq .pair button {
   flex: 1;
+}
+.qmatq :is(.pair, .stock) button {
+  background: var(--keybg);
+  color: var(--paper);
+  min-height: 36px;
+  padding: 6px 9px 5px;
+  line-height: 1.25;
+}
+.qmatq :is(.pair, .stock) button:hover {
+  color: #0b0a18;
+  background: var(--sun);
+}
+.qmatq :is(.pair button, .stock button, .qmatq-led-open):active {
+  transform: translateY(1px);
+}
+.qmatq .stock button:disabled {
+  background: var(--panel);
+  color: var(--muted);
+  opacity: 0.6;
+  cursor: default;
+  transform: none;
+}
+
+/* The manager and the tray */
+.qmatq .sysop {
+  grid-area: sysop;
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 14px;
+  min-width: 0;
 }
 .qmatq .manager-call {
   color: var(--sun);
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: 5px;
+  font-size: 13px;
+  text-align: center;
 }
 .qmatq .manager-call svg {
+  display: block;
   width: 100%;
-  max-height: 13cqi;
+  height: auto;
+}
+.qmatq .manager-call span {
+  width: 100%;
+}
+.qmatq .manager-call:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .qmatq .manager-call .closed {
   display: none;
 }
-.qmatq-chute-svg {
+.qmatq .tray {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.qmatq .qmatq-chute-btn {
+  flex: 1;
   display: block;
+  position: relative;
+  min-height: 72px;
+}
+.qmatq .qmatq-chute-btn:hover {
+  filter: brightness(1.2);
+}
+.qmatq .qmatq-chute-btn:active canvas {
+  transform: translateY(1px);
+}
+.qmatq .qmatq-chute-btn canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  filter: hue-rotate(26deg) saturate(1.5);
+  height: 100%;
+  image-rendering: pixelated;
 }
 .qmatq .stock {
+  gap: 6px;
   color: var(--sun);
 }
-.qmatq .stock button {
-  min-height: 32px;
+.qmatq .stock > span {
+  margin-right: auto;
+  white-space: nowrap;
 }
+
+/* Qat shell */
 .qmatq .shell {
   --lime: #99fa89;
   background: #050c08;
-  color: var(--lime);
-  margin: 0 1.6% 1em;
+  color: #b7efb2;
+  margin: 0 1.6% 14px;
   border: 1px solid #356b43;
 }
 .qmatq .strip {
   background: var(--lime);
   color: #071308;
-  padding: 2px 8px;
-  font-size: 0.9em;
-  font-weight: 600;
+  padding: 2px 9px;
+  font-size: 0.94em;
+  font-weight: 700;
 }
 .qmatq .strip::before {
   content: "";
   flex: 1;
+  order: 1;
+  height: 0.92em;
   background: repeating-linear-gradient(
     -55deg,
     #081509 0 4px,
     transparent 4px 8px
   );
-  height: 0.92em;
-  order: 1;
 }
 .qmatq .qmatq-led-code {
   order: 2;
 }
-.qmatq .console {
-  display: grid;
-  grid-template-columns: 1.42fr 1fr;
-  align-items: center;
-  gap: 1.5em;
-  padding: 6px 10px;
-}
-.qmatq .qmatq-led-msg {
-  color: #b7efb2;
+.qmatq .log {
+  height: calc(4 * 1.35em + 12px);
+  padding: 7px 11px 5px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  white-space: pre-wrap;
   overflow-wrap: anywhere;
-  min-height: 2.7em;
-  align-content: center;
+  scrollbar-width: thin;
+  scrollbar-color: #356b43 transparent;
 }
-.qmatq form {
+.qmatq .log .echo {
+  color: #fff;
+}
+.qmatq .log span {
+  display: inline-block;
+  min-width: 26ch;
+}
+.qmatq .shell form {
   display: flex;
-  padding-left: 8px;
-  border: 1px solid #458358;
   align-items: center;
+  border-top: 1px solid #245a30;
 }
-.qmatq form:focus-within {
+.qmatq .shell form:focus-within {
   border-color: var(--lime);
 }
 .qmatq .shell label {
   display: flex;
   align-items: center;
   gap: 1ch;
-  white-space: nowrap;
   flex: 1;
+  min-width: 0;
+  padding-left: 11px;
+  color: var(--lime);
+  white-space: nowrap;
 }
 .qmatq .shell input {
   flex: 1;
   width: 0;
   min-width: 0;
-  min-height: 38px;
+  min-height: 40px;
   outline: 0;
   cursor: text;
   color: #ddffcc;
+  font-size: max(16px, 1em);
 }
 .qmatq .shell input::placeholder {
   color: #9ab99a;
 }
-.qmatq form button {
+.qmatq .shell form button {
   background: #14391a;
-  width: 44px;
-  min-height: 38px;
-}
-.shortcuts {
-  display: none;
-}
-.qmatq:not([hidden]) ~ .directory {
-  font: clamp(14px, 1.24cqi, 19px)/1.35 var(--mono);
-  background: #29206d;
-}
-.qmatq:not([hidden]) ~ .directory :is(.change-view, #projects) {
-  font: inherit;
-  color: var(--cy);
-}
-.qmatq:not([hidden]) ~ .directory #projects summary {
-  margin-left: auto;
-  padding: 6px 2cqi;
-  min-height: 40px;
-  color: var(--cy);
-}
-.qmatq:not([hidden]) ~ .directory #projects ul {
-  background: var(--night);
-}
-.qmatq:not([hidden]) ~ .directory .change-view {
-  left: 60%;
-  right: auto;
+  width: 48px;
   min-height: 40px;
 }
-.qmatq:not([hidden]) ~ .directory .shortcuts {
+.qmatq .shell form button:hover {
+  background: #1c5a28;
+}
+
+/* The directory under the board, and the whole site without JavaScript */
+.directory {
+  position: relative;
+  background: var(--bar);
+}
+.directory :is(.change-view, .shortcuts) {
   position: absolute;
-  left: 2%;
+  top: 0;
   display: flex;
   align-items: center;
   min-height: 40px;
+}
+.directory .shortcuts {
+  left: 1.6%;
   color: var(--sun);
 }
-@container (max-width:920px) {
-  .qmatq .board {
-    grid-template-columns: 1.22fr 1fr;
-    row-gap: 1.5em;
-  }
-  .qmatq .sysop {
-    grid-column: 1/-1;
-    display: grid;
-    grid-template-columns: 1fr 1.65fr;
-    align-items: center;
-    gap: 4px 1em;
-  }
-  .qmatq .manager-call {
-    grid-row: span 2;
-  }
-  .qmatq .manager-call svg {
-    max-height: 16cqi;
-  }
-  .qmatq-chute-svg {
-    max-height: 14cqi;
-  }
-  .qmatq .camera svg {
-    max-height: clamp(135px, 20cqi, 195px);
-  }
-  .qmatq .console {
-    gap: 12px;
-  }
+.directory .change-view {
+  right: 17cqi;
+  color: var(--cy);
 }
-@container (max-width:820px) {
-  .qmatq:not([hidden]) ~ .directory .shortcuts {
+#projects summary {
+  width: fit-content;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 40px;
+  padding: 6px 1.6cqi;
+  cursor: pointer;
+  list-style: none;
+  color: var(--cy);
+}
+#projects summary::-webkit-details-marker {
+  display: none;
+}
+#projects summary::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: solid;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+#projects[open] summary::before {
+  transform: translateY(2px) rotate(225deg);
+}
+#projects :focus-visible {
+  outline-offset: -3px;
+}
+#projects h3 {
+  font: inherit;
+  margin: 0;
+  padding: 16px 1.6cqi 6px;
+  color: var(--pink);
+  background: var(--night);
+}
+#projects ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--night);
+}
+#projects li {
+  border-top: 1px solid var(--panel);
+}
+#projects a {
+  display: grid;
+  grid-template-columns: minmax(290px, 30%) minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 16px;
+  padding: 10px 1.6cqi;
+  line-height: 1.45;
+}
+#projects a span:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--cy);
+}
+#projects small {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+#projects a span:nth-child(2) {
+  color: var(--muted);
+}
+#projects a span:last-child {
+  color: var(--sun);
+}
+#projects a:is(:hover, :focus-visible) {
+  background: var(--panel);
+  text-decoration: none;
+}
+.plain-intro,
+.plain-notes section {
+  padding: 18px 1.6%;
+  max-width: 78ch;
+}
+.plain-notes h2 {
+  color: var(--pink);
+  font-size: 1.2em;
+  margin: 0;
+}
+.plain-intro > a,
+.plain-notes a {
+  display: inline-block;
+  padding: 6px 20px 6px 0;
+  color: var(--cy);
+}
+
+/* An open view takes the right side. The file list never leaves the board. */
+.qmatq .board:has(> .slot:not([hidden])) {
+  grid-template:
+    "areas slot" auto
+    "files slot" auto
+    ". slot" 1fr / minmax(240px, 25%) minmax(0, 1fr);
+}
+.qmatq .slot {
+  grid-area: slot;
+}
+.board:has(> .slot:not([hidden])) .areas {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.board:has(> .slot:not([hidden])) .listing {
+  --art: 2;
+}
+/* The manager moves to the top bar and the tray waits on the board. The
+   status goes under the name when the list is this narrow. */
+@container (min-width: 700.1px) {
+  .board:has(> .slot:not([hidden])) .sysop {
     display: none;
   }
-  .qmatq:not([hidden]) ~ .directory .change-view {
-    left: 3%;
+  .board:has(> .slot:not([hidden])) .qmatq-bay:has(small:not(:empty)) {
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 0;
+    align-content: center;
+    .thumb {
+      grid-row: 1/3;
+    }
+    .qmatq-project-link {
+      padding-bottom: 1px;
+    }
+    small {
+      grid-column: 2;
+      padding-bottom: 6px;
+    }
   }
-  .qmatq .console {
-    grid-template-columns: 1fr;
+}
+/* Wide windows have room for the manager beside the camera. */
+@container (min-width: 1500px) {
+  .qmatq .board:not(:has(> .slot:not([hidden]))) {
+    grid-template:
+      "areas areas areas" auto "files cam sysop" auto / minmax(0, 1.05fr)
+      minmax(0, 1fr) minmax(0, 0.8fr);
+  }
+  .board:not(:has(> .slot:not([hidden]))) .sysop {
+    grid-template: auto minmax(140px, 1fr) / minmax(0, 1fr);
+  }
+  .board:not(:has(> .slot:not([hidden]))) .manager-call svg {
+    max-height: 210px;
+  }
+}
+@container (max-width: 940px) {
+  .directory .shortcuts {
+    display: none;
+  }
+  .directory .change-view {
+    left: 1.6%;
+    right: auto;
+  }
+}
+@container (max-width: 700px) {
+  .qmatq .board {
+    grid-template: "areas" auto "cam" auto "files" auto "sysop" auto / minmax(
+        0,
+        1fr
+      );
+    gap: 12px;
+    margin: 10px 8px 12px;
+  }
+  /* The tabs sit right above the cartridges they change. */
+  .qmatq .board:has(> .slot:not([hidden])) {
+    grid-template:
+      "slot" auto
+      "areas" auto
+      "files" auto
+      "sysop" auto / minmax(0, 1fr);
+    margin-top: 0;
+    margin-inline: 0;
+  }
+  .board:has(> .slot:not([hidden])) > :not(.slot) {
+    margin-inline: 8px;
+  }
+  .qmatq .greet:has(+ .board > .slot:not([hidden])) {
+    display: none;
+  }
+  .qmatq .greet {
+    text-align: left;
+    padding-inline: 12px;
+  }
+  .qmatq .areas,
+  .board:has(> .slot:not([hidden])) .areas {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 4px;
   }
-  .qmatq .qmatq-led-msg {
-    min-height: 0;
+  .qmatq .areas button {
+    padding: 11px 5px 8px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .qmatq .areas small {
+    display: none;
+  }
+  .qmatq .camera canvas {
+    height: auto;
+  }
+  .qmatq .listing,
+  .qmatq .listing:not([data-wing="public"]) {
+    --art: 2;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .qmatq-bay {
+    background: var(--panel);
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 0;
+    padding: 0 2px;
+  }
+  .qmatq .thumb {
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    min-height: 38px;
+    width: 100%;
+  }
+  .qmatq .qmatq-bay :is(.thumb span, small) {
+    display: none;
+  }
+  .qmatq .qmatq-bay .qmatq-project-link {
+    justify-self: stretch;
+    text-align: center;
+    padding: 5px 0 9px;
+    font-size: 12px;
+    line-height: 1.2;
+    min-height: 40px;
+    display: grid;
+    place-content: center;
+  }
+  .qmatq .sysop {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 9px;
+    font-size: 13px;
+  }
+  .qmatq .stock {
+    flex-wrap: wrap;
+  }
+  .qmatq .stock > span {
+    width: 100%;
+  }
+  .qmatq .stock button {
+    flex: 1;
+    min-height: 40px;
+    padding-inline: 4px;
+    white-space: nowrap;
+  }
+  .qmatq .pair button,
+  .qmatq-led-open {
+    min-height: 42px;
+    padding-block: 11px 10px;
+  }
+  .qmatq .session {
+    min-height: 42px;
+    padding: 0 10px;
+  }
+  .qmatq .session > * {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+  }
+  .qmatq .qmatq-coffee {
+    margin-left: 0;
+  }
+  .qmatq .vended {
+    display: block;
+  }
+  .qmatq .shell {
+    margin: 0 8px 12px;
+  }
+  .qmatq .shell form button,
+  .qmatq .shell input {
+    min-height: 44px;
+  }
+  #projects a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    padding-inline: 10px;
+  }
+  #projects :is(h3, summary) {
+    padding-inline: 10px;
+  }
+  #projects a span:first-child {
+    justify-content: start;
+    flex-wrap: wrap;
+  }
+  #projects a span:nth-child(2) {
+    grid-area: 2/1/3/3;
+  }
+  #projects a span:last-child {
+    grid-area: 1/2;
+  }
+}
+@container (max-width: 540px) {
+  .qmatq .session {
+    gap: 8px;
+    justify-content: space-between;
+    font-size: 13px;
+  }
+  .qmatq .session [data-home] span,
+  .qmatq .session .baud {
+    display: none;
+  }
+  .qmatq :is(.hotline, .qmatq-coffee) {
+    margin-left: 0;
+  }
+}
+/* A short window keeps the buttons of the camera in sight. */
+@media (max-height: 620px) {
+  @container (min-width: 700.1px) {
+    .qmatq .skyline {
+      height: 64px;
+    }
+    .qmatq .greet {
+      padding-block: 3px;
+    }
+    .qmatq .board {
+      margin-top: 8px;
+    }
+    .qmatq .areas {
+      margin-bottom: 2px;
+    }
+    .board:not(:has(> .slot:not([hidden]))) .areas small {
+      display: inline;
+      margin-left: 1ch;
+    }
+    /* It would stretch to the length of the list, and the buttons with it. */
+    .qmatq #qat-cam {
+      align-self: start;
+    }
+    .qmatq .camera canvas {
+      height: 120px;
+    }
+    .qmatq .description {
+      font-size: 13px;
+    }
+  }
+}
+@container (max-width: 370px) {
+  .qmatq .session {
+    font-size: 12px;
+  }
+  .qmatq .areas button {
+    font-size: 12px;
+    padding-inline: 3px;
+  }
+  .qmatq .qmatq-bay .qmatq-project-link {
+    font-size: 11px;
+    letter-spacing: -0.5px;
   }
 }
