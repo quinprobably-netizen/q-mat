@@ -113,6 +113,10 @@ const facts = (p) =>
     ? `<p class="credit">${escape(p.credit.text)} <a href="${p.credit.href}" ${external}>${p.credit.label}</a></p>`
     : "");
 const bench = projects.filter((p) => p.kind === "bench");
+const benchNote = {
+  lab: "Private bench note · no public repository yet",
+  games: "Offline game · not hosted here yet",
+};
 const bloodLine =
   "One job, all the way down. Seven projects around the Blood language and a Tesla K80 from 2014.";
 const views = [
@@ -139,6 +143,7 @@ const views = [
       `<span>${p.status}</span>`,
       load("bench/page.html")
         .replaceAll("{{name}}", p.name)
+        .replace("{{note}}", benchNote[p.wing])
         .replace("<!-- FACTS -->", () => facts(p)),
       p.description,
     ),

@@ -482,28 +482,34 @@ function play(root) {
   /// length. A film stays when it has any word that was asked for.
   function feed(text) {
     const wanted = [],
-      unwanted = [];
-    let most = Infinity,
-      least = 0;
+      unwanted = [],
+      limits = [];
     const filler =
       /^(the|just|only|with|some|any|videos?|films?|things?|stuff|something|about|please|want|show|for|and|but|minutes?|mins?|hours?|long|short|than|tonight|not|more|less|from|that|are)$/;
     const size = (n, unit) =>
       (({ a: 1, an: 1, one: 1, two: 2, three: 3 })[n] ?? +n) *
       (/^h/.test(unit ?? "") ? 60 : 1);
-    const limit = (words) =>
+    // "No more than" has to go before "more than".
+    const bounds = [
+      ["no more than|no longer than|at most|up to|max|<=|≤", (a, b) => a <= b],
+      ["no less than|no shorter than|at least|>=|≥", (a, b) => a >= b],
+      ["under|below|less than|shorter than|<", (a, b) => a < b],
+      ["over|above|more than|longer than|>", (a, b) => a > b],
+    ].map(([words, fits]) => [
       new RegExp(
         "(?:" +
           words +
           ")\\s*(\\d+|an?|one|two|three)\\b\\s*(h(?:ou)?rs?|h|minutes?|mins?|m)?\\b",
-      );
-    const under = limit(
-      "under|below|less than|shorter than|at most|up to|max|<",
-    );
-    const longer = limit("over|above|more than|longer than|at least|>");
+      ),
+      fits,
+    ]);
     for (let clause of text.toLowerCase().split(/[,;.!?\n]|\bbut\b/)) {
-      clause = clause
-        .replace(under, (_, n, unit) => ((most = size(n, unit)), " "))
-        .replace(longer, (_, n, unit) => ((least = size(n, unit)), " "));
+      for (const [pattern, fits] of bounds)
+        clause = clause.replace(pattern, (_, n, unit) => {
+          const end = size(n, unit);
+          limits.push((v) => fits(v.min, end));
+          return " ";
+        });
       const [yes, ...no] = clause.split(/\b(?:no|not|without|never|nothing)\b/);
       const pick = (s) =>
         (s.match(/[a-z]{3,}/g) ?? []).filter((w) => !filler.test(w));
@@ -519,8 +525,7 @@ function play(root) {
     filtered = new Set(
       REEL.filter(
         (v) =>
-          v.min > most ||
-          v.min < least ||
+          !limits.every((fits) => fits(v)) ||
           unwanted.some((w) => (/^talk/.test(w) ? loud(v) : has(v, w))) ||
           (wanted.length && !wanted.some((w) => has(v, w))),
       ).map((v) => v.i),
@@ -691,7 +696,7 @@ function play(root) {
               `<div class="row">${span(by)}<div class="tr">${shows
                 .map(
                   (s, i) =>
-                    `<button type="button" data-channel="${c}" data-show="${i}" style="flex:0 0 calc(${share(s.from + s.min) - share(s.from)}% - 3px)" aria-label="${s.title}, ${by}, ${hour(s.from)}, ${s.min} minutes">${s.title}</button>`,
+                    `<button type="button" data-channel="${c}" data-show="${i}" style="flex:0 0 calc(${share(s.from + s.min) - share(s.from)}% - 3px)" aria-label="${s.title}, ${by}, ${hour(s.from)}, ${s.min} minutes"><span>${s.title}</span></button>`,
                 )
                 .join("")}</div></div>`,
           )

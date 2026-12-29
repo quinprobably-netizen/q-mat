@@ -3,13 +3,15 @@ function play(root) {
   const all = (s) => [...root.querySelectorAll(s)];
   const page = root.closest(".game");
 
+  // A phone gets a tighter stack, so it fits above the buttons.
+  const small = root.clientWidth <= 560;
   // Isometric floors, 300 by 180, drawn flat and tilted by one matrix.
   const WIDE = 300,
     DEEP = 180,
     LEAN = 0.72,
     FALL = 0.34,
     THICK = 9,
-    OPEN = 92;
+    OPEN = small ? 48 : 74;
   const iso = (u, v) => [(u - v) * LEAN + DEEP * LEAN + 8, (u + v) * FALL];
   const rect = (x, y, w, h, fill, more = "") =>
     `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${more}/>`;
@@ -178,6 +180,7 @@ function play(root) {
   const CARD = 6,
     THEME = 7;
   const label = (floor) => floor.name ?? floor.slug;
+  const level = (i) => CARD + 1 - i;
   const strip = $(".bl-strip");
   floors.forEach((floor, i) => {
     const button = document.createElement("button");
@@ -190,6 +193,12 @@ function play(root) {
     if (floor.slug) g.drawImage(projectArt(floor.slug), 0, 0);
     else g.drawImage(projectArt("frank"), 1, 2, 14, 4, 0, 3, 16, 6);
     button.append(art, label(floor));
+    if (i !== THEME) {
+      const badge = document.createElement("i");
+      badge.textContent = level(i);
+      button.prepend(badge);
+      button.ariaLabel = `${label(floor)}, floor ${level(i)}`;
+    }
     strip.append(button);
   });
 
@@ -204,11 +213,12 @@ function play(root) {
     const side = points(left, front, down(front), down(left));
     const end = points(front, right, down(right), down(front));
     const [x, y] = iso(WIDE, DEEP / 2);
-    return `<g class="bl-plate" data-floor="${i}" tabindex="0" role="button" aria-label="${label(floors[i])}">
+    return `<g class="bl-plate" data-floor="${i}" tabindex="0" role="button" aria-label="${label(floors[i])}, floor ${level(i)}">
       <polygon points="${side}" fill="#000"/><polygon points="${end}" fill="#050505"/>
       <polygon points="${side}" fill="${ground}" opacity=".75"/><polygon points="${end}" fill="${ground}" opacity=".45"/>
       <g transform="matrix(${LEAN} ${FALL} ${-LEAN} ${FALL} ${DEEP * LEAN + 8} 0)">${rect(0, 0, WIDE, DEEP, ground)}${art()}${rect(0, 0, WIDE, DEEP, "none", 'class="edge"')}</g>
-      <text x="${x + 7}" y="${y + 6}">${label(floors[i])}</text></g>`;
+      <rect class="badge" x="${x + 6}" y="${y - 7}" width="17" height="17"/><text class="level" x="${x + 14.5}" y="${y + 6}">${level(i)}</text>
+      <text x="${x + 29}" y="${y + 6}">${label(floors[i])}</text></g>`;
   }
   const stack = $(".bl-stack");
   const nap = sprite(POSE.nap, COAT.void, "voidnap");
@@ -226,7 +236,7 @@ function play(root) {
     frame = $(".bl-frame");
 
   let floor = 1,
-    gap = 52,
+    gap = small ? 22 : 36,
     route = "r470",
     heat = 38,
     run = null,
@@ -247,18 +257,31 @@ function play(root) {
     qat.setAttribute("x", x - 10);
     qat.setAttribute("y", top(CARD) + y - 26);
   }
+  const heading = $(".bl-top h3"),
+    subtitle = $(".bl-top p");
+  const walk = [heading.textContent, subtitle.textContent];
+  const desktop = [
+    "Sanguine · the Blood desktop",
+    "Windows hang where the blade hangs.",
+  ];
   function pick(i, tell) {
     floor = i;
     const { slug, made, what, note } = floors[i];
     const themed = i === THEME;
+    [heading.textContent, subtitle.textContent] = themed ? desktop : walk;
     $(".bl-info h3").textContent = label(floors[i]);
     $(".bl-floor").textContent =
-      (themed ? "" : i === CARD ? "silicon, " : `floor ${CARD + 1 - i}, `) +
+      (themed ? "" : `floor ${level(i)}, `) +
+      (i === CARD ? "silicon, " : "") +
       made;
     $(".bl-what").textContent = what;
     $(".bl-note").textContent = note;
     for (const b of strip.children)
       b.setAttribute("aria-pressed", String(+b.dataset.floor === i));
+    // On a phone the strip scrolls. Keep the picked one in the middle.
+    const tile = strip.children[i];
+    strip.scrollLeft =
+      tile.offsetLeft - (strip.clientWidth - tile.offsetWidth) / 2;
     stack.toggleAttribute("hidden", themed);
     frame.hidden = !themed;
     $(".bl-controls").hidden = $(".bl-trace").hidden = themed;
@@ -286,6 +309,8 @@ function play(root) {
         return line;
       }),
     );
+    // The box is short on a phone. The latest line is the one to read.
+    list.scrollTop = list.scrollHeight;
   }
   function press() {
     for (const b of all("[data-route]")) {
@@ -314,7 +339,7 @@ function play(root) {
     }
     if (floors[i].slug === "blood-k80" && route === "own") {
       say(
-        "lease refused. Nothing on this card enforces a power cap yet, so our driver only runs offline.",
+        "lease refused. Our native driver can’t enforce a power cap or read all memory-health checks yet, so it only runs offline.",
         "no",
       );
       return false;
@@ -337,6 +362,7 @@ function play(root) {
     route = b.dataset.route;
     press();
   });
+  $(".bl-gap input").value = gap;
   $(".bl-gap input").oninput = (e) => {
     gap = +e.target.value;
     arrange();

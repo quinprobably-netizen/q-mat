@@ -98,9 +98,9 @@ function play(root) {
   const dialNote = () => {
     const s = qubitScore();
     const base =
-      Math.abs(dial - 0.5) < 0.0015
+      dial === 0.5
         ? "1/4. That’s as far as this dial goes, and no plan got there."
-        : Math.abs(dial - 0.6) < 0.0005
+        : dial === 0.6
           ? "Exactly 6/25. It’s the strategy in the repository, because every number in it is a fraction."
           : s > 1e-9
             ? "Off the floor, without a word between them."
@@ -130,7 +130,7 @@ function play(root) {
           .join("");
       const zeros = plans?.filter((v) => Math.abs(v) < 1e-9).length;
       ui.innerHTML =
-        `<p>They can agree on anything they like first. Then the boxes close, each gets a question from 1 to 3, and they can’t hear each other. Pick what they’ll say.</p><div class="an">${row("Alice", alice, "a")}${row("Bob", bob, "b")}</div>` +
+        `<p>They can agree on anything they like first. Then the boxes close, each gets a question from 1 to 3, and they can’t hear each other. Pick what they’ll say.</p><p class="rule">A yes to 1 or 2 can cost points. Most matching yeses earn one. Without quantum, 0 is the best there is.</p><div class="an">${row("Alice", alice, "a")}${row("Bob", bob, "b")}</div>` +
         line(
           print(s),
           plans
@@ -140,13 +140,13 @@ function play(root) {
               : "Below zero. Keep going.",
         ) +
         button("data-all", "Try all 64 plans") +
-        button("data-ask", "Ask them");
+        button("data-ask", "Test one round");
     } else if (mode === 1) {
       ui.innerHTML =
         `<p>Now each box has half of an entangled pair in it. The qats still can’t hear each other. Turn the dial that says how they look at their half.</p><input type="range" min="0" max="1000" value="${Math.round(dial * 1000)}" aria-label="Measurement angle"><div class="marks"><button type="button" data-dial="0.5">peak, 1/4</button><button type="button" data-dial="0.6">exact, 6/25</button></div>` +
         line(print(s, 4), dialNote()) +
         button("data-many", "Play 9,000 rounds") +
-        button("data-ask", "Ask them");
+        button("data-ask", "Test one round");
     } else {
       const [d, , digits, note] = SIZES[size];
       const last = size === SIZES.length - 1;
@@ -162,18 +162,35 @@ function play(root) {
     }
   }
   const refocus = (selector) => $(selector)?.focus({ preventScroll: true });
+  /// Both qubits measured once, for questions i and j. Each answer alone is a
+  /// coin flip. How often they agree depends on the angle between them.
+  function measure(i, j) {
+    const p = both(i, j),
+      u = Math.random();
+    const a = u < 0.5;
+    return [a, a ? u < p : u - 0.5 < 0.5 - p];
+  }
+  /// The score of 9,000 rounds, a thousand for every pair of questions. All
+  /// of its averages come from the same answers.
+  function playMany() {
+    const a = [0, 0, 0],
+      b = [0, 0, 0],
+      p = grid(() => 0);
+    for (const i of three)
+      for (const j of three)
+        for (let n = 0; n < 1000; n++) {
+          const [x, y] = measure(i, j);
+          a[i] += x / 3000;
+          b[j] += y / 3000;
+          p[i][j] += (x && y) / 1000;
+        }
+    return score(a, b, p);
+  }
   /// One round. Two answers from the odds this setup really has.
   function ask() {
     const i = Math.floor(Math.random() * 3),
       j = Math.floor(Math.random() * 3);
-    let a, b;
-    if (mode === 0) [a, b] = [alice[i], bob[j]];
-    else {
-      const p = both(i, j),
-        u = Math.random();
-      a = u < 0.5;
-      b = a ? u < p : u - 0.5 < 0.5 - p;
-    }
+    const [a, b] = mode === 0 ? [alice[i], bob[j]] : measure(i, j);
     answer = [i + 1, j + 1, a, b];
     answerTime = 2.6;
   }
@@ -216,17 +233,7 @@ function play(root) {
   });
   onClick(root, "[data-ask]", ask);
   onClick(root, "[data-many]", () => {
-    const often = (rounds, odds) => {
-      let hits = 0;
-      for (let n = 0; n < rounds; n++) hits += Math.random() < odds;
-      return hits / rounds;
-    };
-    const yes = () => three.map(() => often(3000, 0.5));
-    estimate = score(
-      yes(),
-      yes(),
-      grid((i, j) => often(1000, both(i, j))),
-    );
+    estimate = playMany();
     ask();
     paint();
     refocus("[data-many]");
@@ -347,6 +354,8 @@ function play(root) {
       g.fillStyle = "#ff7584";
       g.fillRect(0, roof - 2, w, 3);
       if (roof > 26) tag("proven ceiling", roof - 14, "#ff9aa8", 12, "left");
+      if (mode === 2)
+        tag("gap below ceiling", roof + 16, "#cbbcff", 12, "left");
     }
     const zero = Y(0);
     if (zero < h + 40) {

@@ -79,6 +79,21 @@ suite("Back, Forward, Escape, entries, game state and focus", async () => {
   );
   tap('.qmatq-project-link[data-project="qlinic"]');
   check(text(".bl-info h3") === "qlinic", "the page follows the list");
+  // The same link again, after a walk to a layer with no address of its own
+  const again = (why) => {
+    tap('.qmatq-project-link[data-project="qlinic"]');
+    check(
+      text(".bl-info h3") === "qlinic" && !one(".bl-send").disabled,
+      "back to its floor " + why,
+    );
+  };
+  tap('.bl-strip [data-floor="6"]');
+  check(text(".bl-info h3") === "Tesla K80", "down to the card");
+  again("from the card");
+  tap(".bl-send:not(.bl-open)");
+  await until(() => text(".bl-info h3") !== "qlinic", "the job moves");
+  again("from a job");
+  check(address("qlinic", "blood.html#qlinic"), "address of qlinic");
   check(history.length === length, "one entry for the whole page");
   await back();
   check(!view(), "Back to the BBS");

@@ -43,6 +43,7 @@
 
 /* Seven projects and the card */
 .bl-strip {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 1px;
@@ -50,6 +51,7 @@
   background: #2a2826;
 }
 .bl-strip button {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -65,6 +67,16 @@
   width: 32px;
   height: 24px;
   image-rendering: pixelated;
+}
+.bl-strip i {
+  position: absolute;
+  left: 5px;
+  top: 5px;
+  font-style: normal;
+  color: var(--steel);
+}
+.bl-strip [aria-pressed="true"] i {
+  color: var(--hot);
 }
 .bl-strip button:hover {
   background: #1b1a18;
@@ -145,8 +157,19 @@
   stroke: #0a0a0a;
   stroke-width: 3px;
 }
+.bl-plate .badge {
+  fill: #2a2826;
+}
+.bl-plate .level {
+  text-anchor: middle;
+  fill: var(--bone);
+  stroke: none;
+}
 .bl-plate:is(.on, :hover) text {
   fill: #fff;
+}
+.bl-plate.on .badge {
+  fill: var(--red);
 }
 .bl-frame {
   display: block;
@@ -319,31 +342,76 @@
   text-underline-offset: 3px;
   white-space: nowrap;
 }
-@container (max-width: 760px) {
+/* A narrow page has one row of tabs, and it scrolls. */
+@container (max-width: 640px) {
   .bl-strip {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .bl-strip button {
+    flex-direction: row;
+    gap: 7px;
+    min-height: 42px;
+    padding: 6px 12px 4px 10px;
+    white-space: nowrap;
+  }
+  .bl-strip i {
+    position: static;
+  }
+  .bl-strip canvas {
+    width: 24px;
+    height: 18px;
   }
 }
+/* On a phone the stack, its trace and the buttons share the first screen.
+   What a floor is about comes after them. */
 @container (max-width: 560px) {
   .bl-top {
-    padding: 12px 12px 10px;
+    padding: 7px 12px 5px;
   }
   .bl-top h3 {
-    font-size: 18px;
+    font-size: 16px;
+  }
+  .bl-top p {
+    display: none;
   }
   .bl-body {
     grid-template:
-      "info" auto
-      "controls" auto
       "stage" auto
-      "trace" auto / minmax(0, 1fr);
-    padding: 12px;
+      "trace" auto
+      "controls" auto
+      "info" auto
+      "scalpel" auto / minmax(0, 1fr);
+    padding: 8px 12px 12px;
+  }
+  .bl-plate text {
+    font-size: 15px;
+  }
+  .bl-trace {
+    height: 88px;
+    min-height: 0;
+    padding-top: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #3a4147 transparent;
+  }
+  .bl-scalpel {
+    grid-area: scalpel;
+  }
+  .bl-controls {
+    gap: 8px;
+    padding: 9px 0;
+    border-bottom: 0;
   }
   .bl-info {
-    min-height: 15.5em;
-  }
-  .bl-stage {
-    padding: 14px 0 6px;
+    min-height: 13em;
+    padding: 12px 0 0;
+    border-top: 1px solid #2a2826;
   }
   .bl :is(.bl-route button, .bl-close) {
     min-height: 42px;

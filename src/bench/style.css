@@ -54,11 +54,16 @@
 }
 .bench .two {
   display: flex;
-  gap: 6px;
+  align-items: center;
+  gap: 14px;
   margin-top: 16px;
+  color: var(--muted);
+  font-size: 13px;
 }
 .bench button {
+  flex: none;
   font: inherit;
+  font-size: 15px;
   color: var(--paper);
   background: var(--keybg);
   border: 0;
@@ -66,10 +71,6 @@
   min-height: 42px;
   padding: 8px 16px 6px;
   cursor: pointer;
-}
-.bench .ask {
-  background: var(--cy);
-  color: #0b0a18;
 }
 .bench button:hover {
   background: var(--sun);
@@ -82,9 +83,5 @@
 @container (max-width: 560px) {
   .bench .notes {
     padding: 14px 12px;
-  }
-  .bench .two button {
-    flex: 1;
-    padding-inline: 6px;
   }
 }

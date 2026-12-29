@@ -257,6 +257,15 @@
     text-align: left;
     padding-bottom: 7px;
   }
+  /* The Blood page has a short title and needs the height. */
+  #workbench [data-page="blood"] .runbar {
+    grid-template-columns: 1fr auto 1fr;
+  }
+  #workbench [data-page="blood"] .runbar h2 {
+    order: 0;
+    grid-column: auto;
+    padding: 0;
+  }
 }
 @container (max-width:540px) {
   #workbench .slot .runbar {

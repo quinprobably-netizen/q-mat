@@ -19,7 +19,12 @@ suite("four areas, shell, 32 tickets, tray, layout and visits", async () => {
 
   // Starting point
   check(shown(root) && one("#night").hidden, "The BBS comes first");
-  check(one(".slot").hidden && one(".hotline").hidden, "Nothing is open");
+  check(one(".slot").hidden, "Nothing is open");
+  check(
+    shown(one(".hotline")) === phone,
+    "a phone has the manager in the top bar",
+  );
+  check(one("[data-restock]").disabled, "nobody to restock");
   check(
     one(".qmatq-coffee").href === "https://buymeacoffee.com/Q_theagenticidiot",
     "coffee URL",
@@ -118,8 +123,28 @@ suite("four areas, shell, 32 tickets, tray, layout and visits", async () => {
   check(log().includes("Nothing yet"), "an empty hive");
   type("reqall remember the qat bites");
   check(log().includes("saved. id=1 trust=owner"), "remember");
-  type("reqall remember api_key=sk-meow-4417-aaaa-bbbb");
-  check(log().includes("refused"), "no secrets in the hive");
+  for (const line of [
+    "reqall remember api_key=sk-meow-4417-aaaa-bbbb",
+    "REQALL  Remember api_key=sk-meow-4417-aaaa-bbbb",
+  ]) {
+    type("whoami");
+    type(line);
+    check(
+      log().endsWith(
+        "$ reqall remember [redacted]refused: that looks like a key. It isn’t saved.",
+      ),
+      "no secrets in the hive: " + line,
+    );
+    keypress("ArrowUp", input);
+    check(input.value === "whoami", "the history skips it: " + input.value);
+    for (let i = 0; i < 40; i++) {
+      keypress("ArrowUp", input);
+      check(!input.value.includes("meow"), "no secret in the history");
+    }
+  }
+  type("remember password: sk-meow-4417");
+  check(log().includes("$ [redacted]"), "nor in a mistyped command");
+  check(!log().includes("sk-meow"), "no secret in the log");
   type("clear");
   type("reqall recall");
   check(
@@ -160,10 +185,25 @@ suite("four areas, shell, 32 tickets, tray, layout and visits", async () => {
       "areas and files beside the view",
     );
   }
-  check(!one(".hotline").hidden, "the manager is one click away");
+  check(shown(one(".hotline")), "the manager is one click away");
+  check(shown(one(".sysop")) === phone, "one manager is enough");
   tabs[3].click();
   check(view()?.dataset.page === "qarc", "browsing leaves the view open");
   check(one(".slot").dataset.wing === "public", "the view keeps its colors");
+  const picked = () =>
+    all('.qmatq-bay[data-selected="true"] .qmatq-project-link')
+      .map((a) => a.dataset.project)
+      .join();
+  check(picked() === "cat-run", "the new area’s first file: " + picked());
+  check(
+    links[5].getAttribute("aria-current") === "page",
+    "qarc is still the open one",
+  );
+  keypress("2", document.body);
+  check(picked() === "blood-qepler", "2 picks a Blood file: " + picked());
+  type("run");
+  check(view()?.dataset.page === "blood", "run opens the picked file");
+  type("run a6");
   visit(start);
   check(document.activeElement === input, "focus returns to the shell");
   check(log().includes("Back from qarc"), "somebody noticed");
@@ -243,9 +283,20 @@ suite("four areas, shell, 32 tickets, tray, layout and visits", async () => {
     root.dataset.hasCoffee === "1" && root.dataset.hasChute === "1",
     "coffee comes with a qat",
   );
+  one("[data-restock]").focus();
   tap("[data-restock]");
+  check(one("[data-restock]").disabled, "restocked");
+  check(
+    document.activeElement === one(".qmatq-chute-btn"),
+    "the tray takes the focus",
+  );
+  check(!shown(one(".vended")), "nobody to count");
   tap(".qmatq-chute-btn");
   check(text(".qmatq-led-count").startsWith("1/32"), "PUSH");
+  check(
+    shown(one(".vended")) === phone && text(".vended").includes("1/32"),
+    "a phone counts next to the button",
+  );
   tap("[data-restock]");
   const tray = one(".qmatq-chute-btn canvas");
   one(".qmatq-chute-btn").scrollIntoView({ block: "center" });
@@ -300,6 +351,15 @@ suite("four areas, shell, 32 tickets, tray, layout and visits", async () => {
     check(document.activeElement === a, "focus after " + names[i]);
   }
   check(all('.qmatq-bay[data-visited="true"]').length === 30, "30 visits");
+  tabs[0].click();
+  if (!phone) {
+    const mark = keys[5].firstChild;
+    check(
+      parseFloat(getComputedStyle(mark).fontSize) > 12 &&
+        getComputedStyle(mark, "::after").content.includes("✓"),
+      "a visited file keeps its code",
+    );
+  }
 
   // From a ticket into the game and back
   tabs[0].click();

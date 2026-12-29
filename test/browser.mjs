@@ -276,6 +276,44 @@ for (const base of [host + "/site/", disk("dist") + "/index.html"])
     return found;
   });
 
+// 5. What has to be on the first screen, without scrolling
+const fold = (name, size, route, steps, selectors) =>
+  job("first screen, " + name, size, {}, async (page) => {
+    await page.go(disk("dist") + "/" + route);
+    return page.run(`(async () => {
+      const found = new Set();
+      const look = (where) => {
+        for (const s of ${JSON.stringify(selectors)})
+          for (const e of document.querySelectorAll(s)) {
+            const { top, bottom, height } = e.getBoundingClientRect();
+            if (!height || top < 0 || bottom > innerHeight)
+              found.add(where + s + " is at " + Math.round(top) + " to " + Math.round(bottom));
+          }
+      };
+      ${steps}
+      return [...found];
+    })()`);
+  });
+const everyFile = `for (const key of document.querySelectorAll("[data-select-slot]")) {
+  document.getElementById(key.closest(".listing").getAttribute("aria-labelledby")).click();
+  key.click();
+  look(key.getAttribute("aria-label") + " ");
+}`;
+const buttons = [".qmatq-led-open", ".qmatq-btn-vend", ".qmatq-btn-psps"];
+fold("board", [1280, 960], "index.html", everyFile, [
+  ...buttons,
+  ".shell form",
+]);
+fold("board", tile, "index.html", everyFile, buttons);
+const stack = [".bl-plate", ".bl-send:not(.bl-open)", ".bl-route", ".bl-trace"];
+const everyFloor = `for (const plate of document.querySelectorAll(".bl-plate")) {
+  plate.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+  await new Promise((done) => setTimeout(done, 400));
+  look("floor " + plate.dataset.floor + " ");
+}`;
+for (const size of [[1280, 960], phone])
+  fold("Blood", size, "blood.html", everyFloor, stack);
+
 const results = [];
 const started = Date.now();
 await Promise.all(
@@ -296,6 +334,10 @@ await new Promise((gone) => {
   browser.kill();
 });
 rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
+if (!results.length) {
+  console.error("FAIL · no browser run is called " + chosen.join(" or "));
+  process.exit(1);
+}
 const failed = results.filter(Boolean).length;
 console.log(
   `${failed ? "FAIL" : "PASS"} · ${results.length - failed} of ${results.length} browser runs in ${Math.round((Date.now() - started) / 1000)} s`,

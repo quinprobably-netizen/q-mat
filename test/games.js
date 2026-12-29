@@ -297,6 +297,30 @@ suite(
       check(left("quiet") === 6, "quiet: " + left("quiet"));
       check(left("under 30") === 8, "under 30: " + left("under 30"));
       check(left("under an hour") === 10, "hours: " + left("under an hour"));
+      for (const [words, films] of [
+        ["under 24", 6],
+        ["< 24", 6],
+        ["at most 24", 7],
+        ["<= 24", 7],
+        ["max 24", 7],
+        ["no more than 24", 7],
+        ["over 24", 5],
+        ["> 24", 5],
+        ["at least 24", 6],
+        [">= 24", 6],
+        ["no less than 24", 6],
+        ["at least 24, at most 24", 1],
+      ])
+        check(left(words) === films, words + ": " + left(words));
+      check(
+        title() === "This tape recorder ate a wedding",
+        "the 24 minutes: " + title(),
+      );
+      left("under 24");
+      check(
+        one('.tq [data-film="1"]').matches(".no"),
+        "under 24 leaves the 24 minutes out",
+      );
       check(left("no trains") === 11, "no trains");
       check(left("rain") === 1, "rain is not trains: " + left("rain"));
       check(
@@ -360,9 +384,13 @@ suite(
 
       const write = (as, words) => {
         tap(`.ga [data-as="${as}"]`);
-        one(".ga input").value = words;
+        type(one(".ga input"), words);
+        check(!one(".ga .add").disabled, "something to add");
         one(".ga form").requestSubmit();
       };
+      check(one(".ga .add").disabled, "nothing to add");
+      type(one(".ga input"), "  ");
+      check(one(".ga .add").disabled, "spaces are nothing");
       write("owner", "tea at <b>five</b>");
       check(
         notes() === 5 && text(".ga pre").includes("trust=owner"),
@@ -372,6 +400,11 @@ suite(
         text(".ga pre").includes("<b>five</b>") &&
           one(".ga pre b").textContent === "id=5",
         "notes are text",
+      );
+      check(
+        one(".ga .add").disabled &&
+          document.activeElement === one(".ga input"),
+        "ready for the next note",
       );
       write("agent", "the kettle is slow");
       check(text(".ga pre").includes("trust=agent"), "an agent’s note");
@@ -423,12 +456,54 @@ suite(
       tap('.gq [data-dial="0.6"]');
       check(score() === 0.24 && small().includes("6/25"), "the exact strategy");
       const dial = one(".gq input[type=range]");
+      for (const [v, exact] of [
+        [499, false],
+        [500, true],
+        [501, false],
+        [599, false],
+        [600, true],
+        [601, false],
+      ]) {
+        type(dial, v);
+        check(/1\/4|6\/25/.test(small()) === exact, "exact at " + v);
+      }
       let peak = 0;
       for (let v = 0; v <= 1000; v += 10) {
         type(dial, v);
         peak = Math.max(peak, score());
       }
       check(peak === 0.25, "the dial never passes 1/4");
+      // Count the dice. Both answers of a round come from one of them, so a
+      // qat who always says yes says it to every question at once.
+      type(dial, 500);
+      const dice = Math.random;
+      const play = (roll) => {
+        let rolls = 0;
+        Math.random = () => (rolls++, roll());
+        tap(".gq [data-many]");
+        Math.random = dice;
+        const gave = /9,000 rounds gave (−?\d\.\d+)/.exec(small())?.[1];
+        // Three more for the round you see afterwards.
+        check(rolls === 9003, "9,000 rounds: " + (rolls - 3));
+        return +gave?.replace("−", "-");
+      };
+      check(play(() => 0) === 0, "always yes and yes");
+      check(play(() => 0.999) === 0, "always no and no");
+      let seed = 3322;
+      const fair = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      const estimates = Array.from({ length: 8 }, () => play(fair));
+      check(new Set(estimates).size > 1, "every try is another estimate");
+      // One estimate is about 0.04 off, so none of these can be 0.2 off.
+      check(
+        estimates.every((v) => Math.abs(v - 0.25) < 0.2),
+        "around 1/4: " + estimates,
+      );
+      check(
+        Math.abs(estimates.reduce((a, b) => a + b) / 8 - 0.25) < 0.07,
+        "1/4 on average: " + estimates,
+      );
+      type(one(".gq input[type=range]"), 700);
+      check(!small().includes("9,000"), "a new angle needs new rounds");
       tap(".gq [data-many]");
       check(/9,000 rounds gave/.test(small()), "play it");
       size("qubits");
@@ -489,6 +564,13 @@ suite(
       check(all(".bl-strip button").length === 8, "seven projects and a card");
       check(all(".bl-plate").length === 7, "seven layers");
       check(
+        all(".bl-plate .level").map((x) => x.textContent).join("") ===
+          "1234567" &&
+          all(".bl-strip i").map((x) => x.textContent).join("") === "7654321",
+        "every layer says its floor",
+      );
+      check(text(".bl-top h3") === "One job, all the way down", "the walk");
+      check(
         one('.bl footer a[href="https://github.com/anomalyco/blood"]'),
         "credit for the language",
       );
@@ -497,7 +579,7 @@ suite(
       const before = spread();
       type(one(".bl-gap input"), 20);
       check(spread() !== before, "pull apart");
-      type(one(".bl-gap input"), 52);
+      type(one(".bl-gap input"), 36);
       plate(1).focus();
       keypress("ArrowDown");
       check(text(".bl-info h3") === "qlinic", "down a floor");
@@ -524,6 +606,7 @@ suite(
       check(refused.length === 6, "stops above the card");
       check(
         refused.at(-1).includes("lease refused") &&
+          refused.at(-1).includes("can’t enforce a power cap") &&
           refused.at(-1).includes("offline"),
         "our driver only runs offline",
       );
@@ -542,6 +625,7 @@ suite(
       tap('.bl-strip [data-floor="7"]');
       check(shown(one(".bl-frame")) && !shown(one(".bl-stack")), "the frame");
       check(all(".bl-scalpel li").length === 8, "Scalpel");
+      check(text(".bl-top h3").startsWith("Sanguine"), "its own heading");
       const frame = one(".bl-frame");
       frame.scrollIntoView({ block: "center" });
       for (let i = 0; i < 5; i++) tap(".bl-open");
@@ -581,7 +665,12 @@ suite(
         slug + " qat is out",
         2000,
       );
-      v.querySelector(".ask").click();
+      check(
+        !v.textContent.includes("Get the manager") &&
+          /no public repository yet|not hosted here yet/.test(words),
+        slug + " says where it stands",
+      );
+      tap(".hotline");
       check(
         one("#service").open &&
           text(".ticket-id") ===

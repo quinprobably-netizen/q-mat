@@ -118,7 +118,6 @@ function play(root, slug) {
     g.fillStyle = color;
     g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
   };
-  root.querySelector(".ask").onclick = () => bbs.manager(slug);
   out.onclick = () => bbs.vend(slug);
   animate(
     canvas,

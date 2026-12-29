@@ -26,6 +26,10 @@
   margin: 0 0 10px;
   text-wrap: pretty;
 }
+.gq .rule {
+  font-size: 13px;
+  color: #a9a7d0;
+}
 .gq canvas {
   display: block;
   width: 100%;

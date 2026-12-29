@@ -101,22 +101,27 @@
 .qmatq .baud {
   color: #d4c9ff;
 }
+/* The board has its own manager. Up here is for when that one is gone. */
 .qmatq .hotline {
+  display: none;
   margin-left: auto;
   min-height: 36px;
+}
+.qmatq:has(.slot:not([hidden])) .hotline {
+  display: block;
 }
 .qmatq-coffee {
   margin-left: auto;
   padding: 8px 0;
   color: var(--sun);
 }
-.qmatq .hotline:not([hidden]) + .qmatq-coffee {
+.qmatq:has(.slot:not([hidden])) .qmatq-coffee {
   margin-left: 0;
 }
 .qmatq .skyline {
   display: block;
   width: 100%;
-  height: clamp(78px, 9cqi, 168px);
+  height: clamp(78px, 7.4cqi, 150px);
   object-fit: cover;
   image-rendering: pixelated;
 }
@@ -219,11 +224,11 @@
 }
 .qmatq .thumb {
   display: grid;
-  grid-template-columns: 3ch auto;
+  grid-template-columns: calc(3ch + 9px) auto;
   align-items: center;
   text-align: left;
-  gap: 10px;
-  min-height: 31px;
+  gap: 1px;
+  min-height: 30px;
 }
 .qmatq .thumb span {
   color: var(--sun);
@@ -237,7 +242,7 @@
 .qmatq-project-link {
   justify-self: start;
   line-height: 1.15;
-  padding: 7px 0;
+  padding: 6px 0;
   overflow-wrap: anywhere;
   min-width: 0;
 }
@@ -258,12 +263,21 @@
 .qmatq-bay[data-selected="true"] :focus-visible {
   outline-color: #0b0a18;
 }
-.qmatq [data-visited="true"] .thumb span {
-  font-size: 0;
-}
 .qmatq [data-visited="true"] .thumb span::after {
   content: "✓";
-  font-size: clamp(14px, 1.24cqi, 18px);
+  padding-left: 1px;
+  font-size: 12px;
+  line-height: 0;
+  vertical-align: 5px;
+  color: var(--cy);
+}
+.qmatq [data-visited="true"][data-selected="true"] .thumb span::after {
+  color: inherit;
+}
+/* The open file, while another one is selected */
+.qmatq-bay[data-selected="false"]:has([aria-current="page"]) {
+  background: var(--panel);
+  box-shadow: inset 3px 0 var(--cy);
 }
 
 /* Qat cam */
@@ -275,7 +289,7 @@
 .qmatq .camera canvas {
   display: block;
   width: 100%;
-  height: clamp(150px, 19cqi, 270px);
+  height: clamp(140px, 15.4cqi, 270px);
   object-fit: contain;
   image-rendering: pixelated;
 }
@@ -284,6 +298,14 @@
   margin: 0;
   min-height: 4.05em;
   text-wrap: pretty;
+}
+/* Only a phone needs it. The tray is in sight everywhere else. */
+.qmatq .vended {
+  display: none;
+  margin: 0;
+  font-size: 13px;
+  text-align: center;
+  color: var(--sun);
 }
 .qmatq-led-open {
   text-align: center;
@@ -316,12 +338,19 @@
 .qmatq :is(.pair button, .stock button, .qmatq-led-open):active {
   transform: translateY(1px);
 }
+.qmatq .stock button:disabled {
+  background: var(--panel);
+  color: var(--muted);
+  opacity: 0.6;
+  cursor: default;
+  transform: none;
+}
 
 /* The manager and the tray */
 .qmatq .sysop {
   grid-area: sysop;
   display: grid;
-  grid-template-columns: 168px minmax(0, 1fr);
+  grid-template-columns: 128px minmax(0, 1fr);
   gap: 14px;
   min-width: 0;
 }
@@ -330,6 +359,7 @@
   display: flex;
   flex-direction: column;
   gap: 5px;
+  font-size: 13px;
   text-align: center;
 }
 .qmatq .manager-call svg {
@@ -357,7 +387,13 @@
   flex: 1;
   display: block;
   position: relative;
-  min-height: 92px;
+  min-height: 72px;
+}
+.qmatq .qmatq-chute-btn:hover {
+  filter: brightness(1.2);
+}
+.qmatq .qmatq-chute-btn:active canvas {
+  transform: translateY(1px);
 }
 .qmatq .qmatq-chute-btn canvas {
   position: absolute;
@@ -405,7 +441,7 @@
   order: 2;
 }
 .qmatq .log {
-  height: calc(5 * 1.35em + 12px);
+  height: calc(4 * 1.35em + 12px);
   padding: 7px 11px 5px;
   overflow: auto;
   overscroll-behavior: contain;
@@ -578,8 +614,7 @@
   grid-template:
     "areas slot" auto
     "files slot" auto
-    "sysop slot" auto
-    ". slot" 1fr / minmax(250px, 27%) minmax(0, 1fr);
+    ". slot" 1fr / minmax(240px, 25%) minmax(0, 1fr);
 }
 .qmatq .slot {
   grid-area: slot;
@@ -590,8 +625,12 @@
 .board:has(> .slot:not([hidden])) .listing {
   --art: 2;
 }
-/* The status goes under the name when the list is this narrow. */
+/* The manager moves to the top bar and the tray waits on the board. The
+   status goes under the name when the list is this narrow. */
 @container (min-width: 700.1px) {
+  .board:has(> .slot:not([hidden])) .sysop {
+    display: none;
+  }
   .board:has(> .slot:not([hidden])) .qmatq-bay:has(small:not(:empty)) {
     grid-template-columns: auto minmax(0, 1fr);
     row-gap: 0;
@@ -607,22 +646,6 @@
       padding-bottom: 6px;
     }
   }
-}
-.board:has(> .slot:not([hidden])) .sysop {
-  grid-template-columns: 82px minmax(0, 1fr);
-  gap: 9px;
-  font-size: 13px;
-}
-.board:has(> .slot:not([hidden])) .stock {
-  flex-wrap: wrap;
-}
-.board:has(> .slot:not([hidden])) .stock > span {
-  width: 100%;
-}
-.board:has(> .slot:not([hidden])) .stock button {
-  flex: 1;
-  padding-inline: 4px;
-  white-space: nowrap;
 }
 /* Wide windows have room for the manager beside the camera. */
 @container (min-width: 1500px) {
@@ -725,8 +748,7 @@
     display: grid;
     place-content: center;
   }
-  .qmatq .sysop,
-  .board:has(> .slot:not([hidden])) .sysop {
+  .qmatq .sysop {
     grid-template-columns: 104px minmax(0, 1fr);
     gap: 9px;
     font-size: 13px;
@@ -752,10 +774,16 @@
     min-height: 42px;
     padding: 0 10px;
   }
-  .qmatq .session > :not([hidden]) {
+  .qmatq .session > * {
     display: flex;
     align-items: center;
     min-height: 42px;
+  }
+  .qmatq .qmatq-coffee {
+    margin-left: 0;
+  }
+  .qmatq .vended {
+    display: block;
   }
   .qmatq .shell {
     margin: 0 8px 12px;
@@ -790,11 +818,42 @@
     font-size: 13px;
   }
   .qmatq .session [data-home] span,
-  .qmatq .session:has(.hotline:not([hidden])) .baud {
+  .qmatq .session .baud {
     display: none;
   }
   .qmatq :is(.hotline, .qmatq-coffee) {
     margin-left: 0;
+  }
+}
+/* A short window keeps the buttons of the camera in sight. */
+@media (max-height: 620px) {
+  @container (min-width: 700.1px) {
+    .qmatq .skyline {
+      height: 64px;
+    }
+    .qmatq .greet {
+      padding-block: 3px;
+    }
+    .qmatq .board {
+      margin-top: 8px;
+    }
+    .qmatq .areas {
+      margin-bottom: 2px;
+    }
+    .board:not(:has(> .slot:not([hidden]))) .areas small {
+      display: inline;
+      margin-left: 1ch;
+    }
+    /* It would stretch to the length of the list, and the buttons with it. */
+    .qmatq #qat-cam {
+      align-self: start;
+    }
+    .qmatq .camera canvas {
+      height: 120px;
+    }
+    .qmatq .description {
+      font-size: 13px;
+    }
   }
 }
 @container (max-width: 370px) {

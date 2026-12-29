@@ -34,7 +34,7 @@ function play(root) {
       "The conveyor stalls when the belt sensor is dusty. It took all day. The session closes in a minute, and then Claude won’t know this anymore.",
       [
         [
-          "remember",
+          "Save to hive",
           () =>
             add(
               "dust",
@@ -44,7 +44,7 @@ function play(root) {
             ),
           "It’s in the hive. Claude has already forgotten it.",
         ],
-        ["It’ll come back", () => {}, "It won’t."],
+        ["Let it fade", () => {}, "And it’s gone."],
       ],
     ],
     () => [
@@ -73,7 +73,7 @@ function play(root) {
       "Gemini nods. Gemini nods at everything.",
       [
         [
-          "remember my words",
+          "Save to hive",
           () =>
             add(
               "red",
@@ -93,7 +93,7 @@ function play(root) {
       "“Stuck conveyor? Press the big red button.” Fourteen people liked it.",
       [
         [
-          "remember",
+          "Save to hive",
           () =>
             add(
               "tip",
@@ -154,7 +154,7 @@ function play(root) {
       "HARBOR_API_KEY=sk-meow-4417 “I’ll save it so we don’t have to look again.”",
       [
         [
-          "remember",
+          "Save to hive",
           () => (refused = 1.6),
           "Refused. It looks like a key, so it doesn’t go in. Everybody can read the hive.",
         ],
@@ -269,9 +269,11 @@ function play(root) {
     for (const x of all("[data-as]"))
       x.setAttribute("aria-pressed", String(x === b));
   });
+  const input = $("input");
+  const ready = () => ($(".add").disabled = !input.value.trim());
+  input.oninput = ready;
   $("form").onsubmit = (e) => {
     e.preventDefault();
-    const input = $("input");
     const text = input.value.trim();
     if (!text) return input.focus();
     if (looksSecret(text)) {
@@ -288,6 +290,9 @@ function play(root) {
       );
       hive.at(-1).mine = true;
       input.value = "";
+      ready();
+      // The button just switched itself off.
+      input.focus({ preventScroll: true });
     }
     paint();
   };

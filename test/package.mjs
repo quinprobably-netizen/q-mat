@@ -52,6 +52,11 @@ for (const p of hidden)
 
 const files = ["index", "blood", ...games].map((name) => name + ".html");
 assert.deepEqual(readdirSync("dist").sort(), [...files].sort());
+// The formatter breaks some of these tags over two lines.
+const fallback = (html) =>
+  [...html.matchAll(/<noscript\s*>([\s\S]*?)<\/noscript\s*>/g)].map(
+    (m) => m[1],
+  );
 const publicLinks = new Set([
   coffee,
   "https://github.com/anomalyco/blood",
@@ -115,10 +120,10 @@ for (const file of files) {
   }
 
   // Without JavaScript there's still an introduction and the full list.
-  const plain = [...html.matchAll(/<noscript>([\s\S]*?)<\/noscript>/g)]
-    .map((m) => m[1])
-    .join("");
-  assert(plain.length > 80, fail("no fallback"));
+  const plain = fallback(html);
+  assert.equal(plain.length, 2, fail("fallback blocks"));
+  assert(/class="plain-intro"[\s\S]*<p>/.test(plain[0]), fail("no introduction"));
+  assert(plain[1].includes('class="plain-notes"'), fail("no notes"));
   assert(
     !/mockup|lorem ipsum|\bTODO\b|\{\{|href="COFFEE"/i.test(html),
     fail("unfinished text"),
@@ -166,7 +171,7 @@ for (const text of [
   "It finishes 14 instruction sequences so far",
   "NVIDIA’s R470",
   "Our driver",
-  "lease refused",
+  "lease refused. Our native driver can’t enforce a power cap or read all memory-health checks yet, so it only runs offline.",
   "Our own driver has only run offline",
   "written in Rust, around Blood",
   "Scalpel",
@@ -174,7 +179,15 @@ for (const text of [
 ])
   assert(blood.includes(text), "Blood page: " + text);
 for (const p of inWing("blood"))
-  assert(blood.includes(`<section id="${p.slug}">`), "fallback " + p.name);
+  assert(
+    fallback(blood)[1].includes(`<section id="${p.slug}">`),
+    "fallback " + p.name,
+  );
+for (const p of [...inWing("lab"), ...inWing("games")])
+  assert(
+    fallback(home)[1].includes(`<section id="${p.slug}">`),
+    "fallback " + p.name,
+  );
 // Other people's work never appears as ours.
 for (const name of ["bjq", "bawk", "bfd", "blood-browser"])
   assert(!new RegExp("\\b" + name + "\\b").test(home), name);

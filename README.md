@@ -15,17 +15,17 @@ To host the site, extract the `night-shift.zip` produced by `./package.sh` into 
 | `3 LAB` | 8 | A card on the bench. |
 | `4 GAMES` | 5 | A card on the bench. |
 
-Every area has its own colors and its own skyline. Click a name to open it, or click its picture to inspect the qat who guards it. ↑ and ↓ move through the list, 1 to 4 change the area, and Enter opens the selected file. Click the large picture in **Qat cam** to send that qat to the tray or bring it back. **PSPSPS** coaxes the next one downstairs. Click the tray to pet everyone in it. All 32 fit.
+Every area has its own colors and its own skyline. Click a name to open it, or click its picture to inspect the qat who guards it. ↑ and ↓ move through the list, 1 to 4 change the area, and Enter opens the selected file. Click the large picture in **Qat cam** to send that qat to the tray or bring it back. **PSPSPS** coaxes the next one downstairs. Click the tray to pet everyone in it, or to vend the selected qat when it’s empty. All 32 fit.
 
-An open view takes the right side and the file list stays on the left. On a narrow screen the list becomes a grid with four qats to a row, below the preview or the open view. Switching keeps your place in every game. Back takes you to the board or the desk.
+An open view takes the right side and the file list stays on the left. **Manager** moves to the top bar and the tray waits until you’re back. Changing the area while something is open selects the first file there, and the open file keeps its mark. On a narrow screen the list becomes a grid with four qats to a row, below the preview or the open view. Switching keeps your place in every game. Back takes you to the board or the desk.
 
 Choose **Get the manager** or press M to open the selected project’s support ticket. You can escalate, reopen, pet the technician or jump to the project. **C0 · Coffee** is a toy. **Buy q a coffee ↗** is the real link.
 
-Press / to focus the Qat shell. Run `help` for commands. Try `cd blood`, `select A6`, `sudo`, then `run qarc`. `reqall remember` and `reqall recall` share their notes with the reqall game. Use ↑ and ↓ inside the prompt for command history and Escape to return to the file list. The shell only operates the page. It keeps the last 32 commands in memory until reload.
+Press / to focus the Qat shell. Run `help` for commands. Try `cd blood`, `select A6`, `sudo`, then `run qarc`. `reqall remember` and `reqall recall` share their notes with the reqall game. Use ↑ and ↓ inside the prompt for command history and Escape to return to the file list. The shell only operates the page. It keeps the last 32 commands in memory until reload. A line that looks like a key or a password is left out of that and shows up as `[redacted]`.
 
 ## Blood
 
-[Blood](https://github.com/anomalyco/blood) is an open-source language by anomalyco. The Blood page is about what I build with it, and `blood-qepler` is by FrankenLABS. **Send a job** drops a question through six projects onto a Tesla K80 from 2014. Switch from **NVIDIA’s R470** to **Our driver** and the supervisor refuses, because our driver has only run offline. ↑ and ↓ walk between the floors. Sanguine has a guillotine to hang windows in.
+[Blood](https://github.com/anomalyco/blood) is an open-source language by anomalyco. The Blood page is about what I build with it, and `blood-qepler` is by FrankenLABS. **Send a job** drops a question through six projects onto a Tesla K80 from 2014. Switch from **NVIDIA’s R470** to **Our driver** and the supervisor refuses, because our driver can’t enforce a power cap or read all of the memory-health checks yet. ↑ and ↓ walk between the floors. Sanguine has a guillotine to hang windows in.
 
 The walk is a toy. Each floor says what has really run on the card.
 
@@ -33,7 +33,7 @@ The walk is a toy. Each floor says what has really run on the card.
 
 | Game | What to try |
 | --- | --- |
-| torquil | Twelve videos, then good night. G opens the Guide. Type `under 30, no trains` into Feed. |
+| torquil | Twelve videos, then good night. G opens the Guide. Type `under 30, no trains` into Feed. `under 24` leaves out a video of 24 minutes and `at most 24` keeps it. |
 | squelch | Send a cat GIF and a tracker down the model railway. |
 | qberrypi | Block ads in the whole house, then make exceptions. |
 | qonifer | Shake the snow globe. |
@@ -82,6 +82,6 @@ Only the twelve public repositories get a GitHub link. The build never writes on
 
 Run `./package.sh` from this folder with Node.js, Bash, zip and unzip installed. It builds, checks the generated files with `node test/package.mjs`, writes the test pages with `node test/render.mjs`, and validates a fresh ZIP. Only the twelve HTML files go into the archive.
 
-Set `CHROMIUM` to a Chromium or headless shell binary and it also runs `node test/browser.mjs`. That needs no packages and takes under a minute. It runs the four test pages at desktop, quarter-tile and phone sizes, once more with reduced motion, and the history tests over HTTP too. It opens all twelve pages as entries from 320 to 1920 pixels, from disk and over HTTP. It also checks them without JavaScript, and that a reload followed by Back ends on the board. Add words to pick runs, for example `node test/browser.mjs games 390x844`.
+Set `CHROMIUM` to a Chromium or headless shell binary and it also runs `node test/browser.mjs`. That needs no packages and takes under a minute. It runs the four test pages at desktop, quarter-tile and phone sizes, once more with reduced motion, and the history tests over HTTP too. It opens all twelve pages as entries from 320 to 1920 pixels, from disk and over HTTP. It also checks them without JavaScript, that a reload followed by Back ends on the board, and that the main buttons, the shell and the Blood stack fit on the first screen. Add words to pick runs, for example `node test/browser.mjs games 390x844`. Words that match no run are an error.
 
 You can also open `test/output/machine.html`, `games.html`, `desk.html` and `history.html` yourself. Each prints PASS or the reasons it failed. The `-no-script.html` files next to them show the fallbacks with scripts removed.

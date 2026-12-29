@@ -16,6 +16,7 @@
   </div>
   <form class="wr">
     <div class="as" role="group" aria-label="Who is writing">
+      <span aria-hidden="true">As:</span>
       <button type="button" data-as="owner" aria-pressed="true">you</button>
       <button type="button" data-as="agent" aria-pressed="false">agent</button>
       <button type="button" data-as="web" aria-pressed="false">web</button>
@@ -26,7 +27,7 @@
       maxlength="200"
       autocomplete="off"
     />
-    <button class="do">remember</button>
+    <button class="add" disabled>Add note</button>
   </form>
   <footer>
     reqall is one file on your own machine, and your agents all read and write

@@ -61,7 +61,6 @@ function restore() {
   current = view;
   currentSlug = slug;
   slot.hidden = !view;
-  hotline.hidden = !view;
   machine.querySelector("#qat-cam").hidden = !!view;
   switcher.textContent = view === desk ? "← Q-MAT" : "Original desk →";
   switcher.href = view === desk ? "#machine" : "#desk";
@@ -175,6 +174,8 @@ document.addEventListener("click", (e) => {
   }
   if (manager.open) manager.close();
   if (current === page && currentSlug === slug) {
+    // The Blood page may have wandered off to another floor since.
+    page.dispatchEvent(new CustomEvent("show", { detail: slug }));
     page.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   } else restore();

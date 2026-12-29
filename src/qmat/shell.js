@@ -12,8 +12,7 @@ function setupShell(root, board) {
   const history = [];
   let cursor = 0,
     draft = "";
-  const SECRET =
-    "refused: that looks like a key or a password. It isn’t saved.";
+  const SECRET = "refused: that looks like a key. It isn’t saved.";
   const LOST = "No such file. Try run A6, vend qarc or ls.";
 
   dial.onclick = () => {
@@ -62,7 +61,8 @@ function setupShell(root, board) {
     board.run();
   }
   function remember(rest) {
-    const [verb, ...words] = rest.split(/\s+/);
+    const [first, ...words] = rest.split(/\s+/);
+    const verb = first.toLowerCase();
     const text = words.join(" ");
     if (verb === "remember" && text) {
       if (looksSecret(text)) return say(SECRET, "REQALL");
@@ -160,12 +160,19 @@ function setupShell(root, board) {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const command = input.value.trim() || "help";
-    if (command !== history.at(-1)) history.push(command);
+    // Anything that looks like a key stays out of the history and the log.
+    const secret = looksSecret(command);
+    const shown = !secret
+      ? command
+      : /^reqall\s+remember\s/i.test(command)
+        ? "reqall remember [redacted]"
+        : "[redacted]";
+    if (!secret && command !== history.at(-1)) history.push(command);
     if (history.length > 32) history.shift();
     cursor = history.length;
     draft = input.value = "";
     input.focus({ preventScroll: true });
-    const echo = say("$ " + command);
+    const echo = say("$ " + shown);
     echo.className = "echo";
     interpret(command);
     // A long answer starts at its question.

@@ -62,7 +62,7 @@
   flex-wrap: wrap;
   gap: 6px;
 }
-.ga :is(.ch button, .do) {
+.ga .ch button {
   background: #f0b34c;
   color: #17100a;
   font-weight: 700;
@@ -74,10 +74,10 @@
   color: #f4ebd9;
   border-color: #120d08;
 }
-.ga :is(.ch button, .do):hover {
+.ga .ch button:hover {
   filter: brightness(1.15);
 }
-.ga :is(.ch button, .do):active {
+.ga .ch button:active {
   transform: translateY(2px);
   border-bottom-width: 2px;
   margin-bottom: 2px;
@@ -148,8 +148,17 @@
   padding: 12px 16px;
   border-top: 1px solid #2a2118;
 }
-.ga .do {
-  padding: 8px 12px 6px;
+.ga .add {
+  padding: 9px 12px 7px;
+  background: #2a2118;
+}
+.ga .add:hover {
+  background: #3f2f1b;
+}
+.ga .add:disabled {
+  background: #1c150e;
+  color: #8a745a;
+  cursor: default;
 }
 .ga .wr input {
   background: #1c150e;
@@ -162,6 +171,11 @@
 }
 .ga .as {
   display: flex;
+  align-items: center;
+}
+.ga .as span {
+  padding-right: 8px;
+  color: #b59f7a;
 }
 .ga .as button {
   padding: 9px 10px 7px;

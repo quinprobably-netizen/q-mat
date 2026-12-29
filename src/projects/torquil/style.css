@@ -231,12 +231,16 @@
 .tq .tr button {
   min-width: 0;
   overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
   background: #232738;
-  padding: 3px 7px;
+  padding: 3px 6px;
   font-size: 12.5px;
   line-height: 1.25;
+}
+.tq .tr span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 .tq .tr button:hover {
   background: #363c56;

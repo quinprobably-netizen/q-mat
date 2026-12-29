@@ -16,6 +16,6 @@ for (const name of ["machine", "games", "desk", "history"]) {
 for (const name of ["index", "blood", "qarc", "reqall"]) {
   const html = read("dist/" + name + ".html")
     .replace(/<script>[\s\S]*?<\/script>/g, "")
-    .replaceAll(/<\/?noscript>/g, "");
+    .replaceAll(/<\/?noscript\s*>/g, "");
   writeFileSync("test/output/" + name + "-no-script.html", html);
 }

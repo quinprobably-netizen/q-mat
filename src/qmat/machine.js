@@ -17,6 +17,8 @@
   const manager = get(".manager-call");
   const log = get(".log");
   const code = get(".qmatq-led-code");
+  const vended = get(".vended");
+  const restockBtn = get("[data-restock]");
   const PILE_LINES = [
     "mrrp! All 32 are downstairs. They slid out a hot coffee for q.",
     "32/32 purr chorus! Every case fan spun down to 0 RPM out of respect.",
@@ -26,6 +28,8 @@
 
   let wing;
   let selected = 0;
+  // Nothing on the list is picked when you walk up to the desk.
+  let atDesk = false;
   let camAge = 0;
   // Everyone in the tray, in the order they came down.
   const pile = [];
@@ -71,6 +75,11 @@
     root.dataset.hasCoffee = cup ? "1" : "0";
     root.dataset.full = count === PROJECTS.length ? "1" : "0";
     get(".qmatq-led-count").textContent = count + "/" + PROJECTS.length;
+    restockBtn.disabled = !count && !cup;
+    // The tray is a long way down on a phone, so the camera says it too.
+    vended.hidden = !count;
+    if (count)
+      vended.textContent = `↓ ${who(pile.at(-1).index)} · ${count}/${PROJECTS.length} in the tray`;
     get(".description").textContent = p.description;
     pointLink(runLink, p);
     runLink.textContent = {
@@ -85,9 +94,7 @@
       (out ? "Return " : "Vend ") + who(selected),
     );
     keys.forEach((key, i) => {
-      const active = slot.hidden
-        ? selected === i
-        : links[i].hasAttribute("aria-current");
+      const active = selected === i && !atDesk;
       key.setAttribute("aria-pressed", String(active));
       key.setAttribute(
         "aria-controls",
@@ -114,12 +121,14 @@
   function selectSlot(index) {
     if (index !== selected) camAge = 0;
     selected = index;
+    atDesk = false;
     if (project(index).wing !== wing) showWing(project(index).wing);
     code.textContent = "BAY · " + project(index).code;
     syncChrome();
   }
 
-  /// Show another file area. An open view keeps its own colors and stays open.
+  /// Show another file area and pick its first file. An open view keeps its
+  /// own colors and stays open, and its file stays marked as the current one.
   function showWing(name) {
     if (name === wing) return;
     const first = wing === undefined;
@@ -138,8 +147,7 @@
       drawSkyline(sky, name);
       sky.dataset.wing = name;
     } else dissolveSkyline(sky, name);
-    if (slot.hidden && project(selected).wing !== name)
-      selectSlot(inWing(name)[0]);
+    if (project(selected).wing !== name) selectSlot(inWing(name)[0]);
   }
 
   function vendSlot(index) {
@@ -209,6 +217,9 @@
     pile.length = 0;
     cup = null;
     purring = pets = 0;
+    // The button is about to switch itself off.
+    if (document.activeElement === restockBtn)
+      chute.focus({ preventScroll: true });
     say("All 32 qats are back on duty. Pick a file or type help.", "RESTOCKED");
     selectSlot(inWing(wing)[0]);
     code.textContent = "RESTOCKED";
@@ -243,7 +254,7 @@
   camera.onclick = vendBtn.onclick = () => vendSlot(selected);
   get(".qmatq-btn-psps").onclick = pspsps;
   get("[data-coffee-vend]").onclick = coffee;
-  get("[data-restock]").onclick = restock;
+  restockBtn.onclick = restock;
   chute.onclick = pet;
   get(".hotline").onclick = () => manager.click();
 
@@ -272,8 +283,7 @@
       if (page === "blood") showWing("blood");
       if (page === "desk") code.textContent = "DESK";
       else if (code.textContent === "DESK") code.textContent = "READY";
-      if (page === "home" && project(selected).wing !== wing)
-        selected = inWing(wing)[0];
+      atDesk = page === "desk";
       syncChrome();
     }
   });
@@ -282,10 +292,6 @@
     skies: SKIES,
     vend: (slug) => vendSlot(PROJECTS.findIndex((p) => p.slug === slug)),
     isOut: (slug) => pile.some((qat) => project(qat.index).slug === slug),
-    manager: (slug) => {
-      selectSlot(PROJECTS.findIndex((p) => p.slug === slug));
-      manager.click();
-    },
   });
 
   // The camera. A tube, the project on the left and whoever guards it.
@@ -342,6 +348,8 @@
       for (; scale > 0; scale--) {
         perRow = Math.max(1, Math.floor((boxW / scale - 40) / 23));
         const rows = Math.ceil(pile.length / perRow);
+        // The words on an empty tray need some room around them.
+        if (scale === 3 && !pile.length && (boxW < 372 || boxH < 84)) continue;
         if (rows * 8 + 18 <= boxH / scale || scale === 1) break;
       }
       const w = Math.max(1, Math.round(boxW / scale)),
@@ -367,8 +375,12 @@
           body.speed = body.speed > 60 && !calm.matches ? -body.speed * 0.3 : 0;
         if (calm.matches) body.y = rest;
       };
-      if (!pile.length)
-        pixelText(g, "PUSH", w / 2 - 24, h / 2 - 10, paint.sky[5], 2);
+      if (!pile.length) {
+        const x = w / 2 - 58,
+          y = (h - 7) / 2 - 7;
+        pixelText(g, "PUSH", x, y, paint.lit[0], 2);
+        pixelText(g, "vend a qat", x + 56, y + 6, paint.star[0]);
+      }
       purring = Math.max(0, purring - dt);
       if (cup) {
         fall(cup, floor);
