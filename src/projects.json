@@ -1,52 +1,406 @@
 [
   {
     "name": "torquil",
+    "wing": "public",
+    "status": "GITHUB",
     "object": "screen",
-    "description": "Watch YouTube and follow channels without a Google account on Linux and Android."
+    "coat": "tux",
+    "description": "YouTube without an account, on Linux and Android. Home flips through twelve videos a night, and the Guide turns subscriptions into TV channels.",
+    "issue": "I clicked one bird video. It’s been eleven days. Everything is birds.",
+    "answer": "The manager would like the link.",
+    "vend": "Tuxedo Qat slid down with the mini CRT. Still refuses to log in.",
+    "visit": "Tuxedo Qat subscribed you to zero cat algorithms."
   },
   {
     "name": "squelch",
+    "wing": "public",
+    "status": "GITHUB",
     "object": "router",
-    "description": "Trace a connection from Wi-Fi through Pi-hole in the Omarchy bar."
+    "coat": "ginger",
+    "description": "Follow your connection from Wi-Fi through Pi-hole to the internet, from the Omarchy bar.",
+    "issue": "My Wi-Fi says connected. The technician is chewing the cable.",
+    "answer": "Management confirms the cable is delicious.",
+    "vend": "Ginger Tabby derailed into the chute with the red packet locomotive.",
+    "visit": "Conductor Tabby reports all hops green."
   },
   {
     "name": "qberrypi",
+    "wing": "public",
+    "status": "GITHUB",
     "object": "router",
-    "description": "Turn a Raspberry Pi 3 B+ into a network monitor and ad blocker for the whole house."
-  },
-  {
-    "name": "omarchy-fans",
-    "object": "fans",
-    "description": "Draw fan curves for motherboard fans and Intel Arc graphics cards."
-  },
-  {
-    "name": "qarc",
-    "object": "fans",
-    "description": "Control fan speed and power limits on Intel Arc A-series cards under Linux."
-  },
-  {
-    "name": "omarchy-oc",
-    "object": "fans",
-    "description": "Tune Ryzen and Intel Arc hardware from the Omarchy bar."
+    "coat": "calico",
+    "description": "A tiny Rust OS that has a Raspberry Pi 3 B+ block ads for the whole house, 2.7 times as fast as Pi-hole.",
+    "issue": "Every screen in my house is advertising the same local sardine.",
+    "answer": "The manager has a financial interest in the sardine.",
+    "vend": "Calico Qat dropped in and pinned a stray AD box to the tray.",
+    "visit": "Calico Qat blocked 412 ads while you played."
   },
   {
     "name": "qonifer",
+    "wing": "public",
+    "status": "GITHUB",
     "object": "plant",
-    "description": "Shake the snow off a Christmas tree in a live Android wallpaper."
+    "coat": "snow",
+    "description": "A Christmas tree in a snow globe, and you can shake it. Live Android wallpaper in Rust.",
+    "issue": "The kitten in my snow globe won’t come down from the tree.",
+    "answer": "We sent a second kitten. We now need a ladder.",
+    "vend": "Snow-White Qat tumbled into the chute holding its lit snow globe.",
+    "visit": "Snow-White Qat still has snowflakes on its ears."
+  },
+  {
+    "name": "omarchy-fans",
+    "wing": "public",
+    "status": "GITHUB",
+    "object": "fans",
+    "coat": "smoke",
+    "description": "Draw fan curves for your motherboard and your Intel Arc card.",
+    "issue": "The fan curve works. My qat is over international waters.",
+    "answer": "We’ve notified air traffic control.",
+    "vend": "Smoke Qat escaped the wind tunnel and claimed the upper ledge.",
+    "visit": "Smoke Qat appreciates the quieter curve."
+  },
+  {
+    "name": "qarc",
+    "wing": "public",
+    "status": "GITHUB",
+    "object": "fans",
+    "coat": "void",
+    "description": "Fan and power control for Intel Arc on Linux. Ask for 190 W and the firmware stops at 149.9.",
+    "issue": "My GPU keeps hitting a 150 W wall. Is this a political issue?",
+    "answer": "Management has opened negotiations with the firmware.",
+    "vend": "Void Qat hauled the warm 149.9 W GPU into the center of the chute.",
+    "visit": "Void Qat confirms PL2 is still 149.9 W forever."
+  },
+  {
+    "name": "omarchy-oc",
+    "wing": "public",
+    "status": "GITHUB",
+    "object": "fans",
+    "coat": "siam",
+    "description": "Tune a Ryzen and an Arc from the Omarchy bar, with a safety net under both.",
+    "issue": "I asked my CPU for two plus two and it sent back five.",
+    "answer": "Our accounting department wants to hire it.",
+    "vend": "Siamese Qat hopped onto the chute shelf to audit the voltage.",
+    "visit": "Siamese Qat kept the safety net intact."
   },
   {
     "name": "omarchy-power-plugin",
+    "wing": "public",
+    "status": "GITHUB",
     "object": "lights",
-    "description": "Adjust the keyboard backlight, lid behavior and sleep settings on an Omarchy laptop."
+    "coat": "tortie",
+    "description": "Lid, sleep, keyboard light and battery for an Omarchy laptop.",
+    "issue": "I close the laptop to play music. Now the lid is purring.",
+    "answer": "Your laptop is in a committed relationship. Please give it space.",
+    "vend": "Tortie Qat brought the glowing keyboard downstairs for a warm nap.",
+    "visit": "Tortie Qat typed jjjjjjjj while you were away."
+  },
+  {
+    "name": "reqall",
+    "wing": "public",
+    "status": "GITHUB",
+    "object": "notes",
+    "coat": "ginger",
+    "description": "One memory for all your coding agents. What Claude learns today, Codex knows tomorrow.",
+    "issue": "My agent met me again this morning. Third time this week.",
+    "answer": "We wrote your name down. It’s in the hive.",
+    "vend": "Hive Qat came down with a pocket full of notes. They’re sticky.",
+    "visit": "Hive Qat remembers you. It has your name in a cell."
+  },
+  {
+    "name": "i3322",
+    "wing": "public",
+    "status": "GITHUB",
+    "object": "boxes",
+    "coat": "smoke",
+    "description": "How close can a finite quantum system get? With 256 dimensions a side, within 0.0000000002.",
+    "issue": "Alice and Bob won’t say how they do it.",
+    "answer": "They don’t know either.",
+    "vend": "One qat got out of two boxes. Don’t ask which.",
+    "visit": "Both boxes are closed again. The score hasn’t moved."
   },
   {
     "name": "arc-fan",
-    "status": "Archived",
-    "description": "My earlier Intel Arc fan controller. Its features now live in qarc."
+    "wing": "public",
+    "status": "ARCHIVED",
+    "coat": "calico",
+    "description": "The first Arc fan controller. It lives in qarc now.",
+    "issue": "Is anyone still working on this?",
+    "answer": "A spider. Nights only."
   },
   {
     "name": "blitz",
-    "status": "Fork",
-    "description": "A modular HTML and CSS rendering engine."
+    "wing": "public",
+    "status": "FORK",
+    "coat": "snow",
+    "description": "An HTML and CSS rendering engine. Somebody else’s, with a fork in it.",
+    "issue": "There’s a fork in my engine.",
+    "answer": "That’s where we keep it."
+  },
+  {
+    "name": "blood-qepler",
+    "wing": "blood",
+    "status": "LAB",
+    "coat": "hood",
+    "description": "Kepler machine code straight from Blood. No nvcc, no ptxas.",
+    "issue": "NVIDIA says my card is retired.",
+    "answer": "Nobody told the card."
+  },
+  {
+    "name": "blood-k80",
+    "wing": "blood",
+    "status": "LAB",
+    "coat": "hood",
+    "description": "A driver and model worker for both dies of a Tesla K80. The native half has only run offline so far.",
+    "issue": "One of my dies does all the work.",
+    "answer": "They’re in couples therapy. 192 sessions, down from 282."
+  },
+  {
+    "name": "qlinic",
+    "wing": "blood",
+    "status": "LAB",
+    "coat": "hood",
+    "description": "X-rays for K80 kernels. Finds clashing registers and bad timings without touching a card.",
+    "issue": "R8 and R16 keep fighting.",
+    "answer": "Same bank. We see it a lot."
+  },
+  {
+    "name": "bloodyecon",
+    "wing": "blood",
+    "status": "LAB",
+    "coat": "hood",
+    "description": "The desktop’s build queue. Shortest job first, and nothing starves.",
+    "issue": "My five-second job is behind a two-hour one.",
+    "answer": "Not anymore."
+  },
+  {
+    "name": "quire",
+    "wing": "blood",
+    "status": "LAB",
+    "coat": "hood",
+    "description": "Finds the passage that answers a question and returns it word for word. No language model.",
+    "issue": "The page told your robot to ignore its instructions.",
+    "answer": "Our robot can’t read. That’s the feature."
+  },
+  {
+    "name": "quarry",
+    "wing": "blood",
+    "status": "LAB",
+    "coat": "hood",
+    "description": "A server OS with no distro in it. One kernel, one PID 1, two boot slots.",
+    "issue": "I can’t find the package manager.",
+    "answer": "Neither can the malware."
+  },
+  {
+    "name": "Sanguine",
+    "wing": "blood",
+    "status": "LAB",
+    "coat": "hood",
+    "description": "The desktop theme for Blood. Windows hang where the blade hangs.",
+    "issue": "My windows are hanging.",
+    "answer": "By design."
+  },
+  {
+    "name": "Digital Evolution",
+    "slug": "evolution",
+    "wing": "lab",
+    "status": "RESEARCH",
+    "coat": "snow",
+    "description": "Four worlds of tiny programs fight over memory and time. In trial 1 the winners shrank to four instructions.",
+    "issue": "I lost to a program with four instructions.",
+    "answer": "So did everyone it met.",
+    "facts": [
+      "Every world starts with 256 copies of the same program. Nobody keeps score. A program lasts by copying itself before something else lands on it.",
+      "One world gets less compute, one gets less memory, one gets less of both and one is left alone.",
+      "In trial 1 the world left alone went from 60 variants to seven in 20,000 ticks. By then every program in it was down to the four-instruction minimum.",
+      "That’s one seed out of a planned 256. It’s a great clip and not a result yet."
+    ]
+  },
+  {
+    "name": "Frank",
+    "slug": "frank",
+    "wing": "lab",
+    "status": "HARDWARE",
+    "coat": "tux",
+    "description": "The lab’s K80 rig. What the Blood wing compiles ends up here.",
+    "issue": "Frank is warm and won’t get up.",
+    "answer": "That’s 24 GB of qat bed.",
+    "facts": [
+      "A salvaged Ryzen machine with a Tesla K80 in it. That’s two GK210 chips and 24 GB on one card.",
+      "It runs quarry, so there’s no distro to look after.",
+      "At 87 °C quarry stops everything that’s using the card.",
+      "The card’s fan is a replacement, and it never turns off."
+    ]
+  },
+  {
+    "name": "Blackout",
+    "slug": "blackout",
+    "wing": "lab",
+    "status": "IN PROGRESS",
+    "coat": "void",
+    "description": "A whole desktop shell for Omarchy, drawn with a shared kit called qathode.",
+    "issue": "My screen went black.",
+    "answer": "Congratulations, it’s installed.",
+    "facts": [
+      "qathode has the block lettering, the panel frames, the key hints and a tube that powers on like a tube.",
+      "Each of my Omarchy plugins carries its own copy of the kit, so changing one can’t break the others.",
+      "Its launcher finds things with the same Rust code as the one on my phone."
+    ]
+  },
+  {
+    "name": "Watch OS",
+    "slug": "watch",
+    "wing": "lab",
+    "status": "IN PROGRESS",
+    "coat": "calico",
+    "description": "An OS for the CMF Watch Pro 2 that works with gloves on. Your last twelve hours are the ground, the next twelve are the sky.",
+    "issue": "My watch has weather and a cow on it.",
+    "answer": "The cow is load-bearing.",
+    "facts": [
+      "The crown can drive all of it, so the gloves stay on.",
+      "Crash it six times and it hands the watch back to the stock clock. That works in the emulator so far."
+    ],
+    "credit": {
+      "text": "Built on figOS, an open-source OS for round touchscreens by fmctools.",
+      "href": "https://github.com/fmctools/figOS",
+      "label": "figOS on GitHub ↗"
+    }
+  },
+  {
+    "name": "viz",
+    "slug": "viz",
+    "wing": "lab",
+    "status": "PRIVATE",
+    "coat": "tortie",
+    "description": "The song title in wood type, cut into 64 strips, one for each band. It also plays Spotify.",
+    "issue": "I can read the bass.",
+    "answer": "It says hello.",
+    "facts": [
+      "Each strip follows one frequency band and nothing else.",
+      "Open the crate and the 64 strips turn into 64 records to flip through.",
+      "The other scene is a choir of 64 cats. One band each.",
+      "It makes no sound of its own. Spotify’s app does the playing, without a window."
+    ]
+  },
+  {
+    "name": "squeeze + Quipu",
+    "slug": "squeeze",
+    "wing": "lab",
+    "status": "IN PROGRESS",
+    "coat": "smoke",
+    "description": "Tools and a text-first home screen for a Nokia C100.",
+    "issue": "My phone has no apps on it.",
+    "answer": "You’re welcome.",
+    "facts": [
+      "squeeze measures the phone the same way every time, changes only what it’s told to and can put everything back.",
+      "Quipu is the home screen. It opens on whichever agent needs an answer first.",
+      "What’s on the prompt line is exactly what gets sent. The arrow sends it and nothing else does."
+    ]
+  },
+  {
+    "name": "requiem + llmbench",
+    "slug": "requiem",
+    "wing": "lab",
+    "status": "PRIVATE",
+    "coat": "siam",
+    "description": "Runs local models on an Intel Arc A580. llmbench gives them hidden tests before anyone trusts them.",
+    "issue": "The model said it passed.",
+    "answer": "The model doesn’t grade the model.",
+    "facts": [
+      "Says how a model will fit on an 8 GB card before you download it.",
+      "The code a model writes gets tested in a microVM with no network.",
+      "A model has to pass a tool-call test before it’s allowed to be a coding agent.",
+      "There’s no chat window."
+    ]
+  },
+  {
+    "name": "torque",
+    "slug": "torque",
+    "wing": "lab",
+    "status": "PRIVATE",
+    "coat": "ginger",
+    "description": "Picks which model an agent runs on and what it’s allowed to call.",
+    "issue": "My agent asked for root.",
+    "answer": "We gave it a different agent.",
+    "facts": [
+      "The default route is a small local model on the CPU.",
+      "Reviewers and planners get read, grep, find and ls. They can look at everything and change nothing.",
+      "A private workspace has its own network, and only the web port gets out."
+    ]
+  },
+  {
+    "name": "Cat Run",
+    "slug": "cat-run",
+    "wing": "games",
+    "status": "PLAYABLE",
+    "coat": "ginger",
+    "description": "An endless runner through a drawn city at night. Twelve qats to unlock.",
+    "issue": "I’ve been running for eleven minutes.",
+    "answer": "From what?",
+    "facts": [
+      "Six zones, from Neon Alley to the Docks.",
+      "Every zone after the first has a rule of its own, like awnings you can bounce off or a slow water lane.",
+      "It’s Rust in the browser, and the whole game is one HTML file."
+    ]
+  },
+  {
+    "name": "Running Stitch",
+    "slug": "running-stitch",
+    "wing": "games",
+    "status": "PLAYABLE",
+    "coat": "calico",
+    "description": "Noodle flies over a quilt and sews the far side closer with the yarn of their own sweater.",
+    "issue": "My sweater is getting shorter.",
+    "answer": "And the world is getting smaller. It evens out.",
+    "facts": [
+      "Whatever’s inside a stitch folds away, and the pull throws you forward.",
+      "Let go right on a button and you get half the yarn back.",
+      "Moths follow you. They eat wool.",
+      "With no sweater left, the next hit ends the run."
+    ]
+  },
+  {
+    "name": "Burrowbell 2",
+    "slug": "burrowbell-2",
+    "wing": "games",
+    "status": "IN PROGRESS",
+    "coat": "tortie",
+    "description": "The tunnels you dig are the ones you’ll have to defend.",
+    "issue": "Something came in through the pantry.",
+    "answer": "You dug the pantry.",
+    "facts": [
+      "One to four players share the bell, the map and the pollen.",
+      "Every wave starts with a planning phase, and it waits for you.",
+      "You can keep digging during an attack. You might be digging them a shortcut."
+    ]
+  },
+  {
+    "name": "Spent Words",
+    "slug": "spent-words",
+    "wing": "games",
+    "status": "IN PROGRESS",
+    "coat": "snow",
+    "description": "An ivory mask, a scarlet scarf and a drowned abbey.",
+    "issue": "The abbey is wet.",
+    "answer": "The abbey is under a lake.",
+    "facts": [
+      "Nine chambers. You carry three words, and you can spend one to change a fight.",
+      "You start as the Lector, with the ivory mask. There are two other looks on the title screen."
+    ]
+  },
+  {
+    "name": "Climb the Board",
+    "slug": "climb-the-board",
+    "wing": "games",
+    "status": "IN PROGRESS",
+    "coat": "smoke",
+    "description": "Up a steel shaft, one thumb at a time.",
+    "issue": "My thumb hurts.",
+    "answer": "You’re at the bottom.",
+    "facts": [
+      "The level is a leaderboard. You swing around ten names with a climbing hammer.",
+      "Yellow stripes mark the ends you can grip.",
+      "Get to the top and you sign the board."
+    ]
   }
 ]

@@ -1,143 +1,88 @@
 (() => {
   const root = document.querySelector(".qmatq");
-  const QATS = [
-    {
-      code: "A1",
-      name: "torquil",
-      issue:
-        "I clicked one bird video. It’s been eleven days. Everything is birds.",
-      answer: "The manager would like the link.",
-      cat: "Tuxedo Qat",
-      vend: "Tuxedo Qat slid down with the mini CRT. Still refuses to log in.",
-      visit:
-        "Back from torquil. Tuxedo Qat subscribed you to zero cat algorithms.",
-    },
-    {
-      code: "A2",
-      name: "squelch",
-      issue: "My Wi-Fi says connected. The technician is chewing the cable.",
-      answer: "Management confirms the cable is delicious.",
-      cat: "Ginger Tabby",
-      vend: "Ginger Tabby derailed into the chute with the red packet locomotive.",
-      visit: "Back from squelch. Conductor Tabby reports all hops green.",
-    },
-    {
-      code: "A3",
-      name: "qberrypi",
-      issue: "Every screen in my house is advertising the same local sardine.",
-      answer: "The manager has a financial interest in the sardine.",
-      cat: "Calico Bouncer",
-      vend: "Calico Qat dropped in and pinned a stray AD box to the tray.",
-      visit: "Back from qberrypi. Calico Qat blocked 412 ads while you played.",
-    },
-    {
-      code: "A4",
-      name: "qonifer",
-      issue: "The kitten in my snow globe won’t come down from the tree.",
-      answer: "We sent a second kitten. We now need a ladder.",
-      cat: "Snow-White Qat",
-      vend: "Snow-White Qat tumbled into the chute holding its lit snow globe.",
-      visit:
-        "Back from qonifer. Snow-White Qat still has snowflakes on its ears.",
-    },
-    {
-      code: "B1",
-      name: "omarchy-fans",
-      issue: "The fan curve works. My orange qat is over international waters.",
-      answer: "We’ve notified air traffic control.",
-      cat: "Fluffy Persian",
-      vend: "Fluffy Persian escaped the wind tunnel and claimed the upper ledge.",
-      visit:
-        "Back from omarchy-fans. Fluffy Persian appreciates the quieter curve.",
-    },
-    {
-      code: "B2",
-      name: "qarc",
-      issue: "My GPU keeps hitting a 150 W wall. Is this a political issue?",
-      answer: "Management has opened negotiations with the firmware.",
-      cat: "Void Qat",
-      vend: "Void Qat hauled the warm 149.9 W GPU into the center of the chute.",
-      visit: "Back from qarc. Void Qat confirms PL2 is still 149.9 W forever.",
-    },
-    {
-      code: "B3",
-      name: "omarchy-oc",
-      issue: "I asked my CPU for two plus two and it sent back five.",
-      answer: "Our accounting department wants to hire it.",
-      cat: "Goggled Siamese",
-      vend: "Goggled Siamese hopped onto the chute shelf to audit the voltage.",
-      visit: "Back from omarchy-oc. Siamese Qat kept the safety net intact.",
-    },
-    {
-      code: "B4",
-      name: "omarchy-power-plugin",
-      issue: "I close the laptop to play music. Now the lid is purring.",
-      answer:
-        "Your laptop is in a committed relationship. Please give it space.",
-      cat: "Tortie Qat",
-      vend: "Tortie Qat brought the glowing keyboard downstairs for a warm nap.",
-      visit:
-        "Back from omarchy-power-plugin. Tortie Qat typed jjjjjjjj while you left.",
-    },
-  ];
-
-  const PILE_LINES = [
-    "mrrp! All 8 qats share the 53 °C backplate. They slid out a hot coffee for q.",
-    "8/8 purr chorus! Every case fan spun down to 0 RPM out of respect.",
-    "Void Qat and Tortie Qat audited the tray: 149.9 W warm, 0 ads, 1 coffee.",
-    "The whole pileup blinked slowly in unison. Real mug lives at Buy q a coffee ↗.",
-  ];
-
-  drawSkyline(root.querySelector(".skyline"));
-  const manager = root.querySelector(".manager-call");
-  manager.prepend(
-    document.querySelector("#service .counter svg").cloneNode(true),
-  );
-  const camera = root.querySelector(".camera");
-  const description = root.querySelector(".description");
-  const bays = [...root.querySelectorAll(".qmatq-bay")];
-  const keys = [...root.querySelectorAll("[data-select-slot]")];
+  const workbench = document.querySelector("#workbench");
+  const get = (s) => root.querySelector(s);
+  const all = (s) => [...root.querySelectorAll(s)];
+  const sky = get(".skyline");
+  const tabs = all(".areas [role=tab]");
+  const lists = all(".listing");
+  const bays = all(".qmatq-bay");
+  const keys = all("[data-select-slot]");
   const links = bays.map((bay) => bay.querySelector(".qmatq-project-link"));
-  const slot = root.querySelector(".slot");
-  const chuteBtn = root.querySelector(".qmatq-chute-btn");
-  const chuteQats = [...root.querySelectorAll("[data-chute-qat]")];
-  const ledCode = root.querySelector(".qmatq-led-code");
-  const ledCount = root.querySelector(".qmatq-led-count");
-  const ledMsg = root.querySelector(".qmatq-led-msg");
-  const ledOpen = root.querySelector(".qmatq-led-open");
-  const vendBtn = root.querySelector(".qmatq-btn-vend");
-  const pspsBtn = root.querySelector(".qmatq-btn-psps");
-  const coffeeBtn = root.querySelector("[data-coffee-vend]");
-  const restockBtn = root.querySelector("[data-restock]");
+  const slot = get(".slot");
+  const camera = get(".camera");
+  const runLink = get(".qmatq-led-open");
+  const vendBtn = get(".qmatq-btn-vend");
+  const chute = get(".qmatq-chute-btn");
+  const manager = get(".manager-call");
+  const log = get(".log");
+  const code = get(".qmatq-led-code");
+  const PILE_LINES = [
+    "mrrp! All 32 are downstairs. They slid out a hot coffee for q.",
+    "32/32 purr chorus! Every case fan spun down to 0 RPM out of respect.",
+    "The pile took a vote. Nobody is going back upstairs.",
+    "The whole pileup blinked slowly in unison. The real mug lives at Buy q a coffee ↗.",
+  ];
 
-  const vended = new Set();
+  let wing;
   let selected = 0;
-  let hasCoffee = false;
-  let purrCount = 0;
-  let previewIndex = -1;
-  function syncChrome() {
-    const count = vended.size;
-    root.dataset.hasChute = count ? "1" : "0";
-    root.dataset.hasCoffee = hasCoffee ? "1" : "0";
-    root.dataset.full = count === QATS.length ? "1" : "0";
-    ledCount.textContent = count + "/8";
-    const qat = QATS[selected];
-    if (previewIndex !== selected) {
-      previewIndex = selected;
-      camera.replaceChildren(
-        keys[selected].querySelector("svg").cloneNode(true),
-      );
-      description.textContent = slot.querySelector(
-        `[data-page="${qat.name}"]`,
-      ).dataset.description;
-      ledOpen.dataset.project = qat.name;
-      ledOpen.href = qat.name + ".html";
-      ledOpen.textContent = "▶ Run " + qat.name;
+  let camAge = 0;
+  // Everyone in the tray, in the order they came down.
+  const pile = [];
+  let cup = null;
+  let purring = 0;
+  let pets = 0;
+
+  const project = (index) => PROJECTS[index];
+  const who = (index) => project(index).name + "’s qat";
+  const isOut = (index) => pile.some((qat) => qat.index === index);
+  const inWing = (name) =>
+    PROJECTS.flatMap((p, i) => (p.wing === name ? [i] : []));
+
+  /// Everything the shell says stays on screen until it scrolls away.
+  function say(text, heading) {
+    const line = document.createElement("div");
+    line.append(text);
+    log.append(line);
+    while (log.children.length > 60) log.firstChild.remove();
+    log.scrollTop = log.scrollHeight;
+    if (heading) code.textContent = heading;
+    return line;
+  }
+
+  /// Point a link at a game, the Blood page, a bench card or a repository.
+  function pointLink(link, p) {
+    link.href = p.href;
+    if (p.kind === "repo") {
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      delete link.dataset.project;
+    } else {
+      link.removeAttribute("target");
+      link.dataset.project = p.slug;
     }
-    vendBtn.textContent = vended.has(selected) ? "Return qat" : "Vend qat";
+  }
+
+  function syncChrome() {
+    const count = pile.length;
+    const p = project(selected);
+    const out = isOut(selected);
+    root.dataset.hasChute = count ? "1" : "0";
+    root.dataset.hasCoffee = cup ? "1" : "0";
+    root.dataset.full = count === PROJECTS.length ? "1" : "0";
+    get(".qmatq-led-count").textContent = count + "/" + PROJECTS.length;
+    get(".description").textContent = p.description;
+    pointLink(runLink, p);
+    runLink.textContent = {
+      play: "▶ Run " + p.name,
+      blood: "Open the Blood page",
+      bench: "Open the bench card",
+      repo: "Open on GitHub ↗",
+    }[p.kind];
+    vendBtn.textContent = out ? "Return qat" : "Vend qat";
     camera.setAttribute(
       "aria-label",
-      (vended.has(selected) ? "Return " : "Vend ") + qat.cat,
+      (out ? "Return " : "Vend ") + who(selected),
     );
     keys.forEach((key, i) => {
       const active = slot.hidden
@@ -150,190 +95,339 @@
       );
       key.setAttribute(
         "aria-label",
-        (slot.hidden ? "Inspect " : "Run ") +
-          QATS[i].code +
+        (slot.hidden ? "Inspect " : "Open ") +
+          project(i).code +
           " · " +
-          QATS[i].name,
+          project(i).name,
       );
       bays[i].dataset.selected = String(active);
-      bays[i].dataset.vended = String(vended.has(i));
+      bays[i].dataset.vended = String(isOut(i));
     });
-    for (const g of chuteQats)
-      g.dataset.here = vended.has(Number(g.dataset.chuteQat)) ? "1" : "0";
-    chuteBtn.setAttribute(
+    chute.setAttribute(
       "aria-label",
       count
         ? "Pet the " + count + (count === 1 ? " qat" : " qats") + " in the tray"
-        : "Push to summon " + qat.cat,
+        : "Push to summon " + who(selected),
     );
   }
 
-  function selectSlot(idx, announce) {
-    selected = idx;
-    const q = QATS[idx];
-    if (announce) {
-      ledCode.textContent = "BAY · " + q.code;
-      ledMsg.textContent = vended.has(idx)
-        ? q.cat +
-          " is downstairs in the chute. Choose Return qat to bring it back."
-        : q.cat + " on duty. Run " + q.name + " or vend the qat.";
-    }
+  function selectSlot(index) {
+    if (index !== selected) camAge = 0;
+    selected = index;
+    if (project(index).wing !== wing) showWing(project(index).wing);
+    code.textContent = "BAY · " + project(index).code;
     syncChrome();
   }
 
-  function vendSlot(idx) {
-    selected = idx;
-    const q = QATS[idx];
-    if (vended.has(idx)) {
-      vended.delete(idx);
-      root.dataset.purr = "0";
-      ledCode.textContent = "BACK · " + q.code;
-      ledMsg.textContent = q.cat + " hopped back up to bay " + q.code + ".";
-      syncChrome();
-      return;
-    }
-
-    vended.add(idx);
-
-    if (vended.size === QATS.length) {
-      hasCoffee = true;
-      root.dataset.purr = "1";
-      ledCode.textContent = "FULL · 8/8";
-      ledMsg.textContent =
-        "Full 8-qat pileup! All shelves emptied onto the warm 53 °C tray and pushed out a coffee.";
-    } else {
-      root.dataset.purr = "0";
-      ledCode.textContent = "VEND · " + q.code;
-      ledMsg.textContent = q.vend;
-    }
-    syncChrome();
-  }
-
-  function nextUpstairs(startIdx) {
-    for (let step = 0; step < QATS.length; step++) {
-      const i = (startIdx + step) % QATS.length;
-      if (!vended.has(i)) return i;
-    }
-    return -1;
-  }
-
-  function petChute() {
-    if (vended.size === 0) {
-      vendSlot(selected);
-      return;
-    }
-    purrCount += 1;
-    root.dataset.purr =
-      root.dataset.purr === "1" && vended.size < QATS.length ? "0" : "1";
-    if (vended.size === QATS.length) {
-      ledCode.textContent = "PURR · 8/8";
-      ledMsg.textContent = PILE_LINES[(purrCount - 1) % PILE_LINES.length];
-    } else {
-      ledCode.textContent = "PURR · " + vended.size + "/8";
-      ledMsg.textContent =
-        vended.size === 1
-          ? "mrrp. One qat purring in the chute — vend more to start a pileup."
-          : "mrrp! " +
-            vended.size +
-            " qats purring in harmony. " +
-            (8 - vended.size) +
-            " still watching from upstairs.";
-    }
-    syncChrome();
-  }
-
-  keys.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const idx = Number(btn.dataset.selectSlot);
-      if (!slot.hidden) links[idx].click();
-      else selectSlot(idx, true);
+  /// Show another file area. An open view keeps its own colors and stays open.
+  function showWing(name) {
+    if (name === wing) return;
+    const first = wing === undefined;
+    wing = name;
+    workbench.dataset.wing = name;
+    tabs.forEach((tab) => {
+      const on = tab.dataset.wing === name;
+      tab.setAttribute("aria-selected", String(on));
+      tab.tabIndex = on ? 0 : -1;
     });
-  });
+    lists.forEach((list) => (list.hidden = list.dataset.wing !== name));
+    const tab = tabs.find((t) => t.dataset.wing === name);
+    get(".files h2").textContent =
+      "0" + (tabs.indexOf(tab) + 1) + " / " + tab.firstChild.data.slice(2);
+    if (first) {
+      drawSkyline(sky, name);
+      sky.dataset.wing = name;
+    } else dissolveSkyline(sky, name);
+    if (slot.hidden && project(selected).wing !== name)
+      selectSlot(inWing(name)[0]);
+  }
 
-  camera.onclick = vendBtn.onclick = () => vendSlot(selected);
-
-  pspsBtn.addEventListener("click", () => {
-    const target = nextUpstairs(selected);
-    if (target !== -1) {
-      vendSlot(target);
-      root.dataset.purr = "1";
-      if (vended.size < QATS.length) {
-        ledCode.textContent = "PSPSPS · " + QATS[target].code;
-        ledMsg.textContent =
-          "pspsps worked! " +
-          QATS[target].cat +
-          " bounded down into the chute, ears perked.";
+  function vendSlot(index) {
+    const p = project(index);
+    selectSlot(index);
+    const seat = pile.findIndex((qat) => qat.index === index);
+    if (seat >= 0) {
+      pile.splice(seat, 1);
+      purring = 0;
+      say(
+        who(index) + " hopped back up to bay " + p.code + ".",
+        "BACK · " + p.code,
+      );
+    } else {
+      pile.push({ index, x: null, y: -8, speed: 0 });
+      say(p.vend ?? who(index) + " slid down.", "VEND · " + p.code);
+      if (pile.length === PROJECTS.length) {
+        serveCoffee();
+        purring = 3;
+        say(PILE_LINES[0], "FULL · 32/32");
       }
-      syncChrome();
-    } else {
-      petChute();
-    }
-  });
-
-  coffeeBtn.addEventListener("click", () => {
-    hasCoffee = true;
-    if (vended.size === 0) {
-      vendSlot(selected);
-      ledCode.textContent = "C0 · COFFEE";
-      ledMsg.textContent =
-        "Steaming cup landed on the tray, luring " +
-        QATS[selected].cat +
-        " down. Real coffee is at Buy q a coffee ↗.";
-    } else {
-      root.dataset.purr = "1";
-      ledCode.textContent = "C0 · SERVED";
-      ledMsg.textContent =
-        "The qats nudged a hot paper cup to the chute rim. Real coffee lives at Buy q a coffee ↗.";
     }
     syncChrome();
-  });
+  }
+  const serveCoffee = () => (cup = { y: -12, speed: 0 });
 
-  chuteBtn.addEventListener("click", petChute);
+  function pet() {
+    if (!pile.length) return vendSlot(selected);
+    purring = 3;
+    const count = pile.length;
+    say(
+      count === PROJECTS.length
+        ? PILE_LINES[++pets % PILE_LINES.length]
+        : count === 1
+          ? "mrrp. One qat purring in the tray. Vend more to start a pileup."
+          : `mrrp! ${count} qats purring. ${PROJECTS.length - count} still watching from upstairs.`,
+      `PURR · ${count}/${PROJECTS.length}`,
+    );
+  }
 
-  restockBtn.addEventListener("click", () => {
-    vended.clear();
-    hasCoffee = false;
-    purrCount = 0;
-    root.dataset.purr = "0";
-    selected = 0;
-    ledCode.textContent = "RESTOCKED";
-    ledMsg.textContent =
-      "All 8 qats are back on duty. Pick a file or type help.";
+  /// The next qat who is still upstairs, from this file area if there is one.
+  function pspsps() {
+    const here = inWing(wing);
+    const from = here.indexOf(selected);
+    const order = [
+      ...here.slice(Math.max(0, from)),
+      ...here,
+      ...PROJECTS.keys(),
+    ];
+    const next = order.find((index) => !isOut(index));
+    if (next === undefined) return pet();
+    vendSlot(next);
+    purring = 3;
+  }
+
+  function coffee() {
+    if (!pile.length) vendSlot(selected);
+    serveCoffee();
+    say(
+      "A hot paper cup landed in the tray. Real coffee lives at Buy q a coffee ↗.",
+      "C0 · SERVED",
+    );
     syncChrome();
+  }
+
+  function restock() {
+    pile.length = 0;
+    cup = null;
+    purring = pets = 0;
+    say("All 32 qats are back on duty. Pick a file or type help.", "RESTOCKED");
+    selectSlot(inWing(wing)[0]);
+    code.textContent = "RESTOCKED";
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.onclick = () => showWing(tab.dataset.wing);
+    tab.onkeydown = (e) => {
+      const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const next = tabs[(i + step + tabs.length) % tabs.length];
+      next.focus();
+      next.click();
+    };
   });
+  bays.forEach((bay, i) => {
+    const art = bay.querySelector(".pic").getContext("2d");
+    art.drawImage(projectArt(project(i).slug), 0, 0);
+    // With a view open, a picture opens its project the way its name does.
+    // A repository leaves the site, so that takes the name itself.
+    keys[i].onclick = () => {
+      if (!slot.hidden && project(i).kind !== "repo") return links[i].click();
+      selectSlot(i);
+      if (!slot.hidden)
+        say(project(i).name + ". " + project(i).description, "BAY");
+    };
+    bay.onclick = (e) => {
+      if (!e.target.closest("a, button")) keys[i].click();
+    };
+  });
+  camera.onclick = vendBtn.onclick = () => vendSlot(selected);
+  get(".qmatq-btn-psps").onclick = pspsps;
+  get("[data-coffee-vend]").onclick = coffee;
+  get("[data-restock]").onclick = restock;
+  chute.onclick = pet;
+  get(".hotline").onclick = () => manager.click();
 
   root.addEventListener("visit", (e) => {
-    const idx = QATS.findIndex((q) => q.name === e.detail);
-    if (idx === -1) return;
-    bays[idx].dataset.visited = "true";
-    selected = idx;
-    ledCode.textContent = "PLAYED · " + QATS[idx].code;
-    ledMsg.textContent = QATS[idx].visit;
-    syncChrome();
+    const index = PROJECTS.findIndex((p) => p.slug === e.detail);
+    if (index < 0) return;
+    const p = project(index);
+    bays[index].dataset.visited = "true";
+    say(
+      "Back from " + p.name + "." + (p.visit ? " " + p.visit : ""),
+      (p.kind === "play" ? "PLAYED · " : "SEEN · ") + p.code,
+    );
   });
-
-  root.addEventListener("view", ({ detail }) => {
-    const idx = QATS.findIndex((q) => q.name === detail);
+  root.addEventListener("view", ({ detail: { page, slug } }) => {
+    const index = PROJECTS.findIndex((p) => p.slug === slug);
     links.forEach((link, i) => {
-      if (idx === i) link.setAttribute("aria-current", "page");
+      if (index === i) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     });
-    if (idx < 0) syncChrome();
-    if (idx >= 0) {
-      selectSlot(idx, false);
-      ledCode.textContent = "RUN · " + QATS[idx].code;
-      ledMsg.textContent = QATS[idx].cat + " on duty. Type help for commands.";
-    } else if (detail === "desk") {
-      ledCode.textContent = "DESK";
-      ledMsg.textContent = "Pick an object on the desk or type a command.";
-    } else if (ledCode.textContent === "DESK") {
-      ledCode.textContent = "READY";
-      ledMsg.textContent = "Pick a file to play. Type help for commands.";
+    if (index >= 0) {
+      slot.dataset.wing = project(index).wing;
+      selectSlot(index);
+      code.textContent = "RUN · " + project(index).code;
+    } else {
+      slot.dataset.wing = page === "blood" ? "blood" : "public";
+      if (page === "blood") showWing("blood");
+      if (page === "desk") code.textContent = "DESK";
+      else if (code.textContent === "DESK") code.textContent = "READY";
+      if (page === "home" && project(selected).wing !== wing)
+        selected = inWing(wing)[0];
+      syncChrome();
     }
   });
-  root.querySelector(".hotline").onclick = () => manager.click();
-  selectSlot(0, false);
-  setupManager(manager, QATS, () => selected);
-  setupShell(root, QATS, () => selected, selectSlot, vendSlot);
+
+  Object.assign(bbs, {
+    skies: SKIES,
+    vend: (slug) => vendSlot(PROJECTS.findIndex((p) => p.slug === slug)),
+    isOut: (slug) => pile.some((qat) => project(qat.index).slug === slug),
+    manager: (slug) => {
+      selectSlot(PROJECTS.findIndex((p) => p.slug === slug));
+      manager.click();
+    },
+  });
+
+  // The camera. A tube, the project on the left and whoever guards it.
+  const cam = camera.firstChild.getContext("2d");
+  animate(
+    camera,
+    (dt, t) => {
+      camAge += dt;
+      const paint = SKIES[wing];
+      const p = project(selected);
+      const rect = (x, y, w, h, color) => {
+        cam.fillStyle = color;
+        cam.fillRect(x, y, w, h);
+      };
+      rect(0, 0, 120, 62, paint.far[2]);
+      rect(4, 4, 112, 46, paint.sky[2]);
+      for (let y = 8; y < 44; y += 7) rect(46, y, 28, 1, paint.sky[3]);
+      rect(4, 50, 112, 8, paint.sky[1]);
+      rect(4, 50, 112, 1, paint.sky[5]);
+      const drop = calm.matches ? 0 : Math.max(0, 3 - camAge * 14);
+      stampSprite(cam, projectArt(p.slug), 12, 26 - drop, 2);
+      if (isOut(selected)) pixelText(cam, "OUT", 80, 36, paint.star[2]);
+      else {
+        const napping = camAge > 9;
+        const pose = napping ? "nap" : t % 4.2 < 0.16 ? "blink" : "sit";
+        drawQat(cam, p.coat, pose, 88, 50, 2);
+        if (napping)
+          pixelText(
+            cam,
+            "z",
+            104 + Math.round(Math.sin(t) * 2),
+            18 - Math.floor((t * 3) % 5),
+            paint.star[0],
+          );
+      }
+      for (let y = 0; y < 62; y += 2) rect(0, y, 120, 1, "#0003");
+    },
+    15,
+  );
+
+  // The tray. Qats fall in, bounce once and stack up in rows.
+  const CUP =
+    ".wwwwwww./wwwwwwwww/.oooooo.w/.oyyyyo.w/.oooooow./.wwwwww../..wwww...";
+  const HEART = ".r.r./rrrrr/rrrrr/.rrr./..r..";
+  const tray = chute.firstChild;
+  animate(
+    chute,
+    (dt, t) => {
+      const paint = SKIES[wing];
+      const boxW = tray.clientWidth,
+        boxH = tray.clientHeight;
+      let scale = 3,
+        perRow = 1;
+      for (; scale > 0; scale--) {
+        perRow = Math.max(1, Math.floor((boxW / scale - 40) / 23));
+        const rows = Math.ceil(pile.length / perRow);
+        if (rows * 8 + 18 <= boxH / scale || scale === 1) break;
+      }
+      const w = Math.max(1, Math.round(boxW / scale)),
+        h = Math.max(1, Math.round(boxH / scale));
+      if (tray.width !== w || tray.height !== h) {
+        tray.width = w;
+        tray.height = h;
+      }
+      const g = tray.getContext("2d");
+      const rect = (x, y, a, b, color) => {
+        g.fillStyle = color;
+        g.fillRect(x, y, a, b);
+      };
+      rect(0, 0, w, h, paint.far[2]);
+      rect(2, 2, w - 4, h - 9, paint.sky[2]);
+      rect(0, h - 7, w, 7, paint.sky[4]);
+      rect(0, h - 7, w, 1, paint.sky[6]);
+      const floor = h - 7;
+      const fall = (body, rest) => {
+        body.speed += dt * 260;
+        body.y = Math.min(rest, body.y + body.speed * dt);
+        if (body.y === rest)
+          body.speed = body.speed > 60 && !calm.matches ? -body.speed * 0.3 : 0;
+        if (calm.matches) body.y = rest;
+      };
+      if (!pile.length)
+        pixelText(g, "PUSH", w / 2 - 24, h / 2 - 10, paint.sky[5], 2);
+      purring = Math.max(0, purring - dt);
+      if (cup) {
+        fall(cup, floor);
+        const image = sprite(CUP, PAL, "cup");
+        stampSprite(g, image, w - 16, cup.y - image.height);
+        if (cup.y === floor)
+          for (const i of [0, 1])
+            rect(
+              w - 14 + i * 3 + Math.round(Math.sin(t * 2 + i)),
+              floor - 12 + (i % 2),
+              1,
+              3,
+              paint.star[1],
+            );
+      }
+      pile.forEach((qat, i) => {
+        const row = Math.floor(i / perRow);
+        const x = 15 + (i % perRow) * 23 + (row % 2) * 8;
+        qat.x = qat.x === null ? x : mix(qat.x, x, Math.min(1, dt * 9));
+        fall(qat, floor - row * 8);
+        const pose = purring ? "nap" : i % 3 === 1 ? "loaf" : "sit";
+        drawQat(g, project(qat.index).coat, pose, qat.x, qat.y, 1, i % 2 === 1);
+        if (purring && i % 2 === 0)
+          stampSprite(
+            g,
+            sprite(HEART, { r: paint.lit[0] }, "heart" + paint.lit[0]),
+            qat.x - 2 + Math.sin(t * 3 + i) * 3,
+            qat.y - 18 - (3 - purring) * 5,
+          );
+      });
+    },
+    15,
+  );
+
+  manager.prepend(
+    document.querySelector("#service .counter svg").cloneNode(true),
+  );
+  const board = {
+    selectSlot,
+    showWing,
+    vendSlot,
+    pointLink,
+    pspsps,
+    pet,
+    coffee,
+    restock,
+    say,
+    selected: () => selected,
+    wing: () => wing,
+    inWing,
+    keys,
+    run: () => runLink.click(),
+    manager: () => manager.click(),
+  };
+  setupManager(manager, board);
+  setupShell(root, board);
+  showWing("public");
+  code.textContent = "READY · A1";
+  say("Pick a file, or type help.");
+  syncChrome();
   root.hidden = false;
 })();

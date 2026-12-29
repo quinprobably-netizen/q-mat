@@ -1,4 +1,4 @@
-// Keep the board, shell and game instances alive between local and hosted routes.
+// Keep the board, shell and views alive between local and hosted routes.
 const machine = document.querySelector(".qmatq");
 const desk = machine.querySelector("#night");
 const slot = machine.querySelector(".slot");
@@ -8,57 +8,78 @@ const switcher = document.querySelector(".change-view");
 const pages = new Map(
   [...slot.querySelectorAll("[data-page]")].map((p) => [p.dataset.page, p]),
 );
+const bySlug = new Map(PROJECTS.map((p) => [p.slug, p]));
 const initialized = new Set();
 const local = location.protocol === "file:";
 let current;
+let currentSlug;
 let origin;
 let scrollPosition = 0;
 switcher.hidden = false;
 
-function restore() {
+// The seven Blood projects share a page and open it on their own floor.
+const pageOf = (slug) =>
+  pages.get(bySlug.get(slug)?.kind === "blood" ? "blood" : slug);
+
+function readRoute() {
   // The site root is the BBS even after a reload inside a game.
   const path =
     location.pathname
       .split("/")
       .pop()
       .replace(/\.html$/, "") || "index";
-  const name =
-    location.hash.slice(1) ||
-    (pages.has(path) || path === "index" ? path : document.body.dataset.entry);
-  const page = pages.get(name);
+  const hash = location.hash.slice(1);
+  if (hash === "machine" || hash === "desk" || pageOf(hash)) return hash;
+  return pages.has(path) || path === "index"
+    ? path
+    : document.body.dataset.entry;
+}
+
+const announce = () =>
+  machine.dispatchEvent(
+    new CustomEvent("view", {
+      detail: {
+        page: current?.dataset.page ?? (current ? "desk" : "home"),
+        slug: currentSlug,
+      },
+    }),
+  );
+
+function restore() {
+  const name = readRoute();
+  const page = pageOf(name);
   const view = page || (name === "desk" ? desk : null);
-  if (view === current) return;
+  const slug = page && (name === "blood" ? "blood-qepler" : name);
+  if (view === current && slug === currentSlug) return;
   if (manager.open) manager.close();
   if (current) {
     current.hidden = true;
-    if (current !== desk)
-      machine.dispatchEvent(
-        new CustomEvent("visit", { detail: current.dataset.page }),
-      );
+    if (currentSlug)
+      machine.dispatchEvent(new CustomEvent("visit", { detail: currentSlug }));
   }
   const firstLoad = current === undefined;
   current = view;
+  currentSlug = slug;
   slot.hidden = !view;
   hotline.hidden = !view;
   machine.querySelector("#qat-cam").hidden = !!view;
-  machine.querySelector(".sysop").hidden = !!view;
   switcher.textContent = view === desk ? "← Q-MAT" : "Original desk →";
   switcher.href = view === desk ? "#machine" : "#desk";
   if (view) view.hidden = false;
-  const slug = page?.dataset.page;
-  machine.dispatchEvent(
-    new CustomEvent("view", { detail: slug || (view ? "desk" : "home") }),
-  );
+  announce();
   if (page) {
+    const key = page.dataset.page;
     const fromDesk = history.state?.fromDesk;
     const back = page.querySelector("[data-desk]");
     back.textContent = fromDesk ? "← Desk" : "← Q-MAT";
     back.href = fromDesk ? "index.html#desk" : "index.html";
     if (!initialized.has(page)) {
-      players[slug](page.querySelector("section"));
+      (players[key] ?? players.bench)(page.querySelector("section"), key);
       initialized.add(page);
     }
-    document.title = slug + " · q’s projects";
+    page.dispatchEvent(new CustomEvent("show", { detail: slug }));
+    document.title =
+      (key === "blood" ? "Blood" : bySlug.get(slug).name) + " · q’s projects";
     if (!firstLoad) page.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   } else {
@@ -92,6 +113,16 @@ function back() {
   if (history.state?.nightShift) history.back();
   else switchView(false);
 }
+const routeTo = (slug) => (local ? "#" + slug : bySlug.get(slug).href);
+
+// Picking a floor on the Blood page keeps the address and the file list in
+// step with it, so a reload comes back to the same project.
+machine.addEventListener("pick", ({ detail }) => {
+  if (current !== pages.get("blood") || detail === currentSlug) return;
+  currentSlug = detail;
+  history.replaceState(history.state, "", routeTo(detail));
+  announce();
+});
 document.addEventListener("click", (e) => {
   if (
     e.defaultPrevented ||
@@ -114,19 +145,19 @@ document.addEventListener("click", (e) => {
     switchView(a === switcher && current !== desk);
     return;
   }
-  const page = pages.get(a.dataset.project);
+  const slug = a.dataset.project;
+  const page = pageOf(slug);
   if (!page) return;
-  const route = local ? "#" + a.dataset.project : a.getAttribute("href");
-  // A change of game stays in the same history entry. Back always restores
+  // A change of view stays in the same history entry. Back always restores
   // the desk or the BBS, including the focus and scroll position we left.
   const switching = current && current !== desk;
   try {
-    if (switching) history.replaceState(history.state, "", route);
+    if (switching) history.replaceState(history.state, "", routeTo(slug));
     else
       history.pushState(
         { nightShift: true, fromDesk: current === desk },
         "",
-        route,
+        routeTo(slug),
       );
   } catch {
     return;
@@ -143,8 +174,10 @@ document.addEventListener("click", (e) => {
     scrollPosition = window.scrollY;
   }
   if (manager.open) manager.close();
-  if (current === page) page.focus();
-  else restore();
+  if (current === page && currentSlug === slug) {
+    page.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  } else restore();
 });
 document.addEventListener("keydown", (e) => {
   if (current && e.key === "Escape" && !manager.open && !e.defaultPrevented) {
