@@ -1,71 +1,99 @@
-// Exercise the browser's history stack, including a second visit via Forward.
-(() => {
-  const one = (selector) => document.querySelector(selector);
+// The browser's own history: Back, Forward, Escape and direct entries.
+suite("Back, Forward, Escape, entries, game state and focus", async () => {
+  const forward = () =>
+    new Promise((done) => {
+      window.addEventListener("popstate", () => setTimeout(done), {
+        once: true,
+      });
+      history.forward();
+    });
+  const hosted = location.protocol !== "file:";
+  const home = location.href;
+  const address = (slug, file = slug) =>
+    hosted ? location.href.endsWith("/" + file) : location.hash === "#" + slug;
+
   // A reload inside a game keeps that game as the entry page, so Back to the
-  // site root must not reopen it. File URLs cannot change path.
-  if (location.protocol !== "file:") {
-    const entry = document.body.dataset.entry;
-    const visit = (route) => {
-      history.replaceState(null, "", route);
-      window.dispatchEvent(new PopStateEvent("popstate"));
-    };
-    document.body.dataset.entry = "qarc";
-    visit("qarc.html");
-    visit("./");
-    if (one(".game:not([hidden])")) {
-      document.body.innerText = "FAIL · site root reopened the entry game";
-      return;
+  // site root must not reopen it. File URLs can't change path.
+  if (hosted) {
+    const { entry } = document.body.dataset;
+    for (const [slug, title] of [
+      ["qarc", "qarc"],
+      ["reqall", "reqall"],
+      ["i3322", "i3322"],
+      ["blood", "Blood"],
+    ]) {
+      document.body.dataset.entry = slug;
+      visit(slug + ".html");
+      check(view()?.dataset.page === slug, "entry " + slug);
+      check(document.title.startsWith(title), "title " + slug);
+      visit("./");
+      check(!view(), "the site root reopened " + slug);
     }
     document.body.dataset.entry = entry;
+    visit(home);
   }
-  one(".change-view").click();
-  const start = location.href;
-  const report = (message) => {
-    document.body.innerText = message;
-  };
-  if (one('.qmatq-bay[data-selected="true"]'))
-    return report("FAIL · stale project selection on desk");
-  one(".spot[data-device=fans]").click();
+
+  // Desk, a game, another game, back to the desk
+  tap(".change-view");
+  const desk = location.href;
+  check(!one('.qmatq-bay[data-selected="true"]'), "no file on the desk");
+  tap(".spot[data-device=fans]");
   const origin = one("#message [data-project=qarc]");
   origin.click();
-  one('[data-pl2="3"]').click();
-  one('.qmatq-project-link[data-project="torquil"]').click();
-  if (
-    !one('[data-page="qarc"]').hidden ||
-    !one('[data-page="torquil"] [data-desk]').textContent.includes("Desk")
-  )
-    return report("FAIL · switching games lost the return route");
-  one('[data-select-slot="5"]').click();
-  const project = location.href;
-  let step = 0;
-  const fail = setTimeout(
-    () => report("FAIL · history stalled at " + step),
-    2500,
+  check(address("qarc", "qarc.html"), "address of qarc");
+  tap('[data-pl2="3"]');
+  tap('.qmatq-project-link[data-project="torquil"]');
+  check(
+    view().dataset.page === "torquil" &&
+      view().querySelector("[data-desk]").textContent.includes("Desk"),
+    "switching keeps the way back to the desk",
   );
-  window.addEventListener("popstate", () => {
-    step++;
-    if (step === 2) {
-      if (
-        location.href !== project ||
-        one("[data-page=qarc]").hidden ||
-        !one(".qa-status").textContent.includes("Gorbachev")
-      ) {
-        return report("FAIL · forward lost the project");
-      }
-      document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
-      return;
-    }
-    if (
-      location.href !== start ||
-      start === project ||
-      one("#workbench").hidden ||
-      document.activeElement !== origin
-    ) {
-      return report("FAIL · desk URL, visibility or focus");
-    }
-    if (step === 1) return history.forward();
-    clearTimeout(fail);
-    report("PASS · Desk, Forward, Escape, game state and focus");
-  });
-  one("[data-page=qarc] [data-desk]").click();
-})();
+  tap('[data-select-slot="5"]');
+  const project = location.href;
+  await back();
+  check(location.href === desk && view()?.id === "night", "Back to the desk");
+  check(document.activeElement === origin, "focus on the link");
+  await forward();
+  check(location.href === project, "Forward to qarc");
+  check(text(".qa-status").includes("Gorbachev"), "qarc kept its state");
+  const gone = new Promise((done) =>
+    window.addEventListener("popstate", () => setTimeout(done), { once: true }),
+  );
+  keypress("Escape", view());
+  await gone;
+  check(view()?.id === "night", "Escape goes back to the desk");
+  keypress("Escape", document.body);
+  check(!view(), "Escape leaves the desk");
+
+  // The Blood page moves its address with the floor and adds no history
+  tap("#tab-blood");
+  tap('.qmatq-project-link[data-project="quire"]');
+  check(address("quire", "blood.html#quire"), "address of quire");
+  check(text(".bl-info h3") === "quire", "quire’s floor");
+  const length = history.length;
+  tap('.bl-strip [data-floor="7"]');
+  check(address("sanguine", "blood.html#sanguine"), "address of Sanguine");
+  check(
+    one('.qmatq-bay[data-selected="true"]').textContent.includes("Sanguine"),
+    "the list follows the page",
+  );
+  tap('.qmatq-project-link[data-project="qlinic"]');
+  check(text(".bl-info h3") === "qlinic", "the page follows the list");
+  check(history.length === length, "one entry for the whole page");
+  await back();
+  check(!view(), "Back to the BBS");
+  await forward();
+  check(text(".bl-info h3") === "qlinic", "Forward to the same floor");
+  await back();
+
+  // A bench card
+  tap("#tab-lab");
+  tap('.qmatq-project-link[data-project="watch"]');
+  check(address("watch", "index.html#watch"), "address of Watch OS");
+  await back();
+  check(!view(), "Back from the bench");
+  visit(hosted ? "index.html#frank" : "#frank");
+  check(view()?.dataset.page === "frank", "straight to a bench card");
+  visit("#nothing-here");
+  check(!view(), "an unknown address is the BBS");
+});

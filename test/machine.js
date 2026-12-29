@@ -1,267 +1,316 @@
-(() => {
-  const one = (s) => document.querySelector(s);
-  const all = (s) => [...document.querySelectorAll(s)];
-  const tap = (s) => one(s).click();
-  const check = (v, why) => {
-    if (!v) throw Error(why);
-  };
+// The board: four areas, 32 files, the shell, the manager and the tray.
+suite("four areas, shell, 32 tickets, tray, layout and visits", async () => {
   const root = one(".qmatq");
   const dialog = one("#service");
-  function size() {
-    for (const el of all(
-      "main,section,.directory,.board,.qmatq-bay,.sysop,.session,.strip,.stock,.qmatq button,.qmatq a,.console,form,#service,.panel,.receipt,.keys",
-    )) {
-      if (el.clientWidth)
-        check(
-          el.scrollWidth <= el.clientWidth + 1,
-          el.className +
-            " overflow " +
-            el.scrollWidth +
-            " of " +
-            el.clientWidth,
-        );
-    }
-    check(document.documentElement.scrollWidth <= innerWidth + 1, "page width");
-  }
-  const report = (msg) => {
-    if (dialog.open) dialog.close();
-    document.body.innerText = msg;
+  const sky = one(".skyline");
+  const input = one(".shell input");
+  const start = location.href;
+  const tabs = all(".areas [role=tab]");
+  const links = all(".qmatq-project-link");
+  const keys = all("[data-select-slot]");
+  const names = links.map((a) => a.textContent.trim());
+  const log = () => text(".log");
+  const type = (line) => {
+    input.value = line;
+    input.form.requestSubmit();
   };
-  try {
-    check(!root.hidden && one("#night").hidden, "Q-MAT starts first");
-    check(
-      one(".qmatq-coffee").href ===
-        "https://buymeacoffee.com/Q_theagenticidiot",
-      "coffee URL",
-    );
-    const links = all(".qmatq-project-link");
-    const start = location.href;
-    check(links.length === 8, "eight bays");
-    size();
-    const input = one(".shell input");
-    const submit = (line) => {
-      input.value = line;
-      input.form.requestSubmit();
-    };
-    const keypress = (key) =>
-      document.activeElement.dispatchEvent(
-        new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }),
-      );
-    const message = () => one(".qmatq-led-msg").textContent;
-    tap(".baud");
-    check(message().includes("1996"), "9600 baud");
-    size();
-    keypress("/");
-    check(document.activeElement === input, "shell shortcut");
-    submit("help");
-    check(message().includes("sudo"), "help");
-    size();
-    submit("SeLeCt b2");
-    check(one(".qmatq-led-open").dataset.project === "qarc", "select by code");
-    submit("sudo");
-    check(
-      dialog.open && one(".reply").textContent.includes("firmware"),
-      "sudo on current file",
-    );
-    tap(".dismiss");
-    input.focus();
-    input.value = "draft";
-    keypress("ArrowUp");
-    check(input.value === "sudo", "shell history");
-    keypress("ArrowDown");
-    check(input.value === "draft", "restore draft");
-    submit("vend qarc");
-    check(one(".qmatq-led-count").textContent === "1/8", "vend by name");
-    submit("pet");
-    check(message().includes("mrrp"), "pet");
-    submit("restock");
-    submit("run b2");
-    check(!one("[data-page=qarc]").hidden, "run by bay");
-    check(links[5].getAttribute("aria-current") === "page", "active game");
-    const boxes = all(".qmatq-bay").map((b) => b.getBoundingClientRect());
-    const slot = one(".slot").getBoundingClientRect();
-    if (one("#workbench").clientWidth <= 700) {
-      check(boxes[0].top >= slot.bottom, "selector below game");
-      check(
-        boxes[0].top === boxes[3].top &&
-          boxes[4].top > boxes[3].top &&
-          boxes[4].top === boxes[7].top,
-        "two rows of four qats",
-      );
-    } else {
-      check(
-        boxes.every((b) => b.right <= slot.left),
-        "file list beside game",
-      );
+  const phone = one("#workbench").clientWidth <= 700;
+  const inView = (list) => list.filter(shown);
+
+  // Starting point
+  check(shown(root) && one("#night").hidden, "The BBS comes first");
+  check(one(".slot").hidden && one(".hotline").hidden, "Nothing is open");
+  check(
+    one(".qmatq-coffee").href === "https://buymeacoffee.com/Q_theagenticidiot",
+    "coffee URL",
+  );
+  check(text(".greet").includes("I research intelligent systems"), "greeting");
+  check(links.length === 32 && keys.length === 32, "32 files");
+  check(new Set(names).size === 32, "32 different names");
+  size("home");
+
+  // Four areas, each with its own city
+  const colors = () => {
+    const { width, height } = sky;
+    const pixels = sky.getContext("2d").getImageData(0, 0, width, height).data;
+    const sum = [0, 0, 0];
+    pixels.forEach((v, i) => i % 4 < 3 && (sum[i % 4] += v));
+    return sum;
+  };
+  const cities = [];
+  for (const [i, count] of [12, 7, 8, 5].entries()) {
+    tabs[i].click();
+    const wing = tabs[i].dataset.wing;
+    check(tabs[i].getAttribute("aria-selected") === "true", wing + " tab");
+    check(inView(links).length === count, wing + " has " + count + " files");
+    check(sky.dataset.wing === wing, wing + " skyline");
+    check(one("#workbench").dataset.wing === wing, wing + " colors");
+    size(wing);
+    await wait(calm ? 60 : 900);
+    cities.push(colors().join());
+    if (wing === "blood") {
+      const [r, g, b] = colors();
+      check(r > g * 1.6 && r > b * 1.6, "Blood’s city is crimson");
     }
-    history.replaceState(null, "", start);
-    window.dispatchEvent(new PopStateEvent("popstate"));
-    check(document.activeElement === input, "shell focus after game");
-    submit("<b>not a command</b>");
-    check(
-      message().includes("not found") && !one(".qmatq-led-msg b"),
-      "unknown command",
-    );
-    submit("clear");
-    check(!message(), "clear");
-    keypress("Escape");
-    keypress("ArrowDown");
-    check(
-      document.activeElement === one('[data-select-slot="6"]'),
-      "file keys",
-    );
-    keypress("Enter");
-    check(!one("[data-page=omarchy-oc]").hidden, "Enter runs file");
-    one('[data-select-slot="5"]').focus();
-    const enter = new KeyboardEvent("keydown", {
-      key: "Enter",
-      bubbles: true,
-      cancelable: true,
-    });
-    document.activeElement.dispatchEvent(enter);
-    check(!enter.defaultPrevented, "Enter activates the focused thumbnail");
-    history.replaceState(null, "", start);
-    window.dispatchEvent(new PopStateEvent("popstate"));
-    keypress("m");
-    check(dialog.open, "manager shortcut");
-    tap(".dismiss");
-    for (const [i, key] of all("[data-select-slot]").entries()) {
-      key.click();
-      const slug = links[i].dataset.project;
-      check(one(".qmatq-led-open").dataset.project === slug, "LED " + slug);
-      tap(".manager-call");
-      check(
-        dialog.open && one("#service .try").dataset.project === slug,
-        "ticket " + slug,
-      );
-      check(
-        one(".ticket-id").textContent === key.textContent.trim(),
-        "ticket code",
-      );
-      check(
-        getComputedStyle(one("#service .manager")).display !== "none" &&
-          one(".reply").textContent.length > 0,
-        "little manager",
-      );
-      size();
-      tap("#service .raise");
-      check(
-        one("#ticket-title").textContent === "CLOSED" &&
-          one(".reply").textContent.includes("little one"),
-        "escalate",
-      );
-      size();
-      tap("#service .raise");
-      check(one("#ticket-title").textContent === "QAT SUPPORT", "reopen");
-      tap("#service .counter");
-      check(one(".reply").textContent.length, "pet");
-      tap("#service .next");
-      check(
-        one("#service .try").dataset.project ===
-          links[(i + 1) % 8].dataset.project,
-        "next ticket",
-      );
-      tap("#service .raise");
-      size();
-      tap(".dismiss");
-      check(!dialog.open, "dismiss");
-    }
-    check(
-      root.dataset.hasChute === "0",
-      "selecting a ticket should leave qats upstairs",
-    );
-    tap("[data-restock]");
-    tap("[data-coffee-vend]");
-    check(
-      root.dataset.hasCoffee === "1" && root.dataset.hasChute === "1",
-      "C0",
-    );
-    tap("[data-restock]");
-    tap(".qmatq-btn-psps");
-    tap('[data-select-slot="1"]');
-    tap(".qmatq-btn-vend");
-    check(one(".qmatq-led-count").textContent === "2/8", "pspsps and vend");
-    tap("[data-restock]");
-    for (const [i, btn] of all("[data-select-slot]").entries()) {
-      btn.click();
-      tap(".camera");
-      size();
-      check(all('.chute-qat[data-here="1"]').length === i + 1, "chute " + i);
-    }
-    check(
-      root.dataset.full === "1" && root.dataset.hasCoffee === "1",
-      "pileup",
-    );
-    tap(".qmatq-chute-btn");
-    check(one(".qmatq-led-code").textContent.includes("PURR"), "pet pile");
-    for (const a of links) {
-      a.click();
-      const slug = a.dataset.project;
-      const game = one(".game:not([hidden])");
-      check(
-        game.dataset.page === slug &&
-          game.querySelector("[data-desk]").textContent.includes("Q-MAT"),
-        "game " + slug,
-      );
-      history.replaceState(null, "", start);
-      window.dispatchEvent(new PopStateEvent("popstate"));
-      check(
-        !root.hidden &&
-          document.activeElement === a &&
-          root.dataset.full === "1",
-        "return " + slug,
-      );
-      size();
-    }
-    check(all('.qmatq-bay[data-visited="true"]').length === 8, "visit stamps");
-    tap(".change-view");
-    check(!one("#night").hidden, "original desk");
-    tap(".change-view");
-    check(!root.hidden && root.dataset.full === "1", "return from desk");
-    tap('[data-select-slot="2"]');
-    tap(".qmatq-btn-vend");
-    check(
-      root.dataset.full === "0" &&
-        one(".qmatq-led-count").textContent === "7/8",
-      "coax one back",
-    );
-    tap("[data-restock]");
-    check(root.dataset.hasChute === "0", "restock");
-    tap('[data-select-slot="5"]');
-    tap(".manager-call");
-    check(one(".reply").textContent.includes("firmware"), "wall joke");
-    tap(".try");
-    check(
-      !dialog.open && !one('[data-page="qarc"]').hidden,
-      "open game from ticket",
-    );
-    tap('[data-pl2="3"]');
-    check(one(".qa-status").textContent.includes("Gorbachev"), "190W");
-    window.addEventListener(
-      "popstate",
-      () => {
-        try {
-          check(
-            !root.hidden && document.activeElement === one(".manager-call"),
-            "focus after ticket visit",
-          );
-          check(
-            one(".qmatq-led-code").textContent === "PLAYED · B2",
-            "played B2",
-          );
-          report(
-            "PASS " +
-              innerWidth +
-              "px · BBS, shell, eight tickets, chute, games, desk and history",
-          );
-        } catch (e) {
-          report("FAIL " + e.message);
-        }
-      },
-      { once: true },
-    );
-    tap('[data-page="qarc"] [data-desk]');
-  } catch (e) {
-    report("FAIL " + e.stack);
   }
-})();
+  check(new Set(cities).size === 4, "four different cities");
+  keypress("ArrowRight", tabs[3]);
+  check(document.activeElement === tabs[0], "arrow keys move between areas");
+  keypress("2", document.body);
+  check(one("#workbench").dataset.wing === "blood", "2 opens Blood");
+  keypress("1", document.body);
+
+  // Shell
+  tap(".baud");
+  check(log().includes("1996") && text(".baud").includes("960 px"), "baud");
+  keypress("/", document.body);
+  check(document.activeElement === input, "/ focuses the shell");
+  type("help");
+  check(/sudo[\s\S]*reqall remember/.test(log()), "help");
+  size("help");
+  type("SeLeCt a6");
+  check(one(".qmatq-led-open").dataset.project === "qarc", "select by code");
+  type("sudo");
+  check(dialog.open && text(".reply").includes("firmware"), "sudo");
+  check(text(".ticket-id") === "A6", "sudo asks about the selected file");
+  tap(".dismiss");
+  input.focus();
+  input.value = "draft";
+  keypress("ArrowUp");
+  check(input.value === "sudo", "history");
+  keypress("ArrowUp");
+  check(input.value === "SeLeCt a6", "older history");
+  keypress("ArrowDown");
+  keypress("ArrowDown");
+  check(input.value === "draft", "the draft comes back");
+  type("cd blood");
+  check(
+    sky.dataset.wing === "blood" && one(".slot").hidden,
+    "cd changes the area and opens nothing",
+  );
+  type("ls");
+  for (const name of ["blood-qepler", "Sanguine", "quarry"])
+    check(log().includes(name), "ls lists " + name);
+  type("lab");
+  check(inView(links).length === 8, "lab");
+  type("games");
+  check(inView(links).length === 5, "games");
+  type("cd nowhere");
+  check(log().includes("cd public, blood"), "cd to nowhere");
+  type("public");
+  type("vend qarc");
+  check(text(".qmatq-led-count").startsWith("1/32"), "vend by name");
+  type("pspsps");
+  check(text(".qmatq-led-count").startsWith("2/32"), "pspsps");
+  type("pet");
+  check(log().includes("mrrp"), "pet");
+  type("restock");
+  check(root.dataset.hasChute === "0", "restock");
+  type("whoami");
+  check(log().includes("allegedly"), "whoami");
+  type("groups");
+  check(log().includes("qats"), "groups");
+  type("cat");
+  check(log().includes("Be more specific"), "cat");
+  type("exit");
+  check(log().includes("log out any time"), "exit");
+  type("reqall recall");
+  check(log().includes("Nothing yet"), "an empty hive");
+  type("reqall remember the qat bites");
+  check(log().includes("saved. id=1 trust=owner"), "remember");
+  type("reqall remember api_key=sk-meow-4417-aaaa-bbbb");
+  check(log().includes("refused"), "no secrets in the hive");
+  type("clear");
+  type("reqall recall");
+  check(
+    log().includes("the qat bites") && !log().includes("sk-meow"),
+    "recall",
+  );
+  type("<b>not a command</b>");
+  check(log().includes("not found") && !one(".log b"), "unknown command");
+  check(
+    one(".log").scrollHeight >= one(".log").clientHeight,
+    "the log scrolls",
+  );
+  type("clear");
+  check(!log(), "clear");
+  type("run a6");
+  check(view()?.dataset.page === "qarc", "run by code");
+  check(links[5].getAttribute("aria-current") === "page", "current file");
+  size("qarc");
+
+  // The list stays, beside the view or under it
+  const slot = one(".slot").getBoundingClientRect();
+  const box = (el) => el.getBoundingClientRect();
+  const bays = all('.listing[data-wing="public"] .qmatq-bay').map(box);
+  if (phone) {
+    check(box(one(".areas")).top >= slot.bottom, "areas under the view");
+    check(bays[0].top >= box(one(".areas")).bottom, "files under the areas");
+    check(
+      [0, 4, 8].every(
+        (n) =>
+          bays[n].top === bays[n + 3].top &&
+          (n === 8 || bays[n + 4].top > bays[n].top),
+      ),
+      "rows of four",
+    );
+  } else {
+    check(
+      [...bays, ...tabs.map(box)].every((b) => b.right <= slot.left + 1),
+      "areas and files beside the view",
+    );
+  }
+  check(!one(".hotline").hidden, "the manager is one click away");
+  tabs[3].click();
+  check(view()?.dataset.page === "qarc", "browsing leaves the view open");
+  check(one(".slot").dataset.wing === "public", "the view keeps its colors");
+  visit(start);
+  check(document.activeElement === input, "focus returns to the shell");
+  check(log().includes("Back from qarc"), "somebody noticed");
+
+  // Shortcuts on the list
+  type("public");
+  type("select a6");
+  keypress("Escape", input);
+  check(document.activeElement === keys[5], "Escape goes to the list");
+  keypress("ArrowDown");
+  check(document.activeElement === keys[6], "down one file");
+  keypress("Enter");
+  check(view()?.dataset.page === "omarchy-oc", "Enter runs it");
+  visit(start);
+  keys[4].focus();
+  check(
+    !keypress("Enter").defaultPrevented,
+    "Enter still works on another picture",
+  );
+  keypress("m", document.body);
+  check(dialog.open, "m");
+  tap(".dismiss");
+  keypress("l", document.body);
+  check(one("#projects").open, "l");
+  one("#projects").open = false;
+  keypress("d", document.body);
+  check(shown(one("#night")), "d");
+  tap(".change-view");
+  check(one("#night").hidden && one(".slot").hidden, "back from the desk");
+
+  // 32 tickets
+  const complaints = new Set();
+  const replies = new Set();
+  for (const [i, key] of keys.entries()) {
+    tabs
+      .find((t) => t.dataset.wing === key.closest(".listing").dataset.wing)
+      .click();
+    key.click();
+    check(text(".description").length > 20, "description " + names[i]);
+    tap(".manager-call");
+    check(dialog.open, "ticket " + names[i]);
+    check(
+      text(".ticket-id") === key.textContent.trim(),
+      "ticket code " + names[i],
+    );
+    check(text(".try").includes(names[i]), "ticket link " + names[i]);
+    check(
+      one(".try").getAttribute("href") === links[i].getAttribute("href"),
+      "ticket target " + names[i],
+    );
+    complaints.add(text(".complaint"));
+    replies.add(text(".reply"));
+    check(shown(one("#service .manager")), "the little manager");
+    size("ticket " + names[i]);
+    tap("#service .raise");
+    check(
+      text("#ticket-title") === "CLOSED" &&
+        text(".reply").includes("little one"),
+      "escalate",
+    );
+    tap("#service .raise");
+    check(text("#ticket-title") === "QAT SUPPORT", "reopen");
+    tap("#service .counter");
+    check(text(".reply").length > 0, "pet the technician");
+    tap("#service .next");
+    check(text(".try").includes(names[(i + 1) % 32]), "next ticket");
+    tap(".dismiss");
+    check(!dialog.open, "hang up");
+  }
+  check(complaints.size === 32, "32 different problems");
+  check(replies.size === 32, "32 different answers");
+
+  // The tray
+  check(root.dataset.hasChute === "0", "tickets leave the qats upstairs");
+  tap("[data-coffee-vend]");
+  check(
+    root.dataset.hasCoffee === "1" && root.dataset.hasChute === "1",
+    "coffee comes with a qat",
+  );
+  tap("[data-restock]");
+  tap(".qmatq-chute-btn");
+  check(text(".qmatq-led-count").startsWith("1/32"), "PUSH");
+  tap("[data-restock]");
+  const tray = one(".qmatq-chute-btn canvas");
+  one(".qmatq-chute-btn").scrollIntoView({ block: "center" });
+  await wait(250);
+  const empty = tray.toDataURL();
+  for (const [i, key] of keys.entries()) {
+    tabs
+      .find((t) => t.dataset.wing === key.closest(".listing").dataset.wing)
+      .click();
+    key.click();
+    tap(i % 2 ? ".camera" : ".qmatq-btn-vend");
+    check(text(".qmatq-led-count").startsWith(i + 1 + "/32"), "vend " + i);
+    check(key.closest(".qmatq-bay").dataset.vended === "true", "OUT " + i);
+  }
+  check(
+    root.dataset.full === "1" && root.dataset.hasCoffee === "1",
+    "all 32 and a coffee",
+  );
+  await until(() => tray.toDataURL() !== empty, "qats in the tray");
+  size("pileup");
+  tap(".qmatq-chute-btn");
+  check(text(".qmatq-led-code").includes("PURR"), "pet the pile");
+  check(text(".qmatq-btn-vend") === "Return qat", "Return qat");
+  tap(".qmatq-btn-vend");
+  check(
+    root.dataset.full === "0" && text(".qmatq-led-count").startsWith("31/32"),
+    "one goes back up",
+  );
+  tap("[data-restock]");
+  check(root.dataset.hasChute === "0", "everybody back upstairs");
+
+  // Every file opens something, and closing it gives the focus back
+  for (const [i, a] of links.entries()) {
+    const wing = a.closest(".listing").dataset.wing;
+    tabs.find((t) => t.dataset.wing === wing).click();
+    if (a.target) {
+      check(
+        a.href.startsWith("https://github.com/quinprobably-netizen/"),
+        "repository " + names[i],
+      );
+      continue;
+    }
+    a.click();
+    const slug = a.dataset.project;
+    const expected = wing === "blood" ? "blood" : slug;
+    check(view()?.dataset.page === expected, "opens " + names[i]);
+    check(a.getAttribute("aria-current") === "page", "marks " + names[i]);
+    check(document.title.includes("q’s projects"), "title " + names[i]);
+    size("open " + names[i]);
+    visit(start);
+    check(one(".slot").hidden, "closes " + names[i]);
+    check(document.activeElement === a, "focus after " + names[i]);
+  }
+  check(all('.qmatq-bay[data-visited="true"]').length === 30, "30 visits");
+
+  // From a ticket into the game and back
+  tabs[0].click();
+  keys[5].click();
+  tap(".manager-call");
+  tap(".try");
+  check(!dialog.open && view()?.dataset.page === "qarc", "from a ticket");
+  tap('[data-pl2="3"]');
+  check(text(".qa-status").includes("Gorbachev"), "190 W");
+  await back();
+  check(one(".slot").hidden, "Back closes the game");
+  check(document.activeElement === one(".manager-call"), "focus on the ticket");
+  check(text(".qmatq-led-code") === "PLAYED · A6", "played");
+});
