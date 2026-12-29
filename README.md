@@ -1,18 +1,48 @@
 # Q-MAT BBS · q’s projects
 
-Play [Q-MAT](https://quinprobably-netizen.github.io/q-mat/) or run `node build.mjs` and open `dist/index.html` in a browser. With JavaScript enabled, each of the nine pages includes the whole BBS and all eight playable scenes. Nothing is fetched until you follow a link to GitHub or Buy Me a Coffee. No accounts, analytics or stored preferences. The games simulate the projects locally.
+Play [Q-MAT](https://quinprobably-netizen.github.io/q-mat/) or run `node build.mjs` and open `dist/index.html` in a browser. It’s a bulletin board with 32 of my projects on it. Ten of them are games you can play, seven share a page about Blood, and the rest have a card on the lab bench.
 
-To host the site, extract the `night-shift.zip` produced by `./package.sh` into one directory on any static host. Keep all nine files together so direct links, new tabs, refreshes and the no-script directory work. No URL rewriting or backend is needed.
+The build makes twelve HTML files: `index.html`, `blood.html` and one for each game. With JavaScript enabled, every one of them holds the whole site. Nothing is fetched until you follow a link, to GitHub or to Buy Me a Coffee. No accounts, analytics or stored preferences. The games simulate the projects locally.
 
-## Alleycat BBS
+To host the site, extract the `night-shift.zip` produced by `./package.sh` into one directory on any static host. Keep all twelve files together so direct links, new tabs, refreshes and the no-script pages work. No URL rewriting or backend is needed.
 
-Click a project name to play. Click a thumbnail or use ↑ and ↓ to inspect a qat. Hit Enter to play the selected project. Click the large picture in **Qat cam** to send that qat to the tray or bring it back. **PSPSPS** coaxes the next one downstairs. Click the full tray to pet all eight.
+## Alleycat BBS II
 
-On a narrow screen the file list becomes two rows of four qats below the preview. While playing or at the desk, tap the picture or the name to switch projects. Switching games keeps your place in each one. Back takes you to the original BBS or desk view.
+| Area | Files | A name opens |
+| --- | --- | --- |
+| `1 PUBLIC` | 12 | A game. The archived arc-fan and the blitz fork go to GitHub. |
+| `2 BLOOD` | 7 | The Blood page, on that project’s floor. |
+| `3 LAB` | 8 | A card on the bench. |
+| `4 GAMES` | 5 | A card on the bench. |
 
-Choose **Get the manager** or press M to open the selected project’s support ticket. You can escalate, reopen, pet the technician or jump into the game. **C0 · Coffee** is a toy. **Buy q a coffee ↗** is the real link.
+Every area has its own colors and its own skyline. Click a name to open it, or click its picture to inspect the qat who guards it. ↑ and ↓ move through the list, 1 to 4 change the area, and Enter opens the selected file. Click the large picture in **Qat cam** to send that qat to the tray or bring it back. **PSPSPS** coaxes the next one downstairs. Click the tray to pet everyone in it. All 32 fit.
 
-Press / to focus the Qat shell. Run `help` for commands. Try `select B2`, `sudo`, then `run qarc`. Use ↑ and ↓ inside the prompt for command history and Escape to return to the file list. The shell only operates the page. It keeps the last 32 commands in memory until reload.
+An open view takes the right side and the file list stays on the left. On a narrow screen the list becomes a grid with four qats to a row, below the preview or the open view. Switching keeps your place in every game. Back takes you to the board or the desk.
+
+Choose **Get the manager** or press M to open the selected project’s support ticket. You can escalate, reopen, pet the technician or jump to the project. **C0 · Coffee** is a toy. **Buy q a coffee ↗** is the real link.
+
+Press / to focus the Qat shell. Run `help` for commands. Try `cd blood`, `select A6`, `sudo`, then `run qarc`. `reqall remember` and `reqall recall` share their notes with the reqall game. Use ↑ and ↓ inside the prompt for command history and Escape to return to the file list. The shell only operates the page. It keeps the last 32 commands in memory until reload.
+
+## Blood
+
+[Blood](https://github.com/anomalyco/blood) is an open-source language by anomalyco. The Blood page is about what I build with it, and `blood-qepler` is by FrankenLABS. **Send a job** drops a question through six projects onto a Tesla K80 from 2014. Switch from **NVIDIA’s R470** to **Our driver** and the supervisor refuses, because our driver has only run offline. ↑ and ↓ walk between the floors. Sanguine has a guillotine to hang windows in.
+
+The walk is a toy. Each floor says what has really run on the card.
+
+## Games
+
+| Game | What to try |
+| --- | --- |
+| torquil | Twelve videos, then good night. G opens the Guide. Type `under 30, no trains` into Feed. |
+| squelch | Send a cat GIF and a tracker down the model railway. |
+| qberrypi | Block ads in the whole house, then make exceptions. |
+| qonifer | Shake the snow globe. |
+| omarchy-fans | Draw a fan curve. The cat is the noise meter. |
+| qarc | Ask for 190 W. |
+| omarchy-oc | Push the overclock and let the watchdog catch it. |
+| omarchy-power-plugin | Close the lid with the record player on. |
+| reqall | Eight mornings with Claude, Codex and Gemini. Play them once with a memory and once without. |
+| i3322 | Beat zero without quantum mechanics. Then stop trying and add two qubits. |
 
 ## Original desk
 
@@ -20,29 +50,38 @@ Choose **Original desk** below the shell, or open [the desk directly](https://qu
 
 | Where to look | What opens |
 | --- | --- |
-| Screen | Torquil’s feed editor. Pick cats twice on the desk screen, then go back to meet the keyboard cat. |
+| Screen | torquil. Pick cats twice on the desk screen, then go back to meet the keyboard cat. |
 | Router | Squelch’s model railway and Loquat’s house (qberrypi). |
 | Fans | omarchy-fans, qarc and omarchy-oc. Try 190 W on the qarc wall. |
+| Notes | reqall’s eight mornings. |
+| Boxes | i3322’s quantum boxes. |
 | Plant | Qonifer’s snow globe. |
 | Lights | omarchy-power-plugin’s record player. |
-| Mug | A coffee break. The support link is also on every project page. |
-| All projects | All eight games, the archived arc-fan project and the blitz fork. |
+| Mug | A coffee break. The support link is in the bar at the top of every page. |
+| All projects | All 32, by area. |
 
 When you open a game, use **← Q-MAT** or **← Desk**, Escape or browser Back to return to the view you came from. The same tab remembers the feed and game settings until reload. Direct project links work independently.
 
-GitHub Pages serves the root of the `gh-pages` branch. It contains the nine generated HTML files and a `.nojekyll` marker. The editable source lives on `main`.
+GitHub Pages serves the root of the `gh-pages` branch. It contains the twelve generated HTML files and a `.nojekyll` marker. The editable source lives on `main`.
 
 ## Build and edit
 
 Run `node build.mjs` with a current Node.js installation. The build uses only built-in modules. Edit files under [src](src) and rebuild. The output under [dist](dist) is generated.
 
-- [qmat](src/qmat) holds the BBS, terminal, pixel skyline and support dialog. The bay order in machine.html matches the project and ticket data in machine.js. The shared layout and mobile selector live in session.css.
-- [projects.json](src/projects.json) maps each public repository to a desk object or a directory-only status. Each active name has its own folder under [projects](src/projects) containing markup, scoped styles and a `play(root)` function. The BBS uses each description for the Qat cam preview and the directory. The shared header supplies the repository and coffee links.
-- [build.mjs](build.mjs) sets the GitHub account and support URL, generates the catalog and packages all scenes into each entry page. [navigation.js](src/navigation.js) handles in-page navigation. Hosted links use relative HTML filenames. Opening the homepage from disk uses URL fragments.
+- [projects.json](src/projects.json) is the catalog. It holds the area, status, description, support ticket and qat of all 32 projects, and the facts on their bench cards. An `object` puts a game on the desk. The order here is the order everywhere.
+- [qmat](src/qmat) holds the BBS: the board, terminal, skylines and support dialog. The layout is in style.css. session.css fits the older games into the board.
+- [projects](src/projects) has a folder for each game with markup, scoped styles and a `play(root)` function. [blood](src/blood) and [bench](src/bench) are built the same way, and all bench cards share one.
+- [kit.js](src/kit.js) has the pixel art, the qats, the small bitmap font, the animation clock and the notes that the shell and reqall share.
+- [build.mjs](build.mjs) sets the GitHub account and support URL, generates the catalog and packages all views into each entry page. [navigation.js](src/navigation.js) handles in-page navigation. Hosted links use relative HTML filenames. Opening the homepage from disk uses URL fragments.
 - [scene.js](src/scene.js) draws the room. [desk.js](src/desk.js) connects the objects and feed. The house, fan curve and record player share [pixels.js](src/pixels.js) and [pixels.css](src/pixels.css).
+- [fonts](src/fonts) has a subset of JetBrains Mono under the SIL Open Font License. The build puts it into the pages.
+
+Only the twelve public repositories get a GitHub link. The build never writes one for anything else, and the tests check that.
 
 ## Verify and package
 
-Run `./package.sh` from this folder with Node.js, Bash, zip and unzip installed. It builds, checks the generated files with `node test/package.mjs`, generates the offscreen tests with `node test/render.mjs`, and validates a fresh ZIP. Only the nine HTML files go into the archive.
+Run `./package.sh` from this folder with Node.js, Bash, zip and unzip installed. It builds, checks the generated files with `node test/package.mjs`, writes the test pages with `node test/render.mjs`, and validates a fresh ZIP. Only the twelve HTML files go into the archive.
 
-Render the generated `test/output/machine.html`, `test/output/desk.html`, `test/output/games.html` and `test/output/history.html` tests offscreen. Each prints PASS or a failure reason. The games test advances the railway animation and watchdog timers deterministically. The history test uses browser Back and Forward. Serve it over HTTP too, since file URLs skip its site root check. Check phone and desktop widths. The `test/output/index-no-script.html` and `test/output/qarc-no-script.html` fixtures show the fallbacks with scripts removed.
+Set `CHROMIUM` to a Chromium or headless shell binary and it also runs `node test/browser.mjs`. That needs no packages and takes under a minute. It runs the four test pages at desktop, quarter-tile and phone sizes, once more with reduced motion, and the history tests over HTTP too. It opens all twelve pages as entries from 320 to 1920 pixels, from disk and over HTTP. It also checks them without JavaScript, and that a reload followed by Back ends on the board. Add words to pick runs, for example `node test/browser.mjs games 390x844`.
+
+You can also open `test/output/machine.html`, `games.html`, `desk.html` and `history.html` yourself. Each prints PASS or the reasons it failed. The `-no-script.html` files next to them show the fallbacks with scripts removed.
