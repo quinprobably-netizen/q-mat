@@ -1,827 +1,892 @@
 function play(root) {
-  const input = root.querySelector("#tq-input");
-  const resetBtn = root.querySelector(".tq-reset");
-  const keys = [...root.querySelectorAll(".tq-key")];
-  const framesEl = root.querySelector(".tq-frames");
-  const meterEl = root.querySelector(".tq-meter");
-  const noteEl = root.querySelector(".tq-note");
-
-  const ART = {
-    shock: [
-      "#f5683f",
-      "#28131d",
-      '<circle cx="44" cy="23" r="16"/><ellipse cx="44" cy="29" rx="6" ry="7" fill="BG"/><circle cx="38" cy="18" r="2.6" fill="BG"/><circle cx="50" cy="18" r="2.6" fill="BG"/><path d="M126 22H78L88 12M78 22L88 32" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square"/><rect x="132" y="14" width="18" height="16"/>',
-    ],
-    mega: [
-      "#ffbc4f",
-      "#3e2115",
-      '<path d="M22 20L64 8V36L22 25Z"/><rect x="16" y="19" width="8" height="9"/><path d="M30 26L35 38H42L37 27Z"/><path d="M78 13L102 9L93 18L124 14M78 22H134M78 31L104 35L97 26L132 31" fill="none" stroke="currentColor" stroke-width="3.5"/>',
-    ],
-    warn: [
-      "#ee826d",
-      "#2a1222",
-      '<path d="M80 5L114 39H46Z"/><rect x="77" y="15" width="6" height="13" fill="BG"/><rect x="77" y="31" width="6" height="5" fill="BG"/><path d="M16 14L38 22M144 14L122 22" stroke="currentColor" stroke-width="4"/>',
-    ],
-    spiral: [
-      "#9694f6",
-      "#1b173a",
-      '<circle cx="48" cy="22" r="15" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="48" cy="22" r="7" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="48" cy="22" r="2.5"/><path d="M86 11H124L138 22L124 33H86Z"/><circle cx="123" cy="22" r="3.5" fill="BG"/>',
-    ],
-    cat: [
-      "#ffafcf",
-      "#4a1a40",
-      '<path d="M52 7L67 16H93L108 7V29Q104 41 80 41T52 29Z"/><ellipse cx="69" cy="25" rx="3.2" ry="6.2" fill="BG"/><ellipse cx="91" cy="25" rx="3.2" ry="6.2" fill="BG"/><path d="M76 31H84L80 34Z" fill="BG"/><path d="M24 23H48M28 29H48M112 23H136M112 29H132" stroke="currentColor" stroke-width="2.5"/>',
-    ],
-    crash: [
-      "#79e6e1",
-      "#113343",
-      '<path d="M14 11L46 15L66 25L88 18L124 36" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M113 37H128V22" fill="none" stroke="currentColor" stroke-width="4.5"/>',
-    ],
-    tape: [
-      "#ffbc4f",
-      "#3e2115",
-      '<rect x="26" y="7" width="108" height="30" rx="2"/><circle cx="56" cy="22" r="8" fill="BG"/><circle cx="104" cy="22" r="8" fill="BG"/><rect x="68" y="18" width="24" height="8" fill="BG"/><circle cx="56" cy="22" r="3"/><circle cx="104" cy="22" r="3"/>',
-    ],
-    fan: [
-      "#79e6e1",
-      "#113343",
-      '<circle cx="80" cy="22" r="18" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="80" cy="22" r="4.5"/><ellipse cx="80" cy="11" rx="3.5" ry="6"/><ellipse cx="80" cy="33" rx="3.5" ry="6"/><ellipse cx="69" cy="22" rx="6" ry="3.5"/><ellipse cx="91" cy="22" rx="6" ry="3.5"/>',
-    ],
-    solder: [
-      "#d2fc66",
-      "#233426",
-      '<path d="M18 35L68 15L74 22L26 40Z"/><path d="M72 17L96 10L75 21Z"/><path d="M102 6V16M97 11H107M114 26H142" stroke="currentColor" stroke-width="3.5"/><circle cx="110" cy="26" r="5"/>',
-    ],
-    crt: [
-      "#9694f6",
-      "#1b173a",
-      '<rect x="44" y="6" width="72" height="28"/><rect x="51" y="11" width="58" height="18" fill="BG"/><path d="M62 25L74 13M74 25L82 17" stroke="currentColor" stroke-width="3"/><rect x="64" y="36" width="32" height="4"/>',
-    ],
-    wrench: [
-      "#f5683f",
-      "#28131d",
-      '<circle cx="48" cy="22" r="13"/><circle cx="48" cy="22" r="5" fill="BG"/><path d="M76 22H128" stroke="currentColor" stroke-width="7"/><circle cx="128" cy="22" r="10"/><rect x="128" y="18" width="12" height="8" fill="BG"/>',
-    ],
-    bolt: [
-      "#ee826d",
-      "#2a1222",
-      '<polygon points="48,10 66,10 74,22 66,34 48,34 40,22"/><circle cx="57" cy="22" r="5" fill="BG"/><path d="M90 8L108 18L98 22L122 36" fill="none" stroke="currentColor" stroke-width="4"/>',
-    ],
-    wave: [
-      "#79e6e1",
-      "#113343",
-      '<path d="M6 22H24L34 8L48 36L62 14L74 30L90 7L106 37L120 17L132 22H154" fill="none" stroke="currentColor" stroke-width="3.8"/>',
-    ],
-    keys: [
-      "#f5683f",
-      "#28131d",
-      '<rect x="20" y="9" width="120" height="26"/><path d="M37 9V35M54 9V35M71 9V35M88 9V35M105 9V35M122 9V35" stroke="BG" stroke-width="2"/><rect x="32" y="9" width="9" height="15" fill="BG"/><rect x="49" y="9" width="9" height="15" fill="BG"/><rect x="83" y="9" width="9" height="15" fill="BG"/><rect x="100" y="9" width="9" height="15" fill="BG"/>',
-    ],
-    spring: [
-      "#d2fc66",
-      "#233426",
-      '<path d="M16 22H32L42 10L54 34L66 10L78 34L90 10L102 34L114 10L126 22H144" fill="none" stroke="currentColor" stroke-width="3.8"/>',
-    ],
-    patch: [
-      "#9694f6",
-      "#1b173a",
-      '<circle cx="38" cy="14" r="6"/><circle cx="80" cy="14" r="6"/><circle cx="122" cy="14" r="6"/><path d="M38 14Q59 42 80 14M80 14Q101 42 122 14" fill="none" stroke="currentColor" stroke-width="3.5"/>',
-    ],
-    knobs: [
-      "#ffbc4f",
-      "#3e2115",
-      '<circle cx="36" cy="22" r="11"/><circle cx="80" cy="22" r="11"/><circle cx="124" cy="22" r="11"/><path d="M36 22L42 13M80 22L72 15M124 22L133 17" stroke="BG" stroke-width="3"/>',
-    ],
-    saturn: [
-      "#9694f6",
-      "#1b173a",
-      '<circle cx="80" cy="22" r="12"/><ellipse cx="80" cy="22" rx="34" ry="6" transform="rotate(-18 80 22)" fill="none" stroke="BG" stroke-width="5"/><ellipse cx="80" cy="22" rx="34" ry="6" transform="rotate(-18 80 22)" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="30" cy="11" r="2.5"/><circle cx="132" cy="31" r="2"/>',
-    ],
-    moon: [
-      "#ffbc4f",
-      "#3e2115",
-      '<circle cx="76" cy="22" r="15"/><circle cx="84" cy="18" r="13" fill="BG"/><circle cx="34" cy="13" r="2"/><circle cx="126" cy="12" r="2.5"/><circle cx="118" cy="32" r="1.8"/>',
-    ],
-    orion: [
-      "#79e6e1",
-      "#113343",
-      '<path d="M34 10L66 22L80 22L94 22L124 12M66 22L52 36M94 22L110 36" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="34" cy="10" r="3.5"/><circle cx="66" cy="22" r="3.2"/><circle cx="80" cy="22" r="3.2"/><circle cx="94" cy="22" r="3.2"/><circle cx="124" cy="12" r="3.5"/><circle cx="52" cy="36" r="3"/><circle cx="110" cy="36" r="3"/>',
-    ],
-    iss: [
-      "#d2fc66",
-      "#233426",
-      '<path d="M18 33Q80 8 142 30" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><rect x="74" y="13" width="12" height="12"/><rect x="52" y="16" width="18" height="6"/><rect x="90" y="16" width="18" height="6"/>',
-    ],
-    meteor: [
-      "#ffafcf",
-      "#4a1a40",
-      '<path d="M22 39L56 20L82 32L108 24L142 39Z"/><path d="M126 7L88 22M106 6L76 18" stroke="currentColor" stroke-width="3"/>',
-    ],
-    raincat: [
-      "#ffafcf",
-      "#4a1a40",
-      '<path d="M36 12L46 19H62L72 12V36H36Z"/><path d="M92 8L82 20M112 8L102 20M132 8L122 20M102 24L92 36M122 24L112 36" stroke="currentColor" stroke-width="2.5"/>',
-    ],
-    routercat: [
-      "#79e6e1",
-      "#113343",
-      '<rect x="34" y="25" width="92" height="12"/><circle cx="48" cy="31" r="2.2" fill="BG"/><circle cx="58" cy="31" r="2.2" fill="BG"/><circle cx="68" cy="31" r="2.2" fill="BG"/><path d="M84 9L93 15H105L114 9V25H84Z"/>',
-    ],
-    paw: [
-      "#ffbc4f",
-      "#3e2115",
-      '<rect x="26" y="10" width="38" height="25"/><rect x="31" y="14" width="28" height="17" fill="BG"/><path d="M47 17V25Q47 28 43 28" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="100" cy="24" r="10"/><circle cx="86" cy="14" r="4.5"/><circle cx="98" cy="11" r="4.5"/><circle cx="110" cy="14" r="4.5"/>',
-    ],
-    boxcat: [
-      "#d2fc66",
-      "#233426",
-      '<rect x="44" y="17" width="72" height="22"/><path d="M44 17L30 11L44 10M116 17L130 11L116 10"/><path d="M62 8L71 15H89L98 8V17H62Z"/><circle cx="72" cy="15" r="2" fill="BG"/><circle cx="88" cy="15" r="2" fill="BG"/>',
-    ],
-    claw: [
-      "#f5683f",
-      "#28131d",
-      '<path d="M36 7L58 37M60 7L82 37M84 7L106 37" stroke="currentColor" stroke-width="5"/><rect x="122" y="9" width="6" height="16"/><rect x="122" y="29" width="6" height="6"/>',
-    ],
-    film: [
-      "#9694f6",
-      "#1b173a",
-      '<rect x="26" y="8" width="108" height="28" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M58 8V36M102 8V36" stroke="currentColor" stroke-width="3"/><polygon points="75,16 89,22 75,28"/>',
-    ],
-    ridge: [
-      "#d2fc66",
-      "#233426",
-      '<circle cx="114" cy="13" r="7"/><path d="M10 38L52 10L78 29L100 17L148 38Z"/>',
-    ],
-    mug: [
-      "#ffbc4f",
-      "#3e2115",
-      '<rect x="54" y="15" width="38" height="22"/><circle cx="96" cy="25" r="7" fill="none" stroke="currentColor" stroke-width="4"/><path d="M66 12Q62 7 68 4M80 12Q76 7 82 4" fill="none" stroke="currentColor" stroke-width="2.5"/>',
-    ],
+  const $ = (s) => root.querySelector(s);
+  const all = (s) => [...root.querySelectorAll(s)];
+  const page = root.closest(".game");
+  const TAU = Math.PI * 2;
+  const wave = (x, t, a = 1) => Math.sin(x * a + t);
+  const brush = (g) => (x, y, w, h, color) => {
+    g.fillStyle = color;
+    g.fillRect(Math.round(x), Math.round(y), Math.ceil(w), Math.ceil(h));
   };
-
-  const POOLS = {
-    algo: [
-      {
-        t: "I MICROWAVED 99 ROUTERS",
-        c: "TechPanic",
-        v: "2.4M views",
-        d: "41:18",
-        m: 41,
-        loud: "YELLING",
-        a: "shock",
-      },
-      {
-        t: "HE SAID WHAT?! (PART 9)",
-        c: "SlopCast",
-        v: "890K views",
-        d: "3:42:09",
-        m: 222,
-        loud: "DRAMA",
-        a: "mega",
-      },
-      {
-        t: "STOP USING LINUX RIGHT NOW",
-        c: "ClickForge",
-        v: "1.1M views",
-        d: "19:04",
-        m: 19,
-        loud: "PANIC",
-        a: "warn",
-      },
-      {
-        t: "BUY THESE 50 GADGETS TODAY",
-        c: "HaulTube",
-        v: "3.8M views",
-        d: "28:55",
-        m: 28,
-        loud: "HYPE",
-        a: "spiral",
-      },
-      {
-        t: "Cat sits on keyboard for 10h",
-        c: "desk cam",
-        v: "4.6M views",
-        d: "10:00:00",
-        m: 600,
-        loud: false,
-        a: "cat",
-      },
-      {
-        t: "WHY EVERYTHING IS OVER",
-        c: "DoomLoop",
-        v: "620K views",
-        d: "1:14:22",
-        m: 74,
-        loud: "DOOM",
-        a: "crash",
-      },
-    ],
-    repairs: [
-      {
-        t: "1998 tape deck belt swap",
-        c: "bench notes",
-        v: "18K views",
-        d: "11:42",
-        m: 11,
-        loud: false,
-        a: "tape",
-      },
-      {
-        t: "Quiet laptop fan bearing fix",
-        c: "cold iron",
-        v: "9.4K views",
-        d: "08:15",
-        m: 8,
-        loud: false,
-        a: "fan",
-      },
-      {
-        t: "Soldering a loose synth jack",
-        c: "rosin & tin",
-        v: "6.2K views",
-        d: "13:04",
-        m: 13,
-        loud: false,
-        a: "solder",
-      },
-      {
-        t: "Cleaning a dusty CRT bezel",
-        c: "cathode lab",
-        v: "24K views",
-        d: "10:28",
-        m: 10,
-        loud: false,
-        a: "crt",
-      },
-      {
-        t: "Full lathe teardown & oiling",
-        c: "shed light",
-        v: "41K views",
-        d: "44:10",
-        m: 44,
-        loud: false,
-        a: "wrench",
-      },
-      {
-        t: "THIS SCREW RUINED MY LIFE!!",
-        c: "RageFix",
-        v: "1.3M views",
-        d: "12:19",
-        m: 12,
-        loud: "YELLING",
-        a: "bolt",
-      },
-    ],
-    synths: [
-      {
-        t: "Four-track cassette rain loop",
-        c: "oxide room",
-        v: "14K views",
-        d: "09:30",
-        m: 9,
-        loud: false,
-        a: "wave",
-      },
-      {
-        t: "Toy keyboard bent into a drone",
-        c: "solder tone",
-        v: "22K views",
-        d: "11:05",
-        m: 11,
-        loud: false,
-        a: "keys",
-      },
-      {
-        t: "Spring reverb in a cookie tin",
-        c: "tin echoes",
-        v: "31K views",
-        d: "07:48",
-        m: 7,
-        loud: false,
-        a: "spring",
-      },
-      {
-        t: "No-talking patch from scratch",
-        c: "patchbook",
-        v: "8.1K views",
-        d: "14:22",
-        m: 14,
-        loud: false,
-        a: "patch",
-      },
-      {
-        t: "3-hour modular live set",
-        c: "night wire",
-        v: "19K views",
-        d: "2:58:10",
-        m: 178,
-        loud: false,
-        a: "knobs",
-      },
-      {
-        t: "THE ONLY SYNTH YOU NEED?!",
-        c: "GearScream",
-        v: "740K views",
-        d: "13:45",
-        m: 13,
-        loud: "HYPE",
-        a: "mega",
-      },
-    ],
-    sky: [
-      {
-        t: "Saturn through a 6-inch scope",
-        c: "backyard sky",
-        v: "16K views",
-        d: "06:40",
-        m: 6,
-        loud: false,
-        a: "saturn",
-      },
-      {
-        t: "Stacking 200 moon frames",
-        c: "clear glass",
-        v: "12K views",
-        d: "12:15",
-        m: 12,
-        loud: false,
-        a: "moon",
-      },
-      {
-        t: "Why streetlights hide Orion",
-        c: "dark zenith",
-        v: "29K views",
-        d: "10:02",
-        m: 10,
-        loud: false,
-        a: "orion",
-      },
-      {
-        t: "Tracking the ISS by hand",
-        c: "roof deck",
-        v: "7.8K views",
-        d: "05:19",
-        m: 5,
-        loud: false,
-        a: "iss",
-      },
-      {
-        t: "All-night Perseid meteor log",
-        c: "ridge watch",
-        v: "35K views",
-        d: "52:00",
-        m: 52,
-        loud: false,
-        a: "meteor",
-      },
-      {
-        t: "NASA IS HIDING THIS ROCK!!",
-        c: "OrbitBait",
-        v: "2.9M views",
-        d: "11:50",
-        m: 11,
-        loud: "CLICKBAIT",
-        a: "warn",
-      },
-    ],
-    cats: [
-      {
-        t: "Cat watches rain on window",
-        c: "window sill",
-        v: "54K views",
-        d: "06:14",
-        m: 6,
-        loud: false,
-        a: "raincat",
-      },
-      {
-        t: "Cat inspects warm router LEDs",
-        c: "packet cat",
-        v: "19K views",
-        d: "04:38",
-        m: 4,
-        loud: false,
-        a: "routercat",
-      },
-      {
-        t: "jjjjjjjjjjjjjjjjjjjjjjjjjj",
-        c: "the keyboard",
-        v: "11K views",
-        d: "02:18",
-        m: 2,
-        loud: false,
-        a: "paw",
-      },
-      {
-        t: "Tuxedo cat discovers a box",
-        c: "cardboard",
-        v: "33K views",
-        d: "08:05",
-        m: 8,
-        loud: false,
-        a: "boxcat",
-      },
-      {
-        t: "Cat sits on keyboard for 10h",
-        c: "desk cam",
-        v: "4.6M views",
-        d: "10:00:00",
-        m: 600,
-        loud: false,
-        a: "cat",
-      },
-      {
-        t: "CAT DESTROYS $9,000 SOFA!!",
-        c: "PetChaos",
-        v: "3.2M views",
-        d: "10:44",
-        m: 10,
-        loud: "YELLING",
-        a: "claw",
-      },
-    ],
-  };
-
-  const TOPIC_MATCHERS = [
+  // Tonight's twelve: title, channel, minutes, words, whether you follow the
+  // channel, and a little film drawn with R(x, y, width, height, color).
+  const REEL = [
     [
-      "repairs",
-      /\b(repair|repairs|fix|solder|hardware|linux|fan|crt|bench|restore|gadget|broken)\b/,
+      "The wooden boat I bought unseen",
+      "Tidewater Boats",
+      41,
+      "boat sea repair quiet",
+      1,
+      (R, w, h, t) => {
+        for (let y = 0; y < h; y += 4)
+          R(
+            0,
+            y,
+            w,
+            4,
+            ["#2a2438", "#46344a", "#6a4854", "#94604e", "#b8764a", "#c98a52"][
+              Math.min(5, Math.floor((y / h) * 8))
+            ],
+          );
+        for (let y = -9; y <= 9; y++) {
+          const s = Math.sqrt(90 - y * y);
+          R(w * 0.78 - s, h * 0.48 + y, s * 2, 1, "#ffe0a0");
+        }
+        R(0, h * 0.62, w, h, "#1c1a28");
+        for (let i = 0; i < 22; i++)
+          R((i * 37 + t * 6) % w, h * 0.65 + i * 2.1, 14, 1, "#6a4854");
+        const b = Math.sin(t) * 2,
+          x = w * 0.42;
+        R(x, h * 0.14 + b, 2, h * 0.42, "#17121a");
+        for (let i = 0; i < 30; i++) {
+          R(x + 1 + i, h * 0.14 + i * 1.25 + b, 1, 2, "#17121a");
+          R(x - i, h * 0.14 + i * 1.25 + b, 1, 2, "#17121a");
+        }
+        R(x - 34, h * 0.56 + b, 70, 8, "#0f0c12");
+        R(x - 28, h * 0.56 + 8 + b, 58, 5, "#0f0c12");
+        R(x - 12, h * 0.45 + b, 24, 11, "#0f0c12");
+        R(x - 7, h * 0.48 + b, 5, 4, "#ffd98a");
+        R(x + 3, h * 0.48 + b, 5, 4, "#ffd98a");
+      },
     ],
     [
-      "synths",
-      /\b(synth|synths|music|audio|tape|modular|ambient|noise|drum|patch|weird)\b/,
+      "This tape recorder ate a wedding",
+      "Reel Repair",
+      24,
+      "repair tape music quiet",
+      1,
+      (R, w, h, t) => {
+        R(0, 0, w, h, "#3a2c20");
+        R(w * 0.18, h * 0.12, w * 0.64, h * 0.74, "#c9b28a");
+        R(w * 0.2, h * 0.62, w * 0.6, h * 0.2, "#8a6a44");
+        for (const s of [0.36, 0.64]) {
+          const X = w * s,
+            Y = h * 0.36;
+          for (let a = 0; a < 44; a++) {
+            const q = (a / 44) * TAU;
+            for (const d of [15, 14, 13])
+              R(X + Math.cos(q) * d, Y + Math.sin(q) * d, 2, 2, "#2a1c14");
+          }
+          for (let k = 0; k < 3; k++) {
+            const q = t * 2 + k * 2.09;
+            for (let d = 3; d < 13; d++)
+              R(X + Math.cos(q) * d, Y + Math.sin(q) * d, 2, 2, "#5a3a28");
+          }
+        }
+        for (let i = 0; i < 8; i++)
+          R(
+            w * 0.24 + i * 9,
+            h * 0.72 - Math.abs(wave(i * 2, t * 7)) * 8,
+            6,
+            10,
+            "#ffcf80",
+          );
+      },
     ],
     [
-      "sky",
-      /\b(sky|astro|astronomy|space|star|stars|moon|saturn|planet|telescope|night)\b/,
-    ],
-    ["cats", /\b(cat|cats|kitty|meow|purr|kitten)\b/],
-  ];
-
-  let selectedIdx = -1;
-  let currentCards = [];
-
-  function renderArt(key) {
-    const [bg, fg, paths] = ART[key] || ART.film;
-    return (
-      '<svg viewBox="0 0 160 44" aria-hidden="true" style="background:' +
-      bg +
-      ";color:" +
-      fg +
-      '"><g fill="currentColor">' +
-      paths.replaceAll("BG", bg) +
-      "</g></svg>"
-    );
-  }
-
-  function customPool(subject) {
-    const label = Array.from(subject).slice(0, 22).join("").trim();
-    const cap = label.charAt(0).toUpperCase() + label.slice(1);
-    return [
-      {
-        t: "Quiet " + label + " from scratch",
-        c: "field notes",
-        v: "14K views",
-        d: "09:20",
-        m: 9,
-        loud: false,
-        a: "film",
-      },
-      {
-        t: "How " + label + " actually works",
-        c: "plain craft",
-        v: "23K views",
-        d: "11:45",
-        m: 11,
-        loud: false,
-        a: "ridge",
-      },
-      {
-        t: cap + ", no background music",
-        c: "slow shelf",
-        v: "7.1K views",
-        d: "06:50",
-        m: 6,
-        loud: false,
-        a: "mug",
-      },
-      {
-        t: "Bench notes on " + label,
-        c: "night desk",
-        v: "9.8K views",
-        d: "13:10",
-        m: 13,
-        loud: false,
-        a: "crt",
-      },
-      {
-        t: "Uncut " + label + " archive",
-        c: "long tape",
-        v: "18K views",
-        d: "46:15",
-        m: 46,
-        loud: false,
-        a: "knobs",
-      },
-      {
-        t: "YOU'RE DOING " + label.toUpperCase() + " WRONG!!",
-        c: "SlopTube",
-        v: "1.8M views",
-        d: "10:30",
-        m: 10,
-        loud: "YELLING",
-        a: "shock",
-      },
-    ];
-  }
-
-  const LIMIT =
-    /(?:\b(?:under|max)|<=?)\s*(\d{1,3})\s*(?:m|min|mins|minutes?|(h|hrs?|hours?))?\b/g;
-
-  function parsePrompt(raw) {
-    const text = raw.trim();
-    const low = text.toLowerCase();
-    if (!text)
-      return {
-        mode: "algo",
-        maxMin: null,
-        noLoud: false,
-        topics: [],
-        custom: "",
-      };
-
-    let maxMin = null;
-    const [limit] = low.matchAll(LIMIT);
-    if (limit) maxMin = Math.max(1, Number(limit[1])) * (limit[2] ? 60 : 1);
-    else if (/\b(short|quick|brief)\b/.test(low)) maxMin = 15;
-
-    const noLoud =
-      /\b(no\s+yelling|no\s+clickbait|no\s+drama|no\s+hype|no\s+caps|quiet|calm|chill|silent|no\s+talking)\b/.test(
-        low,
-      );
-
-    const topics = [];
-    for (const [id, rx] of TOPIC_MATCHERS) {
-      if (rx.test(low)) topics.push(id);
-    }
-
-    const stripped = low
-      .replace(LIMIT, "")
-      .replace(
-        /\b(no\s+yelling|no\s+clickbait|no\s+drama|no\s+hype|no\s+caps|quiet|calm|chill|silent|no\s+talking|short|quick|brief|videos?|feed|show|me|just|with|and)\b/g,
-        "",
-      )
-      .replace(/[,.;:/]+/g, " ")
-      .trim();
-
-    const hasFilter = maxMin !== null || noLoud;
-    if (!topics.length && !stripped && !hasFilter) {
-      return {
-        mode: "words",
-        maxMin: null,
-        noLoud: false,
-        topics: [],
-        custom: text,
-      };
-    }
-
-    return {
-      mode: topics.length || stripped ? "words" : "filter",
-      maxMin,
-      noLoud,
-      topics,
-      custom: topics.length ? "" : stripped,
-    };
-  }
-
-  function pickSix(parsed) {
-    if (parsed.mode === "algo" || parsed.mode === "filter") return POOLS.algo;
-    if (parsed.custom) return customPool(parsed.custom);
-    if (parsed.topics.length === 1) return POOLS[parsed.topics[0]];
-    const out = [];
-    const seen = new Set();
-    const add = (item) => {
-      if (item && !seen.has(item.t) && out.length < 6) {
-        seen.add(item.t);
-        out.push(item);
-      }
-    };
-    for (let slot = 0; out.length < 4 && slot < 4; slot++) {
-      for (const id of parsed.topics) {
-        if (out.length < 4) add(POOLS[id][slot]);
-      }
-    }
-    add(POOLS[parsed.topics[0]][4]);
-    add(POOLS[parsed.topics[parsed.topics.length - 1]][5]);
-    return out;
-  }
-
-  function evaluate(item, parsed) {
-    if (parsed.noLoud && item.loud) return "CUT · " + item.loud;
-    if (parsed.maxMin !== null && item.m >= parsed.maxMin) {
-      const dur = item.m >= 60 ? Math.floor(item.m / 60) + "h+" : item.d;
-      return "CUT · " + dur;
-    }
-    return null;
-  }
-
-  function summaryNote(parsed, kept, cut, cards) {
-    if (parsed.mode === "algo") {
-      return "Unsupervised algorithm. Press a word key or type what you want.";
-    }
-    if (kept === 0) {
-      return parsed.mode === "filter"
-        ? "0 of 6 survived. Even the 10h cat failed. Add a topic."
-        : "All six got cut. Try a longer time limit.";
-    }
-    if (parsed.mode === "filter") {
-      if (kept === 1 && cards.some((c) => !c.reason && c.item.a === "cat")) {
-        return (
-          cut +
-          " of 6 cut from the algorithm’s feed. Only the 10h cat survived."
+      "My qat against the new vacuum",
+      "Loaf Report",
+      3,
+      "qats cats funny",
+      1,
+      (R, w, h, t, g) => {
+        R(0, 0, w, h, "#5f7a6a");
+        R(0, h * 0.72, w, h, "#c9a070");
+        R(w * 0.08, h * 0.2, 22, 20, "#cfe6ee");
+        const v = w * 0.5 + Math.sin(t * 0.9) * w * 0.26,
+          up = Math.cos(t * 0.9) > 0;
+        R(v - 13, h * 0.8, 26, 7, "#1d2436");
+        R(v - 9, h * 0.77, 18, 4, "#3f4b68");
+        R(v + (up ? 7 : -9), h * 0.82, 3, 2, "#ff5468");
+        drawQat(
+          g,
+          "ginger",
+          Math.floor(t) % 5 === 4 ? "leap" : "sit",
+          v,
+          h * 0.78 - (Math.floor(t) % 5 === 4 ? 9 : 0),
+          1.5,
         );
-      }
-      return (
-        cut + " of 6 algorithm guesses cut. Add a topic to replace the rest."
-      );
-    }
-    if (cut > 0) {
-      return (
-        kept +
-        " kept, " +
-        cut +
-        " cut by your words. Click any frame to inspect."
-      );
-    }
-    if (parsed.topics.includes("cats") && parsed.topics.length === 1) {
-      return "Cats on your terms. Add “under 15m” or “no yelling” to trim outliers.";
-    }
-    return "6 frames matched your words. Try “under 15m” or “no yelling” to cut more.";
-  }
-
-  // The phrases are plain words, so they need no escaping. Match them whole so
-  // a lit key is always one that a press can turn off.
-  const phraseIn = (btn) =>
-    new RegExp("(?:^|[\\s,])+" + btn.dataset.phrase + "(?![\\w-])", "gi");
-
-  function syncKeys() {
-    keys.forEach((btn) =>
-      btn.setAttribute(
-        "aria-pressed",
-        String(phraseIn(btn).test(input.value)),
+      },
+    ],
+    [
+      "Last train over the viaduct",
+      "Nightline",
+      62,
+      "trains night quiet",
+      0,
+      (R, w, h, t) => {
+        R(0, 0, w, h, "#0d1530");
+        for (let i = 0; i < 40; i++)
+          R((i * 53) % w, (i * 29) % (h * 0.5), 1, 1, "#a9b8ff");
+        R(w * 0.8, h * 0.12, 9, 9, "#f4ecd0");
+        R(0, h * 0.62, w, 4, "#3a4468");
+        for (let x = 8; x < w; x += 30) {
+          R(x, h * 0.62, 7, h, "#2a3354");
+          for (let a = 0; a < 12; a++)
+            R(
+              x + 7 + a,
+              h * 0.62 + 4 + Math.abs(a - 11) * 0.5,
+              1,
+              3,
+              "#2a3354",
+            );
+        }
+        const X = ((t * 46) % (w + 130)) - 120;
+        for (let c = 0; c < 4; c++) {
+          R(X + c * 29, h * 0.62 - 13, 27, 12, "#8f2430");
+          for (let i = 0; i < 3; i++)
+            R(X + c * 29 + 4 + i * 8, h * 0.62 - 10, 5, 4, "#ffe58a");
+        }
+        R(X + 116, h * 0.62 - 6, 30, 1, "#ffe58a55");
+      },
+    ],
+    [
+      "Raku, hotter than it should be",
+      "Kiln Notes",
+      23,
+      "pottery fire",
+      0,
+      (R, w, h, t) => {
+        R(0, 0, w, h, "#1a0f12");
+        R(w * 0.3, h * 0.2, w * 0.4, h * 0.7, "#5a4038");
+        for (let y = 0; y < 6; y++)
+          R(w * 0.3, h * 0.2 + y * 11, w * 0.4, 1, "#33221e");
+        R(w * 0.38, h * 0.38, w * 0.24, h * 0.42, "#ff8a3a");
+        for (let i = 0; i < 30; i++) {
+          const y = (i * 17 + t * 44) % 46;
+          R(
+            w * 0.38 + ((i * 13) % (w * 0.24)),
+            h * 0.8 - y,
+            3,
+            4,
+            y > 30 ? "#c8361e" : y > 15 ? "#ff8a3a" : "#ffe58a",
+          );
+        }
+        R(w * 0.46, h * 0.56, 14, 17, "#fff2c0");
+        R(w * 0.48, h * 0.52, 8, 5, "#fff2c0");
+        for (let i = 0; i < 8; i++)
+          R(
+            w * 0.5 + wave(i, t * 2) * 18,
+            h * 0.2 - ((i * 9 + t * 12) % 26),
+            2,
+            2,
+            "#ff8a3a",
+          );
+      },
+    ],
+    [
+      "A synth that won’t stay in tune",
+      "Low Voltage",
+      19,
+      "synths music repair",
+      0,
+      (R, w, h, t) => {
+        R(0, 0, w, h, "#12131f");
+        for (let x = 0; x < w; x++)
+          R(
+            x,
+            h * 0.27 + wave(x, t * 5, 0.09) * 9 * wave(x, t * 0.7, 0.021),
+            1,
+            2,
+            "#6ff0c8",
+          );
+        R(0, h * 0.52, w, h, "#23263a");
+        for (let i = 0; i < 9; i++) {
+          const X = 12 + (i * (w - 20)) / 9,
+            a = wave(i * 2, t * 1.3) * 2.2;
+          R(X - 5, h * 0.6, 11, 11, "#0b0c14");
+          R(
+            X + Math.sin(a) * 4,
+            h * 0.6 + 5 - Math.cos(a) * 4,
+            2,
+            2,
+            "#ff8ad0",
+          );
+        }
+        for (let i = 0; i < Math.ceil(w / 9); i++)
+          R(
+            i * 9,
+            h * 0.83,
+            8,
+            h,
+            Math.floor(t * 4) % Math.ceil(w / 9) === i ? "#ffd36c" : "#eef0f6",
+          );
+      },
+    ],
+    [
+      "Four days of fog, then this",
+      "Pamir Slow",
+      29,
+      "mountains hiking quiet",
+      1,
+      (R, w, h, t) => {
+        for (let y = 0; y < h; y += 3)
+          R(0, y, w, 3, y < h * 0.3 ? "#7fb4e0" : "#b8d6ee");
+        for (let x = 0; x < w; x++) {
+          const a =
+            h * 0.24 +
+            Math.abs(((x * 0.9) % 70) - 35) * 0.9 +
+            wave(x, 0, 0.4) * 2;
+          R(x, a, 1, h, "#5d6a8c");
+          R(x, a, 1, Math.max(0, h * 0.42 - a), "#fff");
+        }
+        for (let x = 0; x < w; x++)
+          R(x, h * 0.72 + wave(x, 2, 0.06) * 4, 1, h, "#2f4a3a");
+        for (let i = 0; i < 7; i++) {
+          const X = ((i * 41 + t * 5) % (w + 50)) - 40;
+          R(X, h * (0.42 + (i % 3) * 0.12), 38, 5, "#ffffffaa");
+          R(X + 7, h * (0.42 + (i % 3) * 0.12) - 3, 20, 3, "#ffffffaa");
+        }
+      },
+    ],
+    [
+      "An allocator from scratch",
+      "Heap of Trouble",
+      11,
+      "code computers",
+      1,
+      (R, w, h, t) => {
+        R(0, 0, w, h, "#0b0f16");
+        const n = Math.floor((w - 16) / 10);
+        for (let i = 0; i < n * 7; i++) {
+          const a = ((i * 7919) % 97) / 97,
+            on = Math.sin(t * (0.5 + a) + a * 40) > -0.1;
+          R(
+            8 + (i % n) * 10,
+            9 + Math.floor(i / n) * 11,
+            8,
+            9,
+            on
+              ? ["#4f74ff", "#6ff0c8", "#ff8ad0", "#ffd36c"][Math.floor(a * 4)]
+              : "#1a2130",
+          );
+        }
+      },
+    ],
+    [
+      "Nothing happens in this aquarium",
+      "Tank Time",
+      49,
+      "fish quiet",
+      1,
+      (R, w, h, t) => {
+        R(0, 0, w, h, "#0a3a5a");
+        R(0, h * 0.85, w, h, "#c9b07a");
+        for (let i = 0; i < 7; i++)
+          for (let y = 0; y < 26; y++)
+            R(
+              14 + i * (w / 7) + Math.sin(y * 0.25 + t + i) * 3,
+              h * 0.86 - y,
+              2,
+              1,
+              "#3aa06a",
+            );
+        for (let i = 0; i < 6; i++) {
+          const d = i % 2 ? 1 : -1,
+            X =
+              ((((i * 61 + t * (9 + i * 3) * d) % (w + 30)) + w + 30) %
+                (w + 30)) -
+              15,
+            Y = 12 + i * 9 + Math.sin(t + i) * 2,
+            c = ["#ff8a4a", "#ffd36c", "#ff7cc8"][i % 3];
+          R(X, Y, 10, 5, c);
+          R(X + (d > 0 ? -4 : 10), Y - 1, 4, 7, c);
+          R(X + (d > 0 ? 7 : 2), Y + 1, 1, 1, "#000");
+        }
+        for (let i = 0; i < 9; i++)
+          R(
+            w * 0.8 + wave(i, t) * 3,
+            h * 0.8 - ((i * 9 + t * 14) % (h * 0.8)),
+            2,
+            2,
+            "#bfe8ff",
+          );
+      },
+    ],
+    [
+      "An eclipse from a car park",
+      "Long Exposure",
+      15,
+      "space night sky",
+      0,
+      (R, w, h, t) => {
+        R(0, 0, w, h, "#0c0a1c");
+        const X = w * 0.5,
+          Y = h * 0.36,
+          k = Math.sin(t * 0.35) * 26;
+        for (let a = 0; a < 60; a++) {
+          const q = (a / 60) * TAU,
+            l = 20 + wave(a * 3, t * 2) * 3 + (26 - Math.abs(k)) * 0.35;
+          for (let d = 16; d < l; d += 2)
+            R(X + Math.cos(q) * d, Y + Math.sin(q) * d, 2, 2, "#ffe58a66");
+        }
+        for (let y = -15; y <= 15; y++) {
+          const s = Math.sqrt(225 - y * y);
+          R(X - s, Y + y, s * 2, 1, "#fff2c0");
+        }
+        for (let y = -15; y <= 15; y++) {
+          const s = Math.sqrt(225 - y * y);
+          R(X + k - s, Y + y, s * 2, 1, "#0c0a1c");
+        }
+        R(0, h * 0.8, w, h, "#05040c");
+        for (let i = 0; i < 5; i++) {
+          R(12 + i * (w / 5), h * 0.74, 26, 7, "#14122a");
+          R(17 + i * (w / 5), h * 0.7, 15, 5, "#14122a");
+        }
+      },
+    ],
+    [
+      "Rain, no talking",
+      "Wet Window",
+      70,
+      "rain quiet sleep",
+      1,
+      (R, w, h, t) => {
+        R(0, 0, w, h, "#1a2434");
+        for (let i = 0; i < 16; i++)
+          R(
+            (i * 47) % w,
+            (i * 31) % h,
+            6 + (i % 5) * 3,
+            6 + (i % 4) * 3,
+            ["#ffb04633", "#ff546833", "#6fd6e833"][i % 3],
+          );
+        for (let i = 0; i < 70; i++) {
+          const X = (i * 37) % w,
+            s = 30 + (i % 7) * 16;
+          R(X, (i * 23 + t * s) % h, 1, 3 + (i % 4), "#cfe6ff99");
+        }
+        R(w / 2 - 2, 0, 4, h, "#0b0f18");
+        R(0, h * 0.92, w, h, "#0b0f18");
+      },
+    ],
+    [
+      "The cheapest lathe on earth",
+      "Shed Tour",
+      13,
+      "repair tools shed",
+      1,
+      (R, w, h, t) => {
+        R(0, 0, w, h, "#22262b");
+        R(w * 0.08, h * 0.72, w * 0.84, 10, "#4a545e");
+        R(w * 0.1, h * 0.3, w * 0.2, h * 0.42, "#3a6a4a");
+        R(w * 0.3, h * 0.42, 12, 16, "#aab4be");
+        for (let x = 0; x < w * 0.34; x += 3)
+          R(
+            w * 0.3 + 12 + x,
+            h * 0.45,
+            2,
+            10,
+            (Math.floor(x / 3) + Math.floor(t * 16)) % 3
+              ? "#d8dee4"
+              : "#8a949e",
+          );
+        R(w * 0.6, h * 0.55, 6, 20, "#6d7780");
+        for (let i = 0; i < 22; i++) {
+          const k = (t * 1.7 + i * 0.137) % 1;
+          R(
+            w * 0.6 - k * 30 * (i % 3 ? 1 : 0.4),
+            h * 0.53 + k * k * 46 - (i % 5) * 4 * k,
+            2,
+            2,
+            k < 0.4 ? "#fff2c0" : "#ff8a3a",
+          );
+        }
+      },
+    ],
+  ].map(([title, by, min, words, known, draw], i) => {
+    const random = seeded(900 + i * 77);
+    const at = 0.2 + ((i * 0.618 + 0.31) % 1) * 0.66;
+    const bump = (k, middle, wide) =>
+      Math.exp(-(((k / 60 - middle) / wide) ** 2));
+    return {
+      i,
+      title,
+      by,
+      min,
+      known,
+      draw,
+      at,
+      words: (words + " " + title + " " + by).toLowerCase().match(/[a-z]+/g),
+      heat: Array.from(
+        { length: 60 },
+        (_, k) =>
+          0.12 +
+          random() * 0.12 +
+          0.75 * bump(k, at, 0.055) +
+          0.3 * bump(k, 0.12, 0.07),
       ),
-    );
-  }
-
-  function render(customNote) {
-    const parsed = parsePrompt(input.value);
-    const list = pickSix(parsed);
-    let kept = 0;
-    let cut = 0;
-
-    currentCards = list.map((item) => {
-      const reason = evaluate(item, parsed);
-      if (reason) cut++;
-      else kept++;
-      return { item, reason };
-    });
-
-    currentCards.forEach(({ item, reason }, i) => {
-      const btn = framesEl.children[i] || document.createElement("button");
-      btn.type = "button";
-      btn.className = "tq-frame" + (reason ? " is-cut" : "");
-      btn.setAttribute("aria-pressed", i === selectedIdx ? "true" : "false");
-      btn.setAttribute(
-        "aria-label",
-        (reason ? reason + ": " : "") +
-          item.t +
-          ", " +
-          item.c +
-          ", " +
-          item.v +
-          ", " +
-          item.d,
-      );
-      btn.innerHTML =
-        '<span class="tq-art">' +
-        renderArt(item.a) +
-        '<span class="tq-idx">0' +
-        (i + 1) +
-        "</span>" +
-        '<span class="tq-dur">' +
-        item.d +
-        "</span>" +
-        '<span class="tq-slash" aria-hidden="true"><span class="tq-stamp"></span></span>' +
-        "</span>" +
-        '<span class="tq-meta">' +
-        '<span class="tq-title"></span>' +
-        '<span class="tq-sub"></span>' +
-        "</span>";
-      btn.querySelector(".tq-stamp").textContent = reason || "";
-      btn.querySelector(".tq-title").textContent = item.t;
-      btn.querySelector(".tq-sub").textContent = item.c + " · " + item.v;
-      btn.onclick = () => {
-        selectedIdx = selectedIdx === i ? -1 : i;
-        updateSelection();
-      };
-      if (!btn.isConnected) framesEl.append(btn);
-    });
-
-    if (parsed.mode === "algo") {
-      meterEl.textContent = "ALGO · 6 GUESSES";
-      meterEl.dataset.mode = "algo";
-    } else if (kept === 0) {
-      meterEl.textContent = "0 KEPT · 6 CUT";
-      meterEl.dataset.mode = "empty";
-    } else {
-      meterEl.textContent = kept + " KEPT · " + cut + " CUT";
-      meterEl.dataset.mode = "words";
-    }
-
-    noteEl.textContent =
-      customNote || summaryNote(parsed, kept, cut, currentCards);
-    syncKeys();
-  }
-
-  function updateSelection() {
-    [...framesEl.children].forEach((btn, i) => {
-      btn.setAttribute("aria-pressed", i === selectedIdx ? "true" : "false");
-    });
-    if (selectedIdx < 0) {
-      const parsed = parsePrompt(input.value);
-      const cut = currentCards.filter((c) => c.reason).length;
-      noteEl.textContent = summaryNote(
-        parsed,
-        currentCards.length - cut,
-        cut,
-        currentCards,
-      );
-      return;
-    }
-    const { item, reason } = currentCards[selectedIdx];
-    if (reason) {
-      noteEl.textContent =
-        "Blocked (" +
-        reason.replace("CUT · ", "") +
-        "): “" +
-        item.t +
-        "” stays off your strip.";
-    } else if (!input.value.trim()) {
-      noteEl.textContent =
-        "Algorithm guess: “" +
-        item.t +
-        "” (" +
-        item.d +
-        "). Describe your feed to evict it.";
-    } else {
-      noteEl.textContent =
-        "Selected: “" +
-        item.t +
-        "” (" +
-        item.d +
-        "). Ends cleanly—no autoplay.";
-    }
-  }
-
-  keys.forEach((btn) => {
-    btn.onclick = () => {
-      const phrase = btn.dataset.phrase;
-      if (phraseIn(btn).test(input.value)) {
-        input.value = input.value
-          .replace(phraseIn(btn), "")
-          .replace(/\s*,\s*,+/g, ", ")
-          .replace(/^[\s,.;]+|[\s,.;]+$/g, "");
-      } else {
-        const cur = input.value.trim().replace(/,+$/, "");
-        input.value = cur ? cur + ", " + phrase : phrase;
-      }
-      selectedIdx = -1;
-      render();
     };
   });
 
-  input.addEventListener("input", () => {
-    selectedIdx = -1;
-    render();
-  });
-
-  input.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      framesEl.firstElementChild?.focus();
+  // The Guide runs from eight to eleven. How wide a programme is says how
+  // long it is.
+  const OPENS = 20 * 60,
+    CLOSES = 23 * 60;
+  const guide = [
+    ["Tidewater Boats", "Caulking, slowly", "Mast, part 2", "Bilge talk"],
+    ["Reel Repair", "Belts", "One screw left", "A parrot on tape"],
+    ["Low Voltage", "Patch 9", "Oscillator b"],
+    ["Nightline", "The 6:40", "Signal box"],
+    ["Tank Time", "Feeding time", "New snail"],
+    ["Wet Window", "Drizzle"],
+  ].map(([by, ...others], c) => {
+    const random = seeded(31 + c * 17);
+    const film = REEL.find((v) => v.by === by);
+    const shows = [];
+    const end = CLOSES - Math.floor(random() * 30);
+    let from = OPENS - Math.floor(random() * 14);
+    for (let k = 0; from < end && k < 7; k++) {
+      const other = k % 2 ? others[k >> 1] : null;
+      const min = other ? 9 + Math.floor(random() * 26) : film.min;
+      shows.push({ from, min, title: other ?? film.title, film });
+      from += min;
     }
+    return { by, shows };
   });
+  const showAt = (c, minute) =>
+    guide[c].shows.find((s) => minute >= s.from && minute < s.from + s.min);
 
-  resetBtn.onclick = () => {
-    const hadText = input.value.trim().length > 0;
-    input.value = "";
-    selectedIdx = -1;
-    render(
-      hadText
-        ? "Back to the algorithm’s guesses. Press a word key or type a feed to evict it."
-        : "Already on unsupervised algorithm guesses. Press any word key to take over.",
+  const HOLD = 6;
+  const screen = $(".scr canvas"),
+    strip = $(".film"),
+    grid = $(".gd");
+  let current = 0,
+    view = "flip",
+    fromStart = false,
+    paused = false,
+    over = false;
+  let left = HOLD,
+    tor = false,
+    circuit = 1,
+    clock = OPENS + 12,
+    channel = 0;
+  let film = 0,
+    minute = 0,
+    moved = false;
+  let filtered = new Set();
+  const kept = new Set(),
+    dropped = new Set(),
+    seen = new Set();
+  const list = () =>
+    REEL.filter((v) => !dropped.has(v.i) && !filtered.has(v.i));
+  const two = (n) => String(n).padStart(2, "0");
+  const length = (m) =>
+    (m < 60 ? "" : Math.floor(m / 60) + ":") +
+    (m < 60 ? m : two(m % 60)) +
+    ":" +
+    two((m * 37) % 60);
+  const hour = (m) => Math.floor(m / 60) + ":" + two(Math.floor(m % 60));
+
+  /// The Feed box. Each clause can ask for words, rule words out or set a
+  /// length. A film stays when it has any word that was asked for.
+  function feed(text) {
+    const wanted = [],
+      unwanted = [];
+    let most = Infinity,
+      least = 0;
+    const filler =
+      /^(the|just|only|with|some|any|videos?|films?|things?|stuff|something|about|please|want|show|for|and|but|minutes?|mins?|hours?|long|short|than|tonight|not|more|less|from|that|are)$/;
+    const size = (n, unit) =>
+      (({ a: 1, an: 1, one: 1, two: 2, three: 3 })[n] ?? +n) *
+      (/^h/.test(unit ?? "") ? 60 : 1);
+    const limit = (words) =>
+      new RegExp(
+        "(?:" +
+          words +
+          ")\\s*(\\d+|an?|one|two|three)\\b\\s*(h(?:ou)?rs?|h|minutes?|mins?|m)?\\b",
+      );
+    const under = limit(
+      "under|below|less than|shorter than|at most|up to|max|<",
     );
-  };
+    const longer = limit("over|above|more than|longer than|at least|>");
+    for (let clause of text.toLowerCase().split(/[,;.!?\n]|\bbut\b/)) {
+      clause = clause
+        .replace(under, (_, n, unit) => ((most = size(n, unit)), " "))
+        .replace(longer, (_, n, unit) => ((least = size(n, unit)), " "));
+      const [yes, ...no] = clause.split(/\b(?:no|not|without|never|nothing)\b/);
+      const pick = (s) =>
+        (s.match(/[a-z]{3,}/g) ?? []).filter((w) => !filler.test(w));
+      wanted.push(...pick(yes));
+      unwanted.push(...pick(no.join(" ")));
+    }
+    const has = (v, word) =>
+      v.words.some((w) =>
+        w.startsWith(word.length > 3 ? word.replace(/s$/, "") : word),
+      );
+    // "No talking" is about the sound, whatever the title says.
+    const loud = (v) => !v.words.includes("quiet");
+    filtered = new Set(
+      REEL.filter(
+        (v) =>
+          v.min > most ||
+          v.min < least ||
+          unwanted.some((w) => (/^talk/.test(w) ? loud(v) : has(v, w))) ||
+          (wanted.length && !wanted.some((w) => has(v, w))),
+      ).map((v) => v.i),
+    );
+  }
 
-  render();
+  function open(i) {
+    current = i;
+    fromStart = paused = over = false;
+    left = HOLD;
+    film = 0;
+    circuit++;
+    paint();
+  }
+  const did = {
+    next() {
+      seen.add(current);
+      const next = list().find((v) => v.i > current);
+      if (next) return open(next.i);
+      over = true;
+      fromStart = false;
+      paint();
+    },
+    watch() {
+      fromStart = !fromStart;
+      paused = false;
+      left = HOLD;
+      film = 0;
+      paint();
+    },
+    keep() {
+      if (!kept.delete(current)) kept.add(current);
+      paint();
+    },
+    less() {
+      dropped.add(current);
+      kept.delete(current);
+      did.next();
+    },
+    guide() {
+      view = view === "guide" ? "flip" : "guide";
+      if (clock >= CLOSES) clock = OPENS + 12;
+      paint();
+    },
+    up() {
+      channel = (channel + 5) % 6;
+      paint();
+    },
+    down() {
+      channel = (channel + 1) % 6;
+      paint();
+    },
+    again() {
+      seen.clear();
+      dropped.clear();
+      clock = OPENS + 12;
+      open(list()[0]?.i ?? 0);
+    },
+  };
+  // Only write what changed, so a tick of the clock can't take the focus away.
+  const fill = (element, html) => {
+    if (element.said !== html) element.innerHTML = element.said = html;
+  };
+  const span = (text) => "<span>" + escapeText(text) + "</span>";
+  const key = (cap, action, label, first) =>
+    `<button type="button" data-do="${action}"${first ? ' class="p"' : ""}><kbd>${cap}</kbd>${label}</button>`;
+  function title(tonight) {
+    if (view === "guide") {
+      const show = showAt(channel, clock),
+        { by } = guide[channel];
+      return show
+        ? `<b>${show.title}</b>` +
+            span(by) +
+            span(
+              Math.max(1, Math.ceil(show.from + show.min - clock)) +
+                " min left",
+            )
+        : "<b>Signed off</b>" + span(by + " went to bed.");
+    }
+    if (!tonight.length)
+      return "<b>Nothing tonight fits that</b>" + span("Take a word out.");
+    if (over)
+      return (
+        `<b>${tonight.length === 12 ? "That’s all twelve" : "That’s everything tonight"}. Good night.</b>` +
+        span(
+          kept.size
+            ? `You kept ${kept.size}.`
+            : "You kept nothing, which is allowed.",
+        ) +
+        span("The next ones come tomorrow.")
+      );
+    const v = REEL[current];
+    return (
+      `<b>${v.title}</b>` +
+      span(v.by) +
+      span(length(v.min)) +
+      span(v.known ? "you follow them" : "new to you")
+    );
+  }
+  function paint() {
+    const tonight = list(),
+      watching = view === "guide";
+    $(".flip").hidden = watching;
+    grid.hidden = !watching;
+    $(".ct").textContent = watching
+      ? "Guide, " + hour(clock)
+      : tonight.length
+        ? `${tonight.filter((v) => v.i <= current).length || 1} of ${tonight.length} tonight`
+        : "";
+    // Nobody wants every film read out while it flips by itself.
+    $(".ttl").setAttribute("aria-live", moved ? "off" : "polite");
+    fill($(".ttl"), title(tonight));
+    for (const b of strip.children) {
+      const i = +b.dataset.film;
+      const state = kept.has(i)
+        ? "kept"
+        : dropped.has(i)
+          ? "less of this"
+          : filtered.has(i)
+            ? "not tonight"
+            : "";
+      b.setAttribute(
+        "aria-current",
+        String(i === current && !over && tonight.length > 0),
+      );
+      b.setAttribute("aria-label", REEL[i].title + (state && ", " + state));
+      b.classList.toggle("seen", seen.has(i) && i !== current);
+      b.classList.toggle("kept", kept.has(i));
+      b.classList.toggle("no", dropped.has(i) || filtered.has(i));
+    }
+    fill(
+      $(".ks"),
+      watching
+        ? key("G", "guide", "close the Guide", 1) +
+            key("↑", "up", "channel up") +
+            key("↓", "down", "channel down")
+        : over || !tonight.length
+          ? key("G", "guide", "Guide", 1) +
+            key("R", "again", "rewind the night")
+          : key(
+              "↵",
+              "watch",
+              fromStart ? "the good part" : "from the start",
+              1,
+            ) +
+            key("→", "next", "next") +
+            key("↑", "keep", kept.has(current) ? "let it go" : "keep") +
+            key("↓", "less", "less of this") +
+            key("G", "guide", "Guide"),
+    );
+    for (const b of all("[data-via]"))
+      b.setAttribute("aria-pressed", String((b.dataset.via === "tor") === tor));
+    $(".via").textContent = tor
+      ? `Circuit ${circuit}. Every video gets its own.`
+      : "YouTube sees your address.";
+    if (watching) paintGuide();
+    moved = false;
+  }
+  const share = (m) =>
+    ((clamp(m, OPENS, CLOSES) - OPENS) / (CLOSES - OPENS)) * 100;
+  function paintGuide() {
+    if (!grid.children.length)
+      grid.innerHTML =
+        `<div class="tm">${[0, 30, 60, 90, 120, 150].map((m) => span(hour(OPENS + m))).join("")}</div>` +
+        guide
+          .map(
+            ({ by, shows }, c) =>
+              `<div class="row">${span(by)}<div class="tr">${shows
+                .map(
+                  (s, i) =>
+                    `<button type="button" data-channel="${c}" data-show="${i}" style="flex:0 0 calc(${share(s.from + s.min) - share(s.from)}% - 3px)" aria-label="${s.title}, ${by}, ${hour(s.from)}, ${s.min} minutes">${s.title}</button>`,
+                )
+                .join("")}</div></div>`,
+          )
+          .join("") +
+        '<i class="now"></i>';
+    for (const b of grid.querySelectorAll("button")) {
+      const c = +b.dataset.channel,
+        s = guide[c].shows[b.dataset.show];
+      b.classList.toggle("past", clock >= s.from + s.min);
+      b.setAttribute(
+        "aria-pressed",
+        String(c === channel && s === showAt(c, clock)),
+      );
+    }
+    const track = grid.querySelector(".tr");
+    grid.querySelector(".now").style.left =
+      track.offsetLeft + (share(clock) / 100) * track.offsetWidth + "px";
+  }
+
+  strip.innerHTML = REEL.map(
+    (v) =>
+      `<button type="button" data-film="${v.i}"><canvas width="64" height="36"></canvas></button>`,
+  ).join("");
+  REEL.forEach((v) => {
+    const big = document.createElement("canvas");
+    big.width = 150;
+    big.height = 84;
+    const g = big.getContext("2d");
+    v.draw(brush(g), 150, 84, 2.6 + v.i, g);
+    strip.children[v.i].firstChild
+      .getContext("2d")
+      .drawImage(big, 0, 0, 64, 36);
+  });
+  onClick(root, "[data-do]", ({ dataset }) => {
+    did[dataset.do]();
+    // The key you pressed may be gone. Its neighbor takes the focus.
+    ($(`[data-do="${dataset.do}"]`) ?? $(".ks button")).focus({
+      preventScroll: true,
+    });
+  });
+  onClick(root, "[data-film]", ({ dataset }) => {
+    const i = +dataset.film;
+    dropped.delete(i);
+    if (!filtered.has(i)) open(i);
+  });
+  onClick(root, "[data-channel]", ({ dataset }) => {
+    channel = +dataset.channel;
+    clock = Math.max(clock, guide[channel].shows[dataset.show].from + 0.5);
+    paint();
+  });
+  onClick(root, "[data-via]", ({ dataset }) => {
+    tor = dataset.via === "tor";
+    paint();
+  });
+  $(".scr button").onclick = () => {
+    if (view === "flip" && !over) paused = !paused;
+  };
+  $("input").oninput = (e) => {
+    feed(e.target.value);
+    const tonight = list();
+    if (tonight.length && !tonight.some((v) => v.i === current))
+      open(tonight[0].i);
+    else paint();
+  };
+  function press(e) {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (
+      document.querySelector("dialog[open]") ||
+      e.target.closest("input, .runbar")
+    )
+      return;
+    const watching = view === "guide";
+    const stopped = over || !list().length;
+    const action =
+      e.key.toLowerCase() === "g"
+        ? "guide"
+        : watching
+          ? { ArrowUp: "up", ArrowDown: "down" }[e.key]
+          : stopped
+            ? { r: "again", R: "again" }[e.key]
+            : {
+                ArrowRight: "next",
+                ArrowUp: "keep",
+                ArrowDown: "less",
+                Enter: e.target.closest("button") ? null : "watch",
+              }[e.key];
+    if (!action) return;
+    e.preventDefault();
+    did[action]();
+    if (!document.activeElement || document.activeElement === document.body)
+      page.focus({ preventScroll: true });
+  }
+  page.addEventListener("keydown", press);
+  // With nothing focused, the two keys the board doesn't use still work.
+  document.addEventListener("keydown", (e) => {
+    if (
+      e.target === document.body &&
+      !page.hidden &&
+      /^(g|ArrowRight)$/i.test(e.key)
+    )
+      press(e);
+  });
+  paint();
+
+  animate(root, (dt, t) => {
+    const small = screen.clientWidth < 500;
+    const scale = small ? 2 : 3,
+      w = Math.ceil(screen.clientWidth / scale),
+      h = small ? 104 : 110;
+    if (screen.width !== w || screen.height !== h) {
+      screen.width = w;
+      screen.height = h;
+    }
+    screen.style.height = h * scale + "px";
+    const g = screen.getContext("2d"),
+      R = brush(g);
+    const watching = view === "guide";
+    const empty = !list().length;
+    if (watching) {
+      clock = Math.min(CLOSES, clock + dt * 0.7);
+      if (Math.floor(clock) !== minute) {
+        minute = Math.floor(clock);
+        moved = true;
+        paint();
+      }
+    } else if (
+      !over &&
+      !paused &&
+      !fromStart &&
+      !empty &&
+      !calm.matches &&
+      document.activeElement !== $("input")
+    ) {
+      left -= dt;
+      if (left <= 0) {
+        moved = true;
+        did.next();
+      }
+    }
+    if (!paused) film += dt;
+    const v = watching
+      ? showAt(channel, clock)?.film
+      : over || empty
+        ? null
+        : REEL[current];
+    if (v) v.draw(R, w, h, (calm.matches ? 2.6 : film) + v.i * 3, g);
+    else {
+      // The test card, and somebody who fell asleep in front of it.
+      R(0, 0, w, h, "#080912");
+      [
+        "#eef0f6",
+        "#ffe58a",
+        "#6fd6e8",
+        "#64c780",
+        "#ff7cc8",
+        "#ea5b4a",
+        "#4f74ff",
+      ].forEach((color, i) =>
+        R(w * 0.2 + (i * w * 0.6) / 7, h * 0.16, (w * 0.6) / 7, h * 0.3, color),
+      );
+      drawQat(g, "smoke", "nap", w / 2, h * 0.66, 1);
+      pixelText(g, "z", w / 2 + 15, h * 0.51 + Math.sin(t) * 1.5, "#c9cede");
+    }
+    if (paused && !watching)
+      pixelText(g, "PAUSED", w / 2 - 36, h / 2 - 8, "#fff", 2);
+    if (watching) return;
+    // The most replayed curve. Tonight starts at its peak.
+    const [k, wide, high] = sharpCanvas($(".heat"), 46);
+    k.fillStyle = "#05060b";
+    k.fillRect(0, 0, wide, high);
+    if (!v) return;
+    const edge = 14,
+      across = wide - edge * 2;
+    k.fillStyle = "#3a3f52";
+    k.beginPath();
+    k.moveTo(edge, 30);
+    v.heat.forEach((q, i) =>
+      k.lineTo(edge + (i / 59) * across, 30 - Math.min(1, q) * 24),
+    );
+    k.lineTo(edge + across, 30);
+    k.fill();
+    const x =
+      edge +
+      across *
+        (fromStart
+          ? ((film % 60) / 60) * 0.2
+          : v.at + ((HOLD - left) / HOLD) * 0.03);
+    k.fillStyle = "#6d8cff";
+    k.fillRect(x - 1, 3, 3, 29);
+    k.font = "12px JB,monospace";
+    k.fillStyle = "#c9cede";
+    const text = fromStart
+      ? "from the start"
+      : "starts at the most replayed part";
+    const long = k.measureText(text).width;
+    k.fillText(text, clamp(x - long / 2, edge, wide - edge - long), 43);
+  });
 }
