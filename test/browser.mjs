@@ -283,18 +283,23 @@ const fold = (name, size, route, steps, selectors) =>
     return page.run(`(async () => {
       const found = new Set();
       const look = (where) => {
-        for (const s of ${JSON.stringify(selectors)})
-          for (const e of document.querySelectorAll(s)) {
+        for (const s of ${JSON.stringify(selectors)}) {
+          const nodes = document.querySelectorAll(s);
+          if (!nodes.length) found.add(where + s + " is missing");
+          for (const e of nodes) {
             const { top, bottom, height } = e.getBoundingClientRect();
             if (!height || top < 0 || bottom > innerHeight)
               found.add(where + s + " is at " + Math.round(top) + " to " + Math.round(bottom));
           }
+        }
       };
       ${steps}
       return [...found];
     })()`);
   });
-const everyFile = `for (const key of document.querySelectorAll("[data-select-slot]")) {
+const everyFile = `const keys = document.querySelectorAll("[data-select-slot]");
+if (!keys.length) found.add("no [data-select-slot] elements");
+for (const key of keys) {
   document.getElementById(key.closest(".listing").getAttribute("aria-labelledby")).click();
   key.click();
   look(key.getAttribute("aria-label") + " ");
@@ -306,7 +311,9 @@ fold("board", [1280, 960], "index.html", everyFile, [
 ]);
 fold("board", tile, "index.html", everyFile, buttons);
 const stack = [".bl-plate", ".bl-send:not(.bl-open)", ".bl-route", ".bl-trace"];
-const everyFloor = `for (const plate of document.querySelectorAll(".bl-plate")) {
+const everyFloor = `const plates = document.querySelectorAll(".bl-plate");
+if (!plates.length) found.add("no .bl-plate elements");
+for (const plate of plates) {
   plate.dispatchEvent(new MouseEvent("click", { bubbles: true }));
   await new Promise((done) => setTimeout(done, 400));
   look("floor " + plate.dataset.floor + " ");

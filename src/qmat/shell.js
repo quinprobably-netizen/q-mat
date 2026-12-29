@@ -160,8 +160,10 @@ function setupShell(root, board) {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const command = input.value.trim() || "help";
-    // Anything that looks like a key stays out of the history and the log.
-    const secret = looksSecret(command);
+    // Anything that looks like a key stays out of the history and the log,
+    // including runs of whitespace that remember() collapses before checking.
+    const secret =
+      looksSecret(command) || looksSecret(command.replace(/\s+/g, " "));
     const shown = !secret
       ? command
       : /^reqall\s+remember\s/i.test(command)

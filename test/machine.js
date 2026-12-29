@@ -126,6 +126,7 @@ suite("four areas, shell, 32 tickets, tray, layout and visits", async () => {
   for (const line of [
     "reqall remember api_key=sk-meow-4417-aaaa-bbbb",
     "REQALL  Remember api_key=sk-meow-4417-aaaa-bbbb",
+    "reqall remember api  key: meow-double-space",
   ]) {
     type("whoami");
     type(line);
